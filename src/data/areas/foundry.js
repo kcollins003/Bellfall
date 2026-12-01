@@ -62,7 +62,7 @@ export default {
     { id: 'fd_landing', name: 'Offering bowl', sprite: 'prop.bowl', x: 21, y: 19, gold: 40, loot: ['bright_tonic', 'bright_tonic'] },
   ],
   triggers: [
-    { id: 'fd_enter', x: 21, y: 58, w: 6, h: 4, once: true, fx: 'quest:bell:6 banter:foundry_enter' },
+    { id: 'fd_enter', x: 21, y: 58, w: 6, h: 4, once: true, fx: 'quest:bell:7 banter:foundry_enter' },
     { id: 'fd_trap', x: 22, y: 46, w: 4, h: 1, once: true, trap: { tinker: 3, dice: '2d6+2', name: 'chime-trap' } },
     { id: 'fd_quarters', x: 39, y: 36, w: 2, h: 4, once: true, when: '!flag:tam_done', fx: 'dialogue:tam' },
     { id: 'fd_vault', x: 21, y: 9, w: 6, h: 2, once: true, fx: 'dialogue:cantor' },

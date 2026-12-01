@@ -42,7 +42,7 @@ export default {
   entries: { west: [2, 16], east: [93, 16], map: [2, 16], ford: [52, 5], bridge_east: [53, 16] },
   exits: [
     { id: 'west', x: 0, y: 14, w: 1, h: 5, to: 'worldmap', label: 'Back to Brinemoor' },
-    { id: 'east', x: 95, y: 14, w: 1, h: 5, to: 'worldmap', label: 'The Drowned Foundry', fx: 'flag:found_foundry quest:bell:5' },
+    { id: 'east', x: 95, y: 14, w: 1, h: 5, to: 'worldmap', label: 'The Drowned Foundry', fx: 'flag:found_foundry quest:bell:6' },
   ],
   gates: [
     { id: 'bridge_bar', x: 48, y: 15, w: 1, h: 3, sprite: 'prop.barricade', openIf: 'flag:bridge_clear', label: 'Barricade' },
@@ -64,7 +64,7 @@ export default {
   triggers: [
     { id: 'fen_enter', x: 1, y: 13, w: 4, h: 7, once: true, fx: 'quest:bell:4 banter:fen_enter' },
     { id: 'hesk_hail', x: 35, y: 13, w: 2, h: 7, once: true, when: '!flag:bridge_clear !flag:ford_found', fx: 'dialogue:hesk' },
-    { id: 'east_bank', x: 53, y: 3, w: 3, h: 16, once: true, fx: 'flag:crossed_river xp:40 banter:east_bank quest:bell:45' },
+    { id: 'east_bank', x: 53, y: 3, w: 3, h: 16, once: true, fx: 'flag:crossed_river xp:40 banter:east_bank quest:bell:5' },
   ],
   encounters: [
     { id: 'fen_hounds', aggro: 7, enemies: [{ def: 'hound', x: 22, y: 12 }, { def: 'hound', x: 24, y: 13 }, { def: 'hound', x: 23, y: 10 }],
