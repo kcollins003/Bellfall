@@ -20,7 +20,7 @@ export default {
     // palisade
     ['fill', 'wall', 0, 0, 48, 1],
     ['fill', 'wall', 0, 0, 1, 13], ['fill', 'wall', 0, 18, 1, 8],
-    ['fill', 'wall', 47, 0, 1, 13], ['fill', 'wall', 47, 18, 1, 8],
+    ['fill', 'wall', 45, 0, 3, 13], ['fill', 'wall', 45, 18, 3, 8],
   ],
   props: [
     { type: 'tower', x: 21, y: 2, w: 5, h: 4, label: 'Bell Tower' },

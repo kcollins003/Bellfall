@@ -64,6 +64,7 @@ export default {
   triggers: [
     { id: 'fen_enter', x: 1, y: 13, w: 4, h: 7, once: true, fx: 'quest:bell:4 banter:fen_enter' },
     { id: 'hesk_hail', x: 35, y: 13, w: 2, h: 7, once: true, when: '!flag:bridge_clear !flag:ford_found', fx: 'dialogue:hesk' },
+    { id: 'ford_cross', x: 51, y: 3, w: 2, h: 5, once: true, when: '!flag:bridge_clear', fx: 'quest:bridge:done:sneak xp:90 flag:sneaked_bridge' },
     { id: 'east_bank', x: 53, y: 3, w: 3, h: 16, once: true, fx: 'flag:crossed_river xp:40 banter:east_bank quest:bell:5' },
   ],
   encounters: [
@@ -72,7 +73,7 @@ export default {
     { id: 'fen_wreck', aggro: 5, enemies: [{ def: 'leech', x: 22, y: 25 }, { def: 'leech', x: 25, y: 26 }, { def: 'leech', x: 27, y: 24 }],
       partyStart: [19, 22], sim: { level: 2, tier: 0 }, target: [0.9, 0.99], note: 'Optional. Teaches poison.' },
     { id: 'fen_bridge', aggro: 0, talk: 'hesk', enemies: [{ def: 'hesk', x: 42, y: 16 }, { def: 'deserter', x: 43, y: 14 }, { def: 'deserter', x: 43, y: 18 }, { def: 'archer', x: 46, y: 15 }, { def: 'archer', x: 46, y: 17 }],
-      partyStart: [37, 16], onWin: 'flag:bridge_clear flag:hesk_dead quest:bridge:done:fight give:signet',
+      partyStart: [37, 16], onWin: 'flag:bridge_clear flag:hesk_dead quest:bridge:done:fight give:signet dialogue:hesk_dead',
       sim: { level: 2, tier: 0 }, target: [0.72, 0.88], note: 'First real test. Can be talked or sneaked past.' },
     { id: 'fen_hushed', aggro: 7, enemies: [{ def: 'thrall', x: 62, y: 16 }, { def: 'thrall', x: 63, y: 18 }, { def: 'wisp', x: 65, y: 16 }],
       partyStart: [56, 16], sim: { level: 3, tier: 1 }, target: [0.88, 0.99], note: 'Introduces the Hushed and silence.' },

@@ -56,7 +56,7 @@ export default {
   ],
   containers: [
     { id: 'fd_hall', name: 'Bell-hand\'s footlocker', sprite: 'prop.chest', x: 32, y: 51, gold: 30, loot: ['buckler', 'tonic'] },
-    { id: 'fd_coffer', name: 'Reliquary coffer', sprite: 'prop.chest', x: 4, y: 35, gold: 80, loot: ['fork', 'ledger'], onOpen: 'quest:ledger:2 flag:has_ledger' },
+    { id: 'fd_coffer', name: 'Reliquary coffer', sprite: 'prop.chest', x: 4, y: 35, gold: 80, loot: ['fork', 'ledger'], onOpen: 'quest:ledger:2 flag:has_ledger dialogue:ledger_read' },
     { id: 'fd_quarters', name: 'Choir press', sprite: 'prop.chest', x: 44, y: 34, gold: 20, loot: ['vestment', 'bright_tonic'] },
     { id: 'fd_gallery', name: 'Sunken strongbox', sprite: 'prop.chest', x: 9, y: 22, gold: 60, loot: ['stillwater', 'shard'], lock: { tinker: 4, soft: true } },
     { id: 'fd_landing', name: 'Offering bowl', sprite: 'prop.bowl', x: 21, y: 19, gold: 40, loot: ['bright_tonic', 'bright_tonic'] },
@@ -75,7 +75,7 @@ export default {
       partyStart: [24, 42], onWin: 'give:reliquary_key give:drowned_hammer',
       sim: { level: 3, tier: 1 }, target: [0.75, 0.9], note: 'First big telegraph (Bell-Slam). Drops the Reliquary Key.' },
     { id: 'fd_tam', aggro: 0, talk: 'tam', enemies: [{ def: 'tam', x: 43, y: 36 }],
-      partyStart: [40, 38], onWin: 'flag:tam_done flag:tam_slain give:tams_badge quest:tam:3',
+      partyStart: [40, 38], onWin: 'flag:tam_done flag:tam_slain give:tams_badge quest:tam:3 dialogue:tam_after',
       sim: { level: 4, tier: 1 }, target: [0.85, 0.96], note: 'Odo\'s brother. Can be laid to rest without a fight.' },
     { id: 'fd_gallery', aggro: 7, enemies: [{ def: 'wisp', x: 13, y: 23 }, { def: 'wisp', x: 36, y: 24 }, { def: 'thrall', x: 20, y: 24 }, { def: 'thrall', x: 28, y: 24 }, { def: 'thrall', x: 24, y: 22 }],
       partyStart: [24, 27], sim: { level: 4, tier: 2 }, target: [0.75, 0.9], note: 'Biggest pack. Can be bypassed through the flue.' },
