@@ -163,9 +163,9 @@
    "type": "background",
    "file": "assets/ui/worldmap.png",
    "w": 1536,
-   "h": 1024,
+   "h": 640,
    "priority": 2,
-   "desc": "Hand-inked parchment map of the Brinemoor Reach: a walled coastal town in the west, a wide fen crossed by one causeway and a river with a bridge, a half-sunken foundry in the east."
+   "desc": "Hand-inked parchment map of the Brinemoor Reach, much wider than tall, no lettering. Each place below must sit at its stated spot (percent across, percent down) with calm parchment around it, because the game puts a label there: Brinemoor (The town of the Low Bell) at 13% across, 47% down; The Fenward (Marsh, causeway and Gallows Bridge) at 42% across, 47% down; The Drowned Foundry (Where the bell was cast) at 72% across, 47% down; Stiltwick (The village on the Reedmere) at 20% across, 15% down; The Drowned Orchard (Flooded apple terraces east of Stiltwick) at 49% across, 15% down; The Undercroft (The Listeners' hall) at 79% across, 15% down; The Sunless Shore (Under the Undercroft) at 57% across, 80% down; The Quiet Deep (Below everything) at 87% across, 80% down. A dashed road joins the three middle places from west to east and crosses a river by a bridge between the second and third. A long reedy mere runs behind the top row. The two bottom places are underground: draw them inside a dark inset cartouche in the lower right."
   },
   {
    "frames": 1,

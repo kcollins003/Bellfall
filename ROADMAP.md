@@ -1,5 +1,8 @@
 # ROADMAP
 
+## Done (v0.4, debug pass)
+A bug hunt across the whole game. Fixed: fights that could never end (now they break off), the world map opening by itself on arrival, endings that could be chosen twice, a chapter change lost if the app closed mid-interlude, a quest left dangling when Odo was never recruited, the largest tonic being unusable from the HUD, companions stealing taps, two-tap level-up, save import on iOS, a corrupt save breaking the title screen, touch input that could stick after a lost finger-lift, updates not reaching an installed phone. Also: the world map was redrawn wide so its eight labels no longer overlap on a phone, windows that open under a tapping finger no longer take the tap, difficulty changes apply at once and a defeat offers an easier retry. Added: build number on the title screen, Menu › System › Report a problem, Escape closing panels, a dialogue/script fuzzer, and a WebKit (Safari engine) option for the playthrough bot.
+
 ## Done (v0.3, chapters Two and Three deepened)
 The Drowned Orchard (Chapter Two wilderness) with personal quests for Odo (*The Last Muster*), Sable (*The Third Share*) and Ilse (*The Eighth Note*), an optional boss, and the side quest *The Empty Chair*. The Sunless Shore (Chapter Three) with a last camp where each companion has a final talk, the side quest *A Name to Go By*, and a mini-boss guarding the last stair. 29 tuned encounters, 15 quests, 8 areas.
 

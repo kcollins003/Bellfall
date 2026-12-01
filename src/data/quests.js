@@ -171,14 +171,18 @@ for (const [id, q] of Object.entries(QUESTS)) q.id = id;
 
 export const WORLD_MAP = {
   asset: 'ui.worldmap',
+  // The map is wider than tall (it has to fit a phone held sideways) and is always shown whole, so x/y are positions on
+  // the painted map itself. Places sit on three rows so their labels never overlap, even on the smallest phone:
+  // tests/content.test.mjs checks that. `label` is the widest text the node can show, in rough characters.
+  w: 1536, h: 640,
   nodes: {
-    brinemoor: { name: 'Brinemoor', x: 300, y: 560, entry: 'map', desc: 'The town of the Low Bell.' },
-    fenward: { name: 'The Fenward', x: 760, y: 500, entry: 'map', needs: 'flag:gate_open', desc: 'Marsh, causeway and Gallows Bridge.' },
-    foundry: { name: 'The Drowned Foundry', x: 1260, y: 430, entry: 'map', needs: 'flag:found_foundry', desc: 'Where the bell was cast.' },
-    reedmere: { name: 'Stiltwick', x: 520, y: 250, entry: 'map', needs: 'flag:ch2', desc: 'The village on the Reedmere.' },
-    undercroft: { name: 'The Undercroft', x: 980, y: 210, entry: 'map', needs: 'flag:found_undercroft', desc: 'The Listeners\' hall.' },
-    orchard: { name: 'The Drowned Orchard', x: 700, y: 180, entry: 'map', needs: 'flag:ch2', desc: 'Flooded apple terraces east of Stiltwick.' },
-    shore: { name: 'The Sunless Shore', x: 1080, y: 520, entry: 'map', needs: 'flag:ch3', desc: 'Under the Undercroft.' },
-    deep: { name: 'The Quiet Deep', x: 1180, y: 700, entry: 'map', needs: 'flag:deep_open', desc: 'Below everything.' },
+    brinemoor: { name: 'Brinemoor', x: 200, y: 300, entry: 'map', desc: 'The town of the Low Bell.' },
+    fenward: { name: 'The Fenward', x: 640, y: 300, entry: 'map', needs: 'flag:gate_open', desc: 'Marsh, causeway and Gallows Bridge.' },
+    foundry: { name: 'The Drowned Foundry', x: 1100, y: 300, entry: 'map', needs: 'flag:found_foundry', desc: 'Where the bell was cast.' },
+    reedmere: { name: 'Stiltwick', x: 300, y: 96, entry: 'map', needs: 'flag:ch2', desc: 'The village on the Reedmere.' },
+    orchard: { name: 'The Drowned Orchard', x: 760, y: 96, entry: 'map', needs: 'flag:ch2', desc: 'Flooded apple terraces east of Stiltwick.' },
+    undercroft: { name: 'The Undercroft', x: 1220, y: 96, entry: 'map', needs: 'flag:found_undercroft', desc: 'The Listeners\' hall.' },
+    shore: { name: 'The Sunless Shore', x: 880, y: 512, entry: 'map', needs: 'flag:ch3', desc: 'Under the Undercroft.' },
+    deep: { name: 'The Quiet Deep', x: 1330, y: 512, entry: 'map', needs: 'flag:deep_open', desc: 'Below everything.' },
   },
 };

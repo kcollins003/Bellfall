@@ -1,32 +1,34 @@
 #!/usr/bin/env node
 // Plays the whole slice start to finish in headless Chrome at iPhone landscape size, using real touch taps for
-// movement, targeting, dialogue and menus, and saves screenshots to shots/. Usage: node tools/playthrough.mjs [class] [--speed 16]
+// movement, targeting, dialogue and menus, and saves screenshots to shots/.
+// Usage: node tools/playthrough.mjs [class] [--speed 16] [--browser webkit] [--port 8137] [--shots shots] [--peace] [--keeper]
+// `--browser webkit` runs the same playthrough in Safari's engine (npx playwright-core install webkit).
 import fs from 'node:fs';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { serve } from './serve.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const HERO_CLASS = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'Vanguard';
-const SPEED = +arg('speed', 16), PORT = 8137, VW = +arg('w', 844), VH = +arg('h', 390);
+const SPEED = +arg('speed', 16), PORT = +arg('port', 8137), VW = +arg('w', 844), VH = +arg('h', 390), SHOTS = arg('shots', 'shots'), WEBKIT = arg('browser', 'chrome') === 'webkit';
 const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
-fs.rmSync('shots', { recursive: true, force: true }); fs.mkdirSync('shots', { recursive: true });
+fs.rmSync(SHOTS, { recursive: true, force: true }); fs.mkdirSync(SHOTS, { recursive: true });
 const srv = await serve(PORT);
-const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+const browser = WEBKIT ? await webkit.launch() : await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, acceptDownloads: true });
 const page = await ctx.newPage();
-const errors = []; let shotN = 0, defeats = 0;
+const errors = [], surprises = []; let shotN = 0, defeats = 0;
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push('PAGEERROR ' + e.message + ' ' + (e.stack || '').split('\n')[1]));
 const log = (...a) => console.log(`[${new Date().toISOString().slice(14, 19)}]`, ...a);
 const sleep = ms => page.waitForTimeout(ms);
-const shot = async name => { await page.screenshot({ path: `shots/${String(++shotN).padStart(2, '0')}-${name}.png` }); };
+const shot = async name => { await page.screenshot({ path: `${SHOTS}/${String(++shotN).padStart(2, '0')}-${name}.png` }); };
 const vis = sel => page.locator(sel).first().isVisible().catch(() => false);
 const tap = async sel => { const l = page.locator(sel).first(); await l.tap({ timeout: 4000 }); };
 const S = () => page.evaluate(() => {
   const { game: g } = window.__bellfall; if (!g.rt) return { title: true };
   const w = g.rt.world, h = w.byId.hero;
   return { area: g.state.areaId, inCombat: w.inCombat, paused: g.paused, dlg: g.dialogueOpen, blocked: g.blocked, hx: h.x, hy: h.y, hp: h.hp / h.maxHp, down: h.downed, level: g.state.chars.hero.level, xp: g.state.xp, gold: g.state.gold, over: g.over, party: g.state.party.slice(), flags: g.state.flags, quests: g.state.quests, dead: g.state.dead, ticks: g.state.ticks,
-    lowest: Math.min(...w.actors.filter(a => a.team === 'party' && !a.downed).map(a => a.hp / a.maxHp)), tonics: (g.state.inv.tonic || 0) + (g.state.inv.bright_tonic || 0) };
+    lowest: Math.min(...w.actors.filter(a => a.team === 'party' && !a.downed).map(a => a.hp / a.maxHp)), tonics: g.tonicCount(), lapsed: w.lapsed };
 });
 const setSpeed = () => page.evaluate(sp => { const g = window.__bellfall.game; if (g.rt) { g.speedMul = sp; } }, SPEED);
 
@@ -64,10 +66,11 @@ async function settle() {
     if (txt.includes('Return to title')) return null;
     if (txt.includes('Take all')) { await tap('#modal >> text=Take all'); return 'loot'; }
     if (txt.includes('Open it')) { await tap('#modal >> text=' + (openWarned ? 'Open it' : 'Leave it')); return 'confirm'; }
-    if (await vis('#modal .wmap')) { if (travelTo) { await tap(`#modal .wnode:has-text("${travelTo}")`); travelTo = null; await sleep(500); await setSpeed(); } else await tap('#modal >> text=Stay here'); return 'map'; }
+    if (await vis('#modal .wmap')) { if (travelTo) { await tap(`#modal .wnode:has-text("${travelTo}")`); travelTo = null; await sleep(500); await setSpeed(); } else { const at = await S(); surprises.push(`world map opened by itself in ${at.area} at ${Math.round(at.hx)},${Math.round(at.hy)}`); log('  SURPRISE: the world map opened without being asked for'); await shot('surprise-map'); await tap('#modal >> text=Stay here'); } return 'map'; }
     if (await vis('#modal .cards')) { const sug = page.locator('#modal .card:has-text("Suggested"), #modal .card:has-text("Key attribute")').first(); if (await sug.isVisible().catch(() => false)) await sug.tap(); else await tap('#modal .card'); return 'level'; }
     if (txt.includes('Done')) { await tap('#modal >> text=Done'); return 'shop'; }
     if (txt.includes('Got it')) { await tap('#modal >> text=Got it'); return 'info'; }
+    if (!surprises.includes('unknown modal: ' + txt.slice(0, 60))) { surprises.push('unknown modal: ' + txt.slice(0, 60)); await shot('surprise-modal'); }
     return 'modal?';
   }
   if (await vis('#dlg:not(.hidden)')) {
@@ -160,7 +163,7 @@ async function boss({ done, met, id, at, say, back }) {
   }
   if (!(await S()).flags[done]) throw new Error('could not beat ' + id);
 }
-const report = async label => { const s = await S(); log(`${label}: L${s.level} xp ${s.xp} gold ${s.gold} party [${s.party}] defeats ${defeats}`); return s; };
+const report = async label => { const s = await S(); log(`${label}: L${s.level} xp ${s.xp} gold ${s.gold} party [${s.party}] defeats ${defeats}`); if (s.lapsed && !surprises.includes('a fight lapsed in ' + s.area)) { surprises.push('a fight lapsed in ' + s.area); log('  SURPRISE: a fight broke off unfinished in', s.area); } return s; };
 
 try {
   // ---------- title and creation ----------
@@ -348,6 +351,7 @@ try {
   await ctx.setOffline(true); await page.reload().catch(() => {}); const offline = await page.waitForSelector('#title .tbox', { timeout: 8000 }).then(() => true).catch(() => false);
   log('service worker active:', sw, '· loads offline:', offline); await shot('offline'); await ctx.setOffline(false);
   log(errors.length ? 'CONSOLE ERRORS:\n' + [...new Set(errors)].join('\n') : 'no console errors');
+  log(surprises.length ? 'SURPRISES:\n' + surprises.join('\n') : 'no surprises');
   log(`DONE. defeats: ${defeats}. screenshots: ${shotN}`);
 } catch (e) {
   console.error('PLAYTHROUGH FAILED:', e.message);

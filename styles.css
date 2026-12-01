@@ -136,7 +136,7 @@ button.x.big { width: 44px; height: 44px; font-size: 20px; float: none; flex: no
 .mbox { width: min(100%, 520px); max-height: 100%; overflow-y: auto; touch-action: pan-y; background: var(--bg); border: 1px solid #5a4a22; border-radius: 14px; padding: 12px 14px; }
 .mbox.wide { width: min(100%, 860px); } .mbox.small { width: min(100%, 420px); }
 .mtitle { font-family: Georgia, serif; font-size: 19px; color: #f1dfae; margin-bottom: 6px; } .mtitle.end { font-size: 24px; text-align: center; }
-.mtext { margin: 6px 0; font-size: 14.5px; } .endtext { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; margin: 8px 4px; user-select: text; }
+.mtext { margin: 6px 0; font-size: 14.5px; } .report { max-height: 34vh; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; white-space: pre-wrap; word-break: break-word; margin: 8px 0; padding: 8px; font: 11px/1.35 ui-monospace, Menlo, monospace; color: #cfe0e6; background: #0b1318; border: 1px solid #2c4350; border-radius: 8px; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; } .endtext { font-family: Georgia, serif; font-size: 16px; line-height: 1.5; margin: 8px 4px; user-select: text; }
 .mbox .row { justify-content: flex-end; }
 .lrow { display: flex; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid #252d38; } .lrow img { width: 44px; height: 44px; flex: none; border-radius: 8px; } .lrow > div { flex: 1; min-width: 0; }
 .coin { width: 44px; text-align: center; font-size: 26px; color: #ffd24a; flex: none; }
@@ -146,8 +146,11 @@ button.x.big { width: 44px; height: 44px; font-size: 20px; float: none; flex: no
 .card > img { width: 44px; height: 44px; border-radius: 9px; } .card .tag { margin-left: 0; } .card.on { border-color: var(--bronze); background: #2c2816; }
 .cards.bg .card { flex: 1 1 45%; } .cards.look .card { flex: 0 0 96px; } .cport { width: 76px !important; height: 76px !important; } .csprite { width: 58px !important; height: 72px !important; object-fit: contain; }
 .cards.five .card { padding: 8px; }
-.wmap { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: 62vh; margin: 0 auto; background-size: cover; background-position: center; border-radius: 10px; border: 1px solid #5a4a22; }
-.wnode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; background: rgba(20, 24, 30, 0.88); border: 2px solid #5a4a22; border-radius: 12px; padding: 5px 12px; min-height: 48px; min-width: 110px; }
+.wmap { position: relative; width: min(100%, calc(64vh * var(--ratio, 2.4))); aspect-ratio: 12 / 5; margin: 0 auto; background-size: 100% 100%; border-radius: 10px; border: 1px solid #5a4a22; }
+.wnode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; background: rgba(20, 24, 30, 0.88); border: 2px solid #5a4a22; border-radius: 12px; padding: 4px 10px; min-height: 46px; min-width: 92px; white-space: nowrap; }
+.wnode b { font-size: 13.5px; } .wnode .small { font-size: 11px; }
+@media (min-width: 1000px) and (min-height: 600px) { .wnode { padding: 6px 14px; min-width: 120px; } .wnode b { font-size: 15px; } .wnode .small { font-size: 12.5px; } }
+#modal.arming .mbox, #dlg.arming .choices { pointer-events: none; }
 .wnode.here { border-color: var(--good); } .wnode .pin { width: 10px; height: 10px; background: #ffd24a; transform: rotate(45deg); margin-bottom: 3px; }
 
 /* ---------- title, creation, loading ---------- */
@@ -163,6 +166,7 @@ input.name { width: 100%; min-height: 46px; font: inherit; font-size: 18px; padd
 #loading b { font-family: Georgia, serif; font-size: 34px; letter-spacing: 0.16em; color: #f1dfae; } .bar { width: 220px; height: 6px; background: #000; border-radius: 3px; overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: var(--bronze); transition: width 0.15s; }
 #rotate { display: none; position: fixed; inset: 0; z-index: 200; background: #0f1a20; align-items: center; justify-content: center; text-align: center; padding: 30px; }
 #rotate b { display: block; font-size: 20px; color: #f1dfae; margin-bottom: 6px; }
+#rotate span { display: block; } #rotate .hint { margin-top: 14px; font-size: 13px; opacity: 0.75; max-width: 300px; }
 @media (orientation: portrait) and (max-width: 600px) { #rotate { display: flex; } }
 
 /* ---------- small landscape phones ---------- */

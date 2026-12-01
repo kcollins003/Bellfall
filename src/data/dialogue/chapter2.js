@@ -183,8 +183,10 @@ export default {
     },
   },
   final2: {
-    start: [['', 'a']],
+    start: [['done:still', 'after'], ['', 'a']],
     nodes: {
+      after: { s: 'narrator', t: `The seat has been answered. It is only stone now, and it is no longer waiting for anyone.`, c: [
+        { t: `Remember how it ended.`, fx: 'finale' }, { t: `Leave it be.` }] },
       a: { s: 'narrator', t: `The Listeners' seat. Whoever decides what the living owe the dead decides it here.`, to: 'o' },
       o: { if: 'party:odo', else: 's', s: 'odo', t: `Cast a new bell and put honest keepers on it. A wall works. I know walls.`, to: 's' },
       s: { if: 'party:sable', else: 'v', s: 'sable', t: `No more bells. No more anybody owning anybody's dead. If people want their ghosts kept, let them do the work.`, to: 'v' },

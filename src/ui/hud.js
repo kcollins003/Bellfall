@@ -68,7 +68,7 @@ export function createHud(root, g, ui) {
       const hp = h('i'), stat = h('span.pst');
       const b = h('button.port', { class: (g.sel.includes(id) ? 'sel ' : '') + (a.downed ? 'down' : '') }, icon('port.' + c.look, 'pimg'), h('div.hp', null, hp), stat,
         pendingChoices(c).length ? h('span.lvl', null, '▲') : null);
-      pressable(b, () => { if (pendingChoices(c).length && !w.inCombat && g.sel.length === 1 && g.sel[0] === id) ui.openLevelUp(id); else g.select(id); }, () => ui.openPanel('character', id));
+      pressable(b, () => { if (pendingChoices(c).length && !g.rt.world.inCombat && !g.targeting) { g.sel = [id]; ui.openLevelUp(id); } else g.select(id); }, () => ui.openPanel('character', id));
       ports.append(b); portEls[id] = { b, hp, stat };
     }
     // quest line
@@ -87,9 +87,9 @@ export function createHud(root, g, ui) {
         pressable(b, () => g.useAbility(f.id, id), () => showTip(abilityTip(ab, f), b));
         abil.append(b); abilEls.push({ id, b, cd });
       }
-      const tonic = ['tonic', 'bright_tonic'].find(t => countItem(s, t));
-      if (tonic) { const b = h('button.abil.item', { 'aria-label': ITEMS[tonic].name }, icon('ic.it.' + tonic), h('span.cnt', null, '×' + (countItem(s, 'tonic') + countItem(s, 'bright_tonic'))), h('span.an', null, 'Tonic'));
-        pressable(b, () => g.useItem(tonic, f.id), () => showTip({ title: ITEMS[tonic].name, meta: `Heals ${ITEMS[tonic].heal}`, lines: [ITEMS[tonic].lore, 'In a fight, drinking costs part of a round.'] }, b)); abil.append(b); }
+      const tonic = g.pickTonic(f);
+      if (tonic) { const b = h('button.abil.item', { 'aria-label': 'Drink a tonic' }, icon('ic.it.' + tonic), h('span.cnt', null, '×' + g.tonicCount()), h('span.an', null, 'Tonic'));
+        pressable(b, () => { const t = g.pickTonic(g.focus()); if (t) g.useItem(t, g.focus().id); }, () => { const t = ITEMS[g.pickTonic(g.focus()) || tonic]; showTip({ title: t.name, meta: `Heals ${t.heal}`, lines: [t.lore, 'Uses the smallest tonic that will do the job. In a fight, drinking costs part of a round.'] }, b); }); abil.append(b); }
     }
     hl.classList.toggle('on', g.highlight);
     all.classList.toggle('on', g.sel.length === s.party.length && s.party.length > 1);

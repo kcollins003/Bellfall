@@ -161,7 +161,7 @@ export function createPanels(root, g, ui) {
         h('div.row', null, h('button.act', { onclick: async () => { g.saveTo('auto'); const r = await exportSave(g.state); ui.toast(r === 'cancelled' ? 'Export cancelled.' : 'Save exported.'); } }, 'Export save to a file'),
           h('button.act.ghost', { onclick: async () => { try { const st = await importSave(); close(); g.rt = null; g.start(st, true); ui.toast('Save imported.'); } catch (e) { ui.toast(e.message); } } }, 'Import a save file'))),
       h('div.col', null, h('div.sec', null, 'Difficulty'),
-        h('div.chips', null, Object.entries(DIFFICULTY).map(([k, dd]) => h('button.chip', { class: set.difficulty === k ? 'on' : '', onclick: () => { if (inCombat) return ui.toast('Change difficulty between fights.'); set.difficulty = k; ui.toast(`Difficulty: ${dd.name}. Applies from the next area you enter.`); render(); } }, dd.name))),
+        h('div.chips', null, Object.entries(DIFFICULTY).map(([k, dd]) => h('button.chip', { class: set.difficulty === k ? 'on' : '', onclick: () => { if (inCombat) return ui.toast('Change difficulty between fights.'); if (set.difficulty === k) return; set.difficulty = k; g.reloadArea(); g.autosave(); ui.toast(`Difficulty: ${dd.name}.`); render(); } }, dd.name))),
         h('div.small.dim', null, DIFFICULTY[set.difficulty].desc),
         h('div.sec', null, 'Auto-pause when…'),
         chk(set.autopause, 'combat', 'a fight starts'), chk(set.autopause, 'telegraph', 'an enemy starts a big area attack'), chk(set.autopause, 'down', 'a companion goes down'), chk(set.autopause, 'low', 'your hero is badly hurt'),
@@ -169,7 +169,8 @@ export function createPanels(root, g, ui) {
         chk(s.chars.hero.ai, 'auto', 'Hero uses abilities automatically'), chk(s.chars.hero.ai, 'dodge', 'Hero steps out of telegraphed attacks automatically'),
         h('div.sec', null, 'Controls'),
         h('div.small.dim', null, 'Touch: tap to move or target, long-press to inspect, drag to pan, pinch to zoom. Keyboard: Space pause, 1–4 select, ` all, Q W E R T abilities, Tab highlight, F speed, I/C/J/M panels, arrows pan, +/− zoom. A controller can pause, cycle the party, pan and zoom.'),
-        h('div.row', null, h('button.act.ghost', { onclick: () => ui.confirm('Return to the title screen? Unsaved progress is lost.', () => { close(); ui.toTitle(); }) }, 'Quit to title'), h('button.act.ghost', { onclick: () => ui.showInstall() }, 'How to install'))));
+        h('div.row', null, h('button.act.ghost', { onclick: () => ui.confirm('Return to the title screen? Unsaved progress is lost.', () => { close(); ui.toTitle(); }) }, 'Quit to title'), h('button.act.ghost', { onclick: () => ui.showInstall() }, 'How to install'), h('button.act.ghost', { onclick: () => ui.showReport() }, 'Report a problem')),
+        h('div.small.dim', null, `Bellfall ${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)}`)));
   }
   return { open, close, get isOpen() { return isOpen; }, render: () => isOpen && render() };
 }

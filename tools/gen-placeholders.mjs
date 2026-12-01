@@ -10,6 +10,7 @@ import { buildArea, TERRAIN, TERRAIN_IDS } from '../src/game/areabuild.js';
 import { ITEMS } from '../src/data/items.js';
 import { CELL } from '../src/rules/consts.js';
 import { hashSeed, makeRng } from '../src/engine/rng.js';
+import { WORLD_MAP } from '../src/data/quests.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const MANIFEST = path.join(ROOT, 'assets/manifest.json');
@@ -194,7 +195,17 @@ export function backgroundSvg(area, chunkIndex, overlay = false) {
   return svg(W, H, o);
 }
 function worldmapSvg() {
-  return svg(1536, 1024, `<rect width="1536" height="1024" fill="#d9c9a0"/><rect x="24" y="24" width="1488" height="976" fill="none" stroke="#6a5330" stroke-width="6"/><path d="M0 760 Q300 700 520 800 T1100 820 T1536 760 V1024 H0 Z" fill="#8fb3bd"/><path d="M790 0 Q760 300 820 520 T800 820" stroke="#8fb3bd" stroke-width="34" fill="none"/><path d="M300 560 Q520 470 800 520 T1260 430" stroke="#6a5330" stroke-width="7" stroke-dasharray="18 12" fill="none"/>${Array.from({ length: 60 }, (_, i) => { const r = makeRng(i + 9); const x = 420 + r.int(0, 800), y = 200 + r.int(0, 480); return `<path d="M${x} ${y} l4 -16 M${x + 8} ${y} l0 -18 M${x + 16} ${y} l-4 -14" stroke="#6f8a52" stroke-width="3"/>`; }).join('')}<text x="768" y="110" font-family="DejaVu Serif" font-size="58" font-weight="bold" fill="#4a3a20" text-anchor="middle">The Brinemoor Reach</text>`);
+  // Drawn from the same node positions the game uses, so the placeholder always matches the labels.
+  const W = WORLD_MAP.w, H = WORLD_MAP.h, n = WORLD_MAP.nodes, at = id => `${n[id].x} ${n[id].y}`;
+  const reeds = Array.from({ length: 46 }, (_, i) => { const r = makeRng(i + 9); const x = 60 + r.int(0, W - 120), y = 150 + r.int(0, 300); return `<path d="M${x} ${y} l4 -14 M${x + 8} ${y} l0 -16 M${x + 16} ${y} l-4 -12" stroke="#6f8a52" stroke-width="3"/>`; }).join('');
+  const dots = Object.values(n).map(p => `<circle cx="${p.x}" cy="${p.y}" r="46" fill="#cdbb8c" stroke="#6a5330" stroke-width="4"/>`).join('');
+  return svg(W, H, `<rect width="${W}" height="${H}" fill="#d9c9a0"/><rect x="16" y="16" width="${W - 32}" height="${H - 32}" fill="none" stroke="#6a5330" stroke-width="6"/>
+    <ellipse cx="${(n.reedmere.x + n.undercroft.x) / 2}" cy="${n.reedmere.y - 10}" rx="${(n.undercroft.x - n.reedmere.x) / 2 + 150}" ry="70" fill="#8fb3bd" opacity=".75"/>
+    <path d="M${(n.fenward.x + n.foundry.x) / 2} ${n.orchard.y + 50} q-40 120 0 210 t-10 ${H - n.orchard.y - 260}" stroke="#8fb3bd" stroke-width="30" fill="none"/>
+    ${reeds}
+    <path d="M${at('brinemoor')} Q${(n.brinemoor.x + n.fenward.x) / 2} ${n.fenward.y - 46} ${at('fenward')} T${at('foundry')}" stroke="#6a5330" stroke-width="7" stroke-dasharray="18 12" fill="none"/>
+    <rect x="${n.shore.x - 190}" y="${n.shore.y - 88}" width="${n.deep.x - n.shore.x + 380}" height="176" rx="26" fill="#3a3f47" opacity=".55" stroke="#2a2018" stroke-width="5"/>
+    ${dots}`);
 }
 function titleSvg() {
   return svg(1536, 1024, `<rect width="1536" height="1024" fill="#0f1a20"/><circle cx="1100" cy="300" r="420" fill="#16303a"/><path d="M0 820 Q400 740 768 800 T1536 780 V1024 H0 Z" fill="#0b1317"/><path d="M620 760 Q600 330 768 250 Q936 330 916 760 Z" fill="#b8903e" stroke="#06090b" stroke-width="16" stroke-linejoin="round"/><path d="M776 262 l-30 190 l44 80 l-28 210" stroke="#06090b" stroke-width="10" fill="none"/><rect x="580" y="750" width="376" height="40" rx="14" fill="#96712a" stroke="#06090b" stroke-width="14"/><circle cx="300" cy="880" r="10" fill="#ffd27a"/><circle cx="300" cy="880" r="40" fill="#ffd27a" opacity=".15"/>`);

@@ -87,6 +87,10 @@ export function serialize(s) { return JSON.stringify(s); }
 export function deserialize(text) {
   const s = JSON.parse(text);
   if (!s || s.v !== SAVE_VERSION || !s.chars || !s.chars.hero) throw new Error('This is not a Bellfall save, or it is from an incompatible version.');
+  // saves from before Chapters Two and Three existed: carry the bell's fate forward and offer the next chapter
+  const bell = s.quests && s.quests.bell;
+  if (bell && bell.done && !s.flags.ch2 && !s.pendingChapter) { s.flags['bell_' + bell.outcome] = true; s.pendingChapter = 2; }
+  if (s.quests && s.quests.listeners && s.quests.listeners.done && !s.flags.ch3 && !s.pendingChapter) s.pendingChapter = 3;
   s.settings = { ...structuredClone(DEFAULT_SETTINGS), ...s.settings, autopause: { ...DEFAULT_SETTINGS.autopause, ...(s.settings || {}).autopause } };
   return s;
 }

@@ -45,8 +45,8 @@ export default {
         { t: `It isn't him anymore. Put it down.`, to: 'fight' },
         { t: `Back away.` }] },
       rest1: { s: 'odo', t: `Tam Marrin. Gate-hand, second watch. You were late for every shift of your life, you little... Tam. It's Odo. You can stand down.`, to: 'rest2' },
-      rest2: { s: 'narrator', t: `The thing that was Tam Marrin stops folding. Unpins the badge. Holds it out. Then there is only a robe on the floor, and a sound like a breath let go.`, fx: 'resolve:fd_tam flag:tam_done flag:tam_rest give:tams_badge quest:tam:3 xp:60 approve:odo:+2 dialogue:tam_after' },
-      rest_lore: { s: 'narrator', t: `One note, held. The Hushed thing goes still, as if listening to its own name. It unpins the badge and sets it on the cot. Then there is only a robe on the floor.`, fx: 'resolve:fd_tam flag:tam_done flag:tam_rest give:tams_badge quest:tam:3 xp:60 approve:odo:+1 approve:ilse:+1 dialogue:tam_after' },
+      rest2: { s: 'narrator', t: `The thing that was Tam Marrin stops folding. Unpins the badge. Holds it out. Then there is only a robe on the floor, and a sound like a breath let go.`, fx: 'resolve:fd_tam flag:tam_done flag:tam_rest give:tams_badge xp:60 approve:odo:+2 dialogue:tam_after' },
+      rest_lore: { s: 'narrator', t: `One note, held. The Hushed thing goes still, as if listening to its own name. It unpins the badge and sets it on the cot. Then there is only a robe on the floor.`, fx: 'resolve:fd_tam flag:tam_done flag:tam_rest give:tams_badge xp:60 approve:odo:+1 approve:ilse:+1 dialogue:tam_after' },
       fight: { s: 'narrator', t: `It hears the steel leave the scabbard, and it remembers what a gate-hand does about that.`, fx: 'approve:odo:-1 combat:fd_tam' },
       done: { s: 'narrator', t: `An empty cot. A folded blanket that is not there.` },
     },
@@ -99,8 +99,9 @@ export default {
     },
   },
   final_choice: {
-    start: [['', 'a']],
+    start: [['done:bell', 'after'], ['', 'a']],
     nodes: {
+      after: { s: 'narrator', t: `The fate of the Low Bell is decided. Whatever you chose, the vault is only a room now.` },
       a: { if: 'flag:ledger_kept|flag:ledger_burned', else: 'a2', s: 'narrator', t: `The Tongue is in your hands. Hang it, and the bell rings, and the Hush is paid in the dead of Brinemoor, as it always has been. Break the bell, and the dead go free, and nothing stands between the town and the quiet.`, to: 'odo' },
       a2: { s: 'narrator', t: `The Tongue is in your hands. You do not fully understand what the Cantor meant by "feed". You understand enough to be afraid of it. Hang the Tongue and the bell rings again. Break the bell and it never will.`, to: 'odo' },
       odo: { if: 'party:odo', else: 'sable', s: 'odo', t: `I swore to keep that town alive. Ring it.`, to: 'odo2' },

@@ -92,19 +92,24 @@ export const isVisible = (rt, x, y) => { const cx = cellOf(x), cy = cellOf(y); r
 export const isExplored = (rt, x, y) => { const cx = cellOf(x), cy = cellOf(y); return cx >= 0 && cy >= 0 && cx < rt.grid.w && cy < rt.grid.h && rt.explored[cy * rt.grid.w + cx] === 1; };
 
 /** What is under a world point? Returns { kind, ref } or null. */
-export function pick(rt, state, wx, wy, slop = 26) {
-  let best = null, bd = Infinity;
+/** What is under a tap. `want` narrows it while aiming an ability: 'party' picks only companions, 'enemy' only enemies. */
+export function pick(rt, state, wx, wy, slop = 26, want = null) {
+  let best = null, bd = Infinity, party = null;
   const consider = (kind, ref, x, y, r) => { const d = Math.hypot(wx - x, wy - y) - r; if (d < slop && d < bd) { bd = d; best = { kind, ref }; } };
   for (const a of rt.world.actors) {
     if (!a.alive || a.removed) continue;
     if (a.team === 'enemy' && !isVisible(rt, a.x, a.y)) continue;
+    if (want && a.team !== want) continue;
+    if (a.team === 'party' && !want) { const d = Math.hypot(wx - a.x, wy - (a.y - 26)) - a.r; if (d < 6) party = party && party.d <= d ? party : { d, ref: a }; continue; }
     consider('actor', a, a.x, a.y - 26, a.r + 10);
   }
+  if (want) return best;
   for (const e of [...rt.npcs, ...rt.interactables, ...rt.containers]) {
     if (!entityVisible(state, e) || !isExplored(rt, e.x, e.y)) continue;
     consider(e.kind, e, e.x, e.y - 18, 20);
   }
-  if (best) return best;
+  if (best) return best;            // enemies, people and objects win over a companion standing in front of them
+  if (party) return { kind: 'actor', ref: party.ref };
   for (const ex of rt.def.exits) if (wx >= ex.x * CELL - 8 && wy >= ex.y * CELL - 8 && wx < (ex.x + ex.w) * CELL + 8 && wy < (ex.y + ex.h) * CELL + 8) return { kind: 'exit', ref: ex };
   return null;
 }

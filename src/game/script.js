@@ -90,8 +90,8 @@ export function run(s, fx, host = {}) {
       case 'dialogue': host.startDialogue && host.startDialogue(p[1]); break;
       case 'banter': host.banter && host.banter(p[1]); break;
       case 'ending': s.ending = p[1]; break;
-      case 'finale': s.finale = p[1]; host.finale && host.finale(p[1]); break;
-      case 'chapter': host.chapter && host.chapter(+p[1]); break;
+      case 'finale': if (p[1]) s.finale = p[1]; host.finale && host.finale(s.finale); break; // bare `finale` replays the ending already chosen
+      case 'chapter': s.pendingChapter = +p[1]; host.chapter && host.chapter(+p[1]); break;
       case 'party': host.partySwap && host.partySwap(); break;
       case 'heal': host.healParty && host.healParty(); break;
       case 'respec': host.respec && host.respec(); break;

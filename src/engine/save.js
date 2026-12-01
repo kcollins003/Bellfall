@@ -37,7 +37,11 @@ export function importSave() {
   return new Promise((resolve, reject) => {
     const inp = document.createElement('input');
     inp.type = 'file'; inp.accept = '.json,application/json,text/plain';
-    inp.onchange = async () => { try { const f = inp.files[0]; if (!f) return reject(new Error('No file chosen')); resolve(deserialize(await f.text())); } catch (e) { reject(e); } };
+    inp.style.cssText = 'position:fixed;left:-999px;top:0;opacity:0';
+    document.body.appendChild(inp); // iOS Safari only reports a choice for inputs that are in the page
+    const done = () => setTimeout(() => inp.remove(), 0);
+    inp.onchange = async () => { try { const f = inp.files[0]; if (!f) return reject(new Error('No file chosen')); resolve(deserialize(await f.text())); } catch (e) { reject(new Error(e instanceof SyntaxError ? 'That file is not a Bellfall save.' : e.message)); } finally { done(); } };
+    inp.addEventListener('cancel', () => { done(); reject(new Error('Import cancelled.')); });
     inp.click();
   });
 }

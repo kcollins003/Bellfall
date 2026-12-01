@@ -75,7 +75,7 @@ export default {
       partyStart: [24, 42], onWin: 'give:reliquary_key give:drowned_hammer',
       sim: { level: 3, tier: 1 }, target: [0.75, 0.9], note: 'First big telegraph (Bell-Slam). Drops the Reliquary Key.' },
     { id: 'fd_tam', aggro: 0, talk: 'tam', enemies: [{ def: 'tam', x: 43, y: 36 }],
-      partyStart: [40, 38], onWin: 'flag:tam_done flag:tam_slain give:tams_badge quest:tam:3 dialogue:tam_after',
+      partyStart: [40, 38], onWin: 'flag:tam_done flag:tam_slain give:tams_badge dialogue:tam_after',
       sim: { level: 4, tier: 1 }, target: [0.85, 0.96], note: 'Odo\'s brother. Can be laid to rest without a fight.' },
     { id: 'fd_gallery', aggro: 7, enemies: [{ def: 'wisp', x: 13, y: 23 }, { def: 'wisp', x: 36, y: 24 }, { def: 'thrall', x: 20, y: 24 }, { def: 'thrall', x: 28, y: 24 }, { def: 'thrall', x: 24, y: 22 }],
       partyStart: [24, 27], sim: { level: 4, tier: 2 }, target: [0.75, 0.9], note: 'Biggest pack. Can be bypassed through the flue.' },

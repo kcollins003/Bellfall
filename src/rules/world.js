@@ -6,14 +6,15 @@ import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { ENEMIES } from '../data/enemies.js';
 import { attackRoll, enemyStats, CRIT_MULT, derive } from './rules.js';
 import { rollDice } from '../engine/rng.js';
-import { findPath, walkablePx, los } from './path.js';
+import { findPath, walkablePx, los, nearestWalkable, cellOf } from './path.js';
 import { think } from './ai.js';
 
+export const LAPSE_ROUNDS = 12;
 export const BASIC = { id: 'basic', name: 'Attack', kind: 'active', target: 'enemy', range: 'weapon', cast: BASIC_WINDUP, cd: 0, attack: { vs: 'guard' }, fx: [{ dmg: 'weapon', mult: 1 }] };
 export const abilityOf = id => (id === 'basic' ? BASIC : ABILITIES[id]);
 
 export function createWorld(grid, rng, opts = {}) {
-  return { grid, rng, tick: 0, actors: [], byId: {}, events: [], inCombat: false, difficulty: opts.difficulty || 'normal', collect: opts.collect !== false, nextId: 1, over: null, gates: [] };
+  return { grid, rng, tick: 0, lastHostile: 0, lapsed: false, actors: [], byId: {}, events: [], inCombat: false, difficulty: opts.difficulty || 'normal', collect: opts.collect !== false, nextId: 1, over: null, gates: [] };
 }
 const emit = (w, e) => { if (w.collect) w.events.push(e); };
 
@@ -46,7 +47,7 @@ export function addEnemyActor(w, defId, x, y, encId, extra = {}) {
   const d = ENEMIES[defId], st = enemyStats(defId, w.difficulty);
   return baseActor(w, {
     team: 'enemy', name: d.name, defId, x, y, r: d.r || 12, hp: st.maxHp, maxHp: st.maxHp, st, abilities: d.abilities || [],
-    encId, aggroR: (extra.aggro ?? 6) * CELL, ccResist: d.ccResist ?? 1, boss: !!d.boss, ai: { preset: d.range ? 'ranged' : 'melee', auto: true, dodge: false }, ...extra,
+    encId, home: { x, y }, aggroR: (extra.aggro ?? 6) * CELL, ccResist: d.ccResist ?? 1, boss: !!d.boss, ai: { preset: d.range ? 'ranged' : 'melee', auto: true, dodge: false }, ...extra,
   });
 }
 
@@ -106,10 +107,10 @@ export function orderAbility(w, a, abilityId, targetId, manual = true) {
 // ---- combat start / end ----
 export function startCombat(w, encId) {
   let any = false;
-  for (const a of w.actors) if (a.team === 'enemy' && a.alive && !a.active && (encId == null || a.encId === encId)) { a.active = true; any = true; }
+  for (const a of w.actors) if (a.team === 'enemy' && a.alive && !a.active && (encId == null || a.encId === encId)) { a.active = true; a.calm = false; a.intent = null; a.path = null; any = true; }
   if (!any) return;
   if (!w.inCombat) {
-    w.inCombat = true; w.combatStart = w.tick;
+    w.inCombat = true; w.combatStart = w.tick; w.lastHostile = w.tick;
     for (const a of w.actors) {
       if (!a.alive) continue;
       const init = w.rng.d(20) + (a.st.init || 0);
@@ -127,7 +128,26 @@ function checkCombatEnd(w) {
   if (!w.inCombat) return;
   const party = w.actors.filter(a => a.team === 'party');
   if (party.every(a => a.downed)) { w.inCombat = false; w.over = 'wipe'; emit(w, { type: 'wipe' }); return; }
-  if (w.actors.some(a => a.team === 'enemy' && a.active && a.alive)) return;
+  if (w.actors.some(a => a.team === 'enemy' && a.active && a.alive)) {
+    // Nobody has landed a blow for a long time (the sides cannot reach each other, or the party withdrew): break off.
+    if (w.tick - w.lastHostile > LAPSE_ROUNDS * ROUND_TICKS) {
+      w.inCombat = false; w.lapsed = true;
+      for (const a of w.actors) {
+        if (a.team === 'enemy' && a.active) {
+          if (a.summoned) { a.alive = false; a.removed = true; a.active = false; continue; }
+          if (!a.alive) continue;
+          a.active = false; a.hp = a.maxHp; a.statuses = []; a.cast = null; a.cds = {}; a.targetId = null; a.phasesDone = {}; a.calm = true; a.calmUntil = w.tick + 40;
+          a.intent = null; if (a.home) orderMove(w, a, a.home.x, a.home.y, false);
+        } else if (a.team === 'party') {
+          if (a.downed) { a.downed = false; a.hp = Math.max(1, Math.round(a.maxHp * 0.25)); emit(w, { type: 'revive', id: a.id }); }
+          a.statuses = []; a.cds = {}; a.cast = null; a.dodge = null; a.crescendo = 0; a.targetId = null; a.manual = false;
+          if (a.intent && a.intent.type !== 'move') a.intent = null;
+        }
+      }
+      emit(w, { type: 'combat_lapse' });
+    }
+    return;
+  }
   w.inCombat = false;
   const encs = [...new Set(w.actors.filter(a => a.team === 'enemy' && a.active && a.encId).map(a => a.encId))]
     .filter(id => !w.actors.some(a => a.encId === id && a.alive));
@@ -174,6 +194,7 @@ export function dealDamage(w, src, t, amount, info = {}) {
   if (sh) { absorbed = Math.min(sh.power, amt); sh.power -= absorbed; amt -= absorbed; if (sh.power <= 0) t.statuses.splice(t.statuses.indexOf(sh), 1); }
   t.hp -= amt;
   if (src !== t) t.lastHitBy = src.id;
+  if (src.team !== t.team) w.lastHostile = w.tick;
   for (let i = t.statuses.length - 1; i >= 0; i--) if (STATUSES[t.statuses[i].id].breakOnDamage && amt > 0) t.statuses.splice(i, 1);
   emit(w, { type: 'damage', src: src.id, id: t.id, amount: amt, absorbed, crit: !!info.crit, dot: info.dot, ability: info.ability });
   if (t.team === 'enemy' && !t.active) startCombat(w, t.encId);
@@ -384,13 +405,28 @@ function checkAggro(w) {
   const party = w.actors.filter(a => a.team === 'party' && !a.downed);
   for (const e of w.actors) {
     if (e.team !== 'enemy' || !e.alive || e.active || !e.aggroR) continue;
-    for (const p of party) if (dist(e, p) <= e.aggroR && los(w.grid, e.x, e.y, p.x, p.y)) { startCombat(w, e.encId); break; }
+    const sees = p => dist(e, p) <= e.aggroR && los(w.grid, e.x, e.y, p.x, p.y);
+    if (e.calm) { // broke off a fight nobody could finish: stays quiet until the party has gone out of sight (or attacks)
+      if (w.tick >= e.calmUntil && !party.some(sees)) e.calm = false;
+      continue;
+    }
+    for (const p of party) if (sees(p)) { startCombat(w, e.encId); break; }
+  }
+}
+
+/** Nobody stays inside a wall: a gate that shut on them, a save from an older map, a bad spawn. Put them on the nearest floor. */
+function unstick(w) {
+  for (const a of w.actors) {
+    if (!a.alive || walkablePx(w.grid, a.x, a.y)) continue;
+    const c = nearestWalkable(w.grid, cellOf(a.x), cellOf(a.y), 24);
+    if (c) { a.x = c[0] * CELL + CELL / 2; a.y = c[1] * CELL + CELL / 2; a.px = a.x; a.py = a.y; a.path = null; }
   }
 }
 
 /** Advance the world by one tick. */
 export function tickWorld(w) {
   w.tick++;
+  if (w.tick % 10 === 1) unstick(w);
   if (w.tick % 3 === 0) checkAggro(w);
   for (const a of w.actors) if (a.alive && !a.downed && a.statuses.length) tickStatuses(w, a);
   for (let i = 0; i < w.actors.length; i++) stepActor(w, w.actors[i]);

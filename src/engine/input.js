@@ -15,6 +15,7 @@ export function createInput(canvas, emit) {
   const xy = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   canvas.addEventListener('pointerdown', e => {
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already-released pointer */ }
+    if (e.isPrimary) reset(); // a first finger means any finger still on record is a lift the browser never reported
     const p = xy(e); pts.set(e.pointerId, p);
     if (pts.size === 1) {
       moved = false; lpFired = false; startT = performance.now(); sx = p.x; sy = p.y;
@@ -45,7 +46,10 @@ export function createInput(canvas, emit) {
     if (pts.size === 0 && !moved && !lpFired && performance.now() - startT < 450) emit('tap', p);
     if (pts.size < 2) { pinchD = 0; lastMid = null; }
   };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { pts.delete(e.pointerId); clearTimeout(lpTimer); });
+  const reset = () => { pts.clear(); clearTimeout(lpTimer); pinchD = 0; lastMid = null; };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', e => { pts.delete(e.pointerId); clearTimeout(lpTimer); moved = true; if (pts.size < 2) { pinchD = 0; lastMid = null; } });
+  window.addEventListener('blur', reset); document.addEventListener('visibilitychange', reset);
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('wheel', e => { e.preventDefault(); emit('zoom', { factor: e.deltaY < 0 ? 1.1 : 1 / 1.1, ...xy(e) }); }, { passive: false });
   window.addEventListener('keydown', e => {

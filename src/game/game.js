@@ -3,7 +3,7 @@
 import { TICK_MS, ROUND_TICKS, CELL } from '../rules/consts.js';
 import { tickWorld, orderMove, orderAttack, orderAbility, startCombat, addPartyActor, refreshPartyActor, abilityOf, dist, heal as healActor, dealDamage, eff, attackBonus, hasFlag } from '../rules/world.js';
 import { derive, gearVariant, hitChance, bestSkill, pendingChoices } from '../rules/rules.js';
-import { rollDice } from '../engine/rng.js';
+import { rollDice, avgDice } from '../engine/rng.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
 import { AREAS } from '../data/areas/index.js';
@@ -49,7 +49,7 @@ export function createGame(ui) {
     openShop: id => defer(() => ui.openShop(id)),
     startDialogue: id => defer(() => g.talk(id)),
     banter: id => g.banter(id),
-    chapter: n => defer(() => { g.autosave(); ui.showSlides(n, () => { if (n === 2) { g.runFx('flag:ch2'); g.enterArea('reedmere', 'start'); } else { g.runFx('flag:ch3 quest:still:1'); g.enterArea('shore', 'start'); } g.autosave(); }); }),
+    chapter: n => defer(() => { g.autosave(); ui.showSlides(n, () => { delete g.state.pendingChapter; if (n === 2) { g.runFx('flag:ch2'); g.enterArea('reedmere', 'start'); } else { g.runFx('flag:ch3 quest:still:1'); g.enterArea('shore', 'start'); } g.autosave(); }); }),
     finale: () => defer(() => { g.over = true; g.autosave(); ui.showSlides('final'); }),
     partySwap: () => defer(() => ui.openParty()),
     healParty: () => { for (const a of partyActors()) { a.hp = a.maxHp; a.downed = false; } },
@@ -65,6 +65,7 @@ export function createGame(ui) {
     g.state = state; g.over = false; g.log = []; g.paused = false; g.speedMul = state.settings.speed || 1;
     g.enterArea(state.areaId, state.entry || 'start', usePos);
     if (!usePos) g.autosave();
+    if (state.pendingChapter) host.chapter(state.pendingChapter); // the app was closed between chapters
   };
   g.enterArea = (areaId, entry, usePos = false) => {
     if (g.rt) savePositions(g.rt, g.state);
@@ -76,7 +77,7 @@ export function createGame(ui) {
     g.sel = g.state.party.slice();
     g.refreshParty();
     const h = W().byId.hero; g.cam.x = h.x; g.cam.y = h.y; g.cam.follow = true; clampCam();
-    g.updateMarker(); g.exitCooldown = 20;
+    g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true;
     g.addLog(`— ${g.rt.def.name} —`, 'head');
     if (first) g.toast(g.rt.def.name, 'area');
     savePositions(g.rt, g.state);
@@ -99,6 +100,14 @@ export function createGame(ui) {
     g.rt = createArea(g.state, g.state.areaId, g.state.entry, true);
     g.anims = {}; g.sel = g.state.party.slice(); g.refreshParty(true); g.updateMarker(); ui.hudDirty();
   };
+  /** Rebuild the current area in place (same positions): used when a setting that is baked into the world changes. */
+  g.reloadArea = () => {
+    if (!g.rt || W().inCombat) return false;
+    savePositions(g.rt, g.state);
+    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true);
+    g.anims = {}; g.pending = null; g.targeting = null; g.sel = g.state.party.slice(); g.refreshParty(); g.updateMarker(); g.wasInExit = true; ui.hudDirty();
+    return true;
+  };
   g.autosave = (force = false) => { if (!g.rt || (W().inCombat && !force)) return; savePositions(g.rt, g.state); writeSave('auto', g.state); g.lastSave = g.state.ticks; };
   g.saveTo = slot => { savePositions(g.rt, g.state); return writeSave(slot, g.state); };
 
@@ -106,7 +115,8 @@ export function createGame(ui) {
     g.marker = null;
     const s = g.state; if (!s || !g.rt) return;
     const order = Object.keys(QUESTS).filter(id => s.quests[id] && !s.quests[id].done);
-    const tracked = s.flags.tracked && order.includes(s.flags.tracked) ? s.flags.tracked : order[0];
+    const mains = order.filter(id => QUESTS[id].kind === 'main');
+    const tracked = s.flags.tracked && order.includes(s.flags.tracked) ? s.flags.tracked : (mains[mains.length - 1] || order[0]);
     g.tracked = tracked || null;
     if (!tracked) return;
     const st = QUESTS[tracked].stages[s.quests[tracked].stage]; if (!st || !st.marker) return;
@@ -140,6 +150,7 @@ export function createGame(ui) {
 
   // ---------- input ----------
   g.onInput = (type, e) => {
+    if (type === 'command' && e.name === 'cancel' && g.blocked && !g.dialogueOpen) { ui.dismiss(); return; }
     if (!g.rt || g.blocked || g.dialogueOpen) return;
     if (type === 'pan') { g.cam.x -= e.dx / g.cam.zoom; g.cam.y -= e.dy / g.cam.zoom; g.cam.follow = false; clampCam(); }
     else if (type === 'zoom') g.zoomBy(e.factor, e.x, e.y);
@@ -186,6 +197,14 @@ export function createGame(ui) {
     if (ab.target === 'downed') { const d = partyActors().filter(o => o.downed); if (d.length === 1) { orderAbility(W(), a, abilityId, d[0].id); return; } if (!d.length) return g.toast('Nobody is down.'); }
     g.targeting = { actor: actorId, ability: abilityId }; ui.hudDirty();
   };
+  /** The smallest tonic that would top this actor up, or the biggest one in the pack. */
+  g.pickTonic = a => {
+    const have = Object.values(ITEMS).filter(it => it.type === 'consumable' && countItem(g.state, it.id)).sort((x, y) => avgDice(x.heal) - avgDice(y.heal));
+    if (!have.length) return null;
+    const missing = a ? a.maxHp - a.hp : 0;
+    return (have.find(it => avgDice(it.heal) >= missing) || have[have.length - 1]).id;
+  };
+  g.tonicCount = () => Object.values(ITEMS).reduce((n, it) => n + (it.type === 'consumable' ? countItem(g.state, it.id) : 0), 0);
   g.useItem = (itemId, charId) => {
     const it = ITEMS[itemId], a = W().byId[charId];
     if (!it || it.type !== 'consumable' || !countItem(g.state, itemId) || !a) return false;
@@ -200,7 +219,8 @@ export function createGame(ui) {
 
   function selectedActors() { return g.sel.map(id => W().byId[id]).filter(a => a && !a.downed); }
   function onTap(e) {
-    const w = g.screenToWorld(e.x, e.y), p = pick(g.rt, g.state, w.x, w.y);
+    const w = g.screenToWorld(e.x, e.y), aim = g.targeting && ABILITIES[g.targeting.ability];
+    const p = pick(g.rt, g.state, w.x, w.y, aim ? 34 : 26, aim ? (aim.target === 'enemy' ? 'enemy' : 'party') : null);
     ui.inspect(null);
     if (g.targeting) { if (p && p.kind === 'actor') tryTarget(p.ref); else { g.targeting = null; ui.hudDirty(); } return; }
     const sel = selectedActors(); if (!sel.length) return;
@@ -320,10 +340,11 @@ export function createGame(ui) {
   function nameOf(id) { const a = W().byId[id]; return a ? a.name : '?'; }
   function processEvents() {
     const w = W(), ap = g.state.settings.autopause;
-    for (const e of w.events) {
+    const events = w.events.splice(0); // taken out first: if one event throws it is reported once, not replayed every frame
+    for (const e of events) {
       const a = w.byId[e.id], src = w.byId[e.src];
       switch (e.type) {
-        case 'combat_start': g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; break;
+        case 'combat_start': g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; g.pending = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; break;
         case 'cast': { const ab = abilityOf(e.ability); if (a.team === 'enemy' && ab.telegraph) { g.addLog(`${a.name} begins ${ab.name}!`, 'warn'); if (ap.telegraph && ab.telegraph === 'area') { g.togglePause(true); g.toast(`${a.name}: ${ab.name}. Move out of the ring!`, 'bad'); } } break; }
         case 'attack': {
           const ab = abilityOf(e.ability); const an = g.anims[e.src]; if (an && src && a) { const d = Math.hypot(a.x - src.x, a.y - src.y) || 1; an.lungeT = now(); an.lx = (a.x - src.x) / d; an.ly = (a.y - src.y) / d; }
@@ -347,10 +368,10 @@ export function createGame(ui) {
         case 'summon': { a.sprite = a.sprite || (a.defId && `en.${a.defId}`); g.rings.push({ x: a.x, y: a.y, r: 40, color: '#bfe9f5', t: now(), life: 500 }); g.addLog(`${a.name} rises.`, 'warn'); break; }
         case 'log': g.addLog(e.text, 'good'); break;
         case 'combat_end': onCombatEnd(e); break;
+        case 'combat_lapse': g.addLog('The fight breaks off. The enemy pulls back and recovers.', 'head'); g.toast('The fight breaks off.'); g.paused = false; g.targeting = null; g.sel = g.state.party.slice(); for (const p of partyActors()) p._lowWarned = false; g.autosave(); ui.hudDirty(); break;
         case 'wipe': g.addLog('The party has fallen.', 'bad'); ui.showDefeat(); break;
       }
     }
-    w.events.length = 0;
   }
   function onCombatEnd(e) {
     const w = W(), s = g.state;

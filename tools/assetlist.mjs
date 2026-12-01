@@ -4,6 +4,7 @@ import { AREAS } from '../src/data/areas/index.js';
 import { ABILITIES, STATUSES } from '../src/data/abilities.js';
 import { ITEMS } from '../src/data/items.js';
 import { ENEMIES } from '../src/data/enemies.js';
+import { WORLD_MAP } from '../src/data/quests.js';
 
 export const LOOKS = {
   hero_a: { name: 'Hero (look A)', color: '#c9a227', skin: '#e0b48c', hair: '#3a2a1c', combos: ['light.blade', 'medium.blade', 'heavy.blade', 'light.dagger', 'medium.dagger', 'light.bow', 'medium.bow', 'light.staff', 'medium.staff'],
@@ -96,7 +97,7 @@ export function requiredAssets() {
     id: c.asset, type: 'background', file: `assets/bg/${area.id}.${i}.png`, w: 1536, h: 1024, anchor: [0, 0], priority: 1, area: area.id, chunk: i,
     desc: `${area.name}, background ${i + 1} of ${area.chunks.length}. ${area.blurb}`,
   }));
-  add({ id: 'ui.worldmap', type: 'background', file: 'assets/ui/worldmap.png', w: 1536, h: 1024, anchor: [0, 0], priority: 2, desc: 'Hand-inked parchment map of the Brinemoor Reach: a walled coastal town in the west, a wide fen crossed by one causeway and a river with a bridge, a half-sunken foundry in the east.' });
+  add({ id: 'ui.worldmap', type: 'background', file: 'assets/ui/worldmap.png', w: WORLD_MAP.w, h: WORLD_MAP.h, anchor: [0, 0], priority: 2, desc: 'Hand-inked parchment map of the Brinemoor Reach, much wider than tall, no lettering. Each place below must sit at its stated spot (percent across, percent down) with calm parchment around it, because the game puts a label there: ' + Object.values(WORLD_MAP.nodes).map(n => `${n.name} (${n.desc.replace(/\.$/, '')}) at ${Math.round(n.x / WORLD_MAP.w * 100)}% across, ${Math.round(n.y / WORLD_MAP.h * 100)}% down`).join('; ') + '. A dashed road joins the three middle places from west to east and crosses a river by a bridge between the second and third. A long reedy mere runs behind the top row. The two bottom places are underground: draw them inside a dark inset cartouche in the lower right.' });
   add({ id: 'ui.title', type: 'background', file: 'assets/ui/title.png', w: 1536, h: 1024, anchor: [0, 0], priority: 2, desc: 'Title art: a great cracked bell hanging in a ruined tower above a fog-drowned marsh at dusk, one lantern lit far below.' });
   // party sprites: armor weight x weapon type
   for (const [look, L] of Object.entries(LOOKS)) for (const combo of L.combos) {

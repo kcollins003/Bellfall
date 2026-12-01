@@ -33,9 +33,13 @@ Each has approval (shown as "approves / disapproves"), banter, a talk menu, a sa
 Targets and measured win rates are in TUNING.md.
 
 ## Interface
-- **HUD:** portraits (tap select, tap again to centre, long-press for the sheet, ▲ = level-up waiting), quest line, combat log (tap to expand), ability bar for the selected character (long-press for numbers), All / Highlight / Speed, a large Pause.
+- **HUD:** portraits (tap select, tap again to centre, long-press for the sheet, ▲ = level-up waiting, one tap opens it out of combat), quest line, combat log (tap to expand), ability bar for the selected character (long-press for numbers), All / Highlight / Speed, a large Pause.
 - **Orders:** tap ground to move (whole party keeps formation), tap an enemy to attack, tap an ability then a target (abilities fire at the current target if there is one). Orders can be given while paused.
-- **Panels:** Inventory (shared pack, paper doll, compare), Character (math breakdowns, AI behavior, retrain), Journal (track a quest), Map (area map + world map fast travel), System (saves, export/import, difficulty, auto-pause).
+- **Panels:** Inventory (shared pack, paper doll, compare), Character (math breakdowns, AI behavior, retrain), Journal (track a quest), Map (area map + world map fast travel), System (saves, export/import, difficulty that applies at once, auto-pause, *Report a problem*).
+- **Taps:** enemies, people and objects win over a companion standing in front of them; while aiming an ability only valid targets can be picked. A window or dialogue that opens under a tapping finger ignores input for a third of a second, so a walk-tap can never pick a travel destination or an answer.
+- **World map:** wider than tall and always shown whole (`WORLD_MAP.w/h` in quests.js), so node positions are positions on the painted map. Places sit on three rows; a test keeps their labels from overlapping on the smallest phone.
+- **Fights that cannot finish** break off after 12 rounds without a blow landed by either side (DECISIONS 45). A defeat offers a retry one difficulty step down.
+- **Updates and errors:** the title and System panel show the build. The app checks for a new build when it returns to the foreground and switches at the title screen. Errors are recorded on the device and shown in the problem report.
 
 ## Data model
 - `state` (src/game/state.js) is the whole save: characters, party, xp, gold, inventory, flags, quests, dead encounters, opened containers, fired triggers, explored fog, settings.
@@ -43,4 +47,4 @@ Targets and measured win rates are in TUNING.md.
 - Area files define layout ops, props, entries, exits, gates, NPCs, interactables, containers, triggers and encounters. Adding a chapter means adding area, dialogue, quest and item data, plus manifest entries.
 
 ## Asset pipeline
-`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk; sprites 256x320 drawn at 0.3 scale, anchored at the feet; portraits 256; icons 128. See ART_PLAN.md.
+`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk (the world map is 1536x640); sprites 256x320 drawn at 0.3 scale, anchored at the feet; portraits 256; icons 128. See ART_PLAN.md.

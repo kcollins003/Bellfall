@@ -88,6 +88,13 @@ test('areas: everything the player must reach is reachable; gates really block',
 });
 test('world map nodes point at real areas and entries', () => {
   for (const [id, n] of Object.entries(WORLD_MAP.nodes)) { assert.ok(AREAS[id]); assert.ok(AREAS[id].entries[n.entry]); }
+  // With every place unlocked, no two labels may overlap or leave the map, even on a 568x320 phone
+  // (map box about 492x205 CSS px; a label is about 20 + 7.6 px per character wide, at least 92, and 50 tall).
+  const bw = 492, bh = bw * WORLD_MAP.h / WORLD_MAP.w, boxes = Object.entries(WORLD_MAP.nodes).map(([id, n]) => { const w = Math.max(92, 20 + 7.6 * n.name.length), cx = n.x / WORLD_MAP.w * bw, cy = n.y / WORLD_MAP.h * bh; return { id, l: cx - w / 2, r: cx + w / 2, t: cy - 25, b: cy + 25 }; });
+  for (const a of boxes) {
+    assert.ok(a.l >= 0 && a.r <= bw && a.t >= 0 && a.b <= bh, `world map label for ${a.id} leaves the map`);
+    for (const b of boxes) if (a.id < b.id) assert.ok(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t, `world map labels for ${a.id} and ${b.id} overlap on a small phone`);
+  }
 });
 test('asset manifest covers every sprite and icon the data refers to', () => {
   const m = JSON.parse(fs.readFileSync(new URL('../assets/manifest.json', import.meta.url)));

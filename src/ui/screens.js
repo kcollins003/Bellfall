@@ -28,6 +28,7 @@ export function createScreens(root, g, ui) {
     const show = () => {
       if (!nodeId) return end();
       const v = enterNode(s, id, nodeId, g.host);
+      if (dlg.classList.contains('hidden') || v.choices.length > 1) arm(dlg, dlg.classList.contains('hidden') ? 320 : 240); // just opened, or a real choice: a stray second tap must not pick an answer
       clear(dlg); dlg.classList.remove('hidden');
       const go = next => { nodeId = next ? resolveNode(s, id, next) : null; show(); };
       const choices = h('div.choices');
@@ -51,21 +52,26 @@ export function createScreens(root, g, ui) {
   }, true);
 
   // ---------------- modal plumbing ----------------
+  /** A window that appears under a finger that was tapping to walk must not act on that tap: it ignores input for a moment. */
+  function arm(el, ms = 320) { el.classList.add('arming'); clearTimeout(el._arm); el._arm = setTimeout(() => el.classList.remove('arming'), ms); }
   let modalOpen = false;
   function showModal(content, { wide = false, onClose = null, dismiss = true } = {}) {
-    if (!modalOpen) { modalOpen = true; g.blocked++; }
+    if (!modalOpen) { modalOpen = true; g.blocked++; arm(modal); }
     clear(modal); modal.classList.remove('hidden');
     const box = h('div.mbox', { class: wide ? 'wide' : '' }, content);
     modal.append(box); modal._onClose = onClose;
-    modal.onclick = e => { if (e.target === modal && dismiss) closeModal(); };
+    modal._esc = dismiss ? closeModal : null;
+    modal.onclick = e => { if (e.target === modal && modal._esc && !modal.classList.contains('arming')) modal._esc(); };
     return box;
   }
+  /** Escape / controller B: close the open modal if it may be closed. True when a modal swallowed the press. */
+  function dismiss() { if (!modalOpen) return false; modal._esc && modal._esc(); return true; }
   function closeModal() { if (!modalOpen) return; modalOpen = false; g.blocked--; modal.classList.add('hidden'); const f = modal._onClose; modal._onClose = null; f && f(); ui.hudDirty(); }
   function confirm(text, yes, yesLabel = 'Yes', noLabel = 'Cancel') {
-    const prev = [...modal.childNodes], wasOpen = modalOpen, prevClose = modal._onClose;
-    const restore = () => { if (wasOpen) { clear(modal); modal.append(...prev); modal._onClose = prevClose; } else closeModal(); };
+    const prev = [...modal.childNodes], wasOpen = modalOpen, prevClose = modal._onClose, prevEsc = modal._esc;
+    const restore = () => { if (wasOpen) { clear(modal); modal.append(...prev); modal._onClose = prevClose; modal._esc = prevEsc; } else closeModal(); };
     if (!modalOpen) { modalOpen = true; g.blocked++; }
-    clear(modal); modal.classList.remove('hidden'); modal.onclick = null;
+    clear(modal); modal.classList.remove('hidden'); modal._esc = restore; modal._onClose = null;
     modal.append(h('div.mbox.small', null, h('div.mtext', null, text), h('div.row', null, h('button.act', { onclick: () => { restore(); yes(); } }, yesLabel), h('button.act.ghost', { onclick: restore }, noLabel))));
   }
 
@@ -115,9 +121,10 @@ export function createScreens(root, g, ui) {
   function openWorldMap(fromPanel = false) {
     const s = g.state, here = s.areaId;
     const nodes = Object.entries(WORLD_MAP.nodes).filter(([id, n]) => !n.needs || test(s, n.needs));
-    const map = h('div.wmap', { style: { backgroundImage: `url(${Assets.url(WORLD_MAP.asset)})` } },
-      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / 1536 * 100) + '%', top: (n.y / 1024 * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : id === 'shore' && here === 'deep' ? 'south' : n.entry; g.enterArea(id, entry); g.autosave(); } },
+    const map = h('div.wmap', { style: { backgroundImage: `url(${Assets.url(WORLD_MAP.asset)})`, aspectRatio: `${WORLD_MAP.w} / ${WORLD_MAP.h}` } },
+      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / WORLD_MAP.w * 100) + '%', top: (n.y / WORLD_MAP.h * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : id === 'shore' && here === 'deep' ? 'south' : n.entry; g.enterArea(id, entry); g.autosave(); } },
         h('span.pin'), h('b', null, n.name), h('span.small', null, id === here ? 'You are here' : s.visited.includes(id) ? 'Travel' : 'Travel (new)'))));
+    map.style.setProperty('--ratio', WORLD_MAP.w / WORLD_MAP.h);
     showModal([h('div.mtitle', null, 'The Brinemoor Reach'), map, h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Stay here'))], { wide: true, onClose: () => { // step the party back off the exit
       g.exitCooldown = 60; } });
   }
@@ -137,9 +144,11 @@ export function createScreens(root, g, ui) {
     render();
   }
   function showDefeat() {
+    const order = Object.keys(DIFFICULTY), at = order.indexOf(g.state.settings.difficulty), easier = at > 0 ? order[at - 1] : null;
+    const retry = diff => { try { const st = readSave('auto'); if (diff) st.settings.difficulty = diff; closeModal(); g.rt = null; g.start(st, true); if (diff) { g.autosave(true); ui.toast(`Difficulty: ${DIFFICULTY[diff].name}. Change it back under Menu › System.`); } } catch (e) { ui.toast(e.message); } };
     showModal([h('div.mtitle', null, 'The party has fallen'), h('div.mtext', null, 'The quiet closes over you. The last autosave was made just before this fight.'),
-      h('div.small.dim', null, 'Tips: pause and focus one enemy at a time, step out of red rings, break casts with a stun, and drink tonics. Difficulty can be changed under Menu → System.'),
-      h('div.row', null, h('button.act', { onclick: () => { try { const st = readSave('auto'); closeModal(); g.rt = null; g.start(st, true); } catch (e) { ui.toast(e.message); } } }, 'Try again'), h('button.act.ghost', { onclick: () => { closeModal(); toTitle(); } }, 'Title screen'))], { dismiss: false });
+      h('div.small.dim', null, 'Tips: pause and focus one enemy at a time, step out of red rings, break casts with a stun, and drink tonics.'),
+      h('div.row', null, h('button.act', { onclick: () => retry(null) }, 'Try again'), easier ? h('button.act.ghost', { onclick: () => retry(easier) }, `Try again on ${DIFFICULTY[easier].name}`) : null, h('button.act.ghost', { onclick: () => { closeModal(); toTitle(); } }, 'Title screen'))], { dismiss: false });
   }
   function showInstall() {
     showModal([h('div.mtitle', null, 'Install Bellfall'), h('div.mtext', null, h('b', null, 'iPhone / iPad: '), 'open this page in Safari, tap the Share button, then "Add to Home Screen". Launch it from the icon and turn the phone sideways. It then runs full-screen and works offline.'),
@@ -149,17 +158,18 @@ export function createScreens(root, g, ui) {
 
   // ---------------- title and character creation ----------------
   function toTitle() {
+    if (ui.updateReady) { ui.updateReady = false; location.reload(); return; } // a new build was fetched while playing
     g.rt = null; g.state = null; ui.hud.el.classList.add('hidden');
     clear(title); title.classList.remove('hidden'); title.style.backgroundImage = `url(${Assets.url('ui.title')})`;
     const last = latestSlot();
-    const load = () => showModal([h('div.mtitle', null, 'Load game'), SLOTS.map(sl => { const m = readMeta(sl); return h('div.saverow', null, h('div', null, h('b', null, SLOT_NAMES[sl]), h('div.small.dim', null, m ? `${m.name}, level ${m.level} ${m.cls} · ${m.area}` : 'Empty')), m ? h('button.small', { onclick: () => { closeModal(); begin(readSave(sl), true); } }, 'Load') : null); }), h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Back'))]);
+    const load = () => showModal([h('div.mtitle', null, 'Load game'), SLOTS.map(sl => { const m = readMeta(sl); return h('div.saverow', null, h('div', null, h('b', null, SLOT_NAMES[sl]), h('div.small.dim', null, m ? `${m.name}, level ${m.level} ${m.cls} · ${m.area}` : 'Empty')), m ? h('button.small', { onclick: () => { try { const st = readSave(sl); closeModal(); begin(st, true); } catch (e) { ui.toast('That save could not be loaded: ' + e.message, 'bad'); } } }, 'Load') : null); }), h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Back'))]);
     title.append(h('div.tbox', null, h('h1', null, 'BELLFALL'), h('div.sub', null, 'A tale of the Brinemoor Reach, in three chapters'),
-      last ? h('button.act', { onclick: () => begin(readSave(last.slot), true) }, `Continue: ${last.name}, level ${last.level} · ${last.area}`) : null,
+      last ? h('button.act', { onclick: () => { try { begin(readSave(last.slot), true); } catch (e) { ui.toast('That save could not be loaded: ' + e.message, 'bad'); } } }, `Continue: ${last.name}, level ${last.level} · ${last.area}`) : null,
       h('button.act', { class: last ? 'ghost' : '', onclick: creation }, 'New game'),
       last ? h('button.act.ghost', { onclick: load }, 'Load game') : null,
       h('button.act.ghost', { onclick: async () => { try { begin(await importSave(), true); } catch (e) { ui.toast(e.message); } } }, 'Import a save file'),
       h('button.act.ghost', { onclick: showInstall }, 'How to install'),
-      h('div.small.dim', null, 'v0.2 · all three chapters · placeholder art')));
+      h('div.small.dim', null, `v${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)} · placeholder art`)));
   }
   function begin(state, usePos) { title.classList.add('hidden'); ui.hud.el.classList.remove('hidden'); requestPersistence(); g.start(state, usePos); }
 
@@ -196,5 +206,12 @@ export function createScreens(root, g, ui) {
     render();
   }
 
-  return { openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showSlides, openParty, showDefeat, showInstall, confirm, toTitle, closeModal };
+  /** Everything needed to chase a bug from a phone: build, device, where the player is, and any recorded errors. */
+  function showReport() {
+    const text = ui.problemReport(), ta = h('div.report', null, text);
+    const copy = async () => { try { await navigator.clipboard.writeText(text); ui.toast('Copied. Paste it into your message.', 'good'); } catch (e) { const r = document.createRange(); r.selectNodeContents(ta); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); ui.toast('Selected. Tap Copy in the bubble above the text.'); } };
+    showModal([h('div.mtitle', null, 'Report a problem'), h('div.small.dim', null, 'Copy this and send it along with what you were doing. It holds no personal information: just the build, your device, where you are in the game, and any errors the game recorded.'), ta,
+      h('div.row', null, h('button.act', { onclick: copy }, 'Copy'), h('button.act.ghost', { onclick: closeModal }, 'Close'))], { wide: true });
+  }
+  return { showReport, openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showSlides, openParty, showDefeat, showInstall, confirm, toTitle, closeModal, dismiss };
 }

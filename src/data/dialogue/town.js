@@ -88,7 +88,8 @@ export default {
       joined: { s: 'odo', t: `Odo. "Sergeant" is for people I'm allowed to shout at.` },
       alone: { s: 'odo', t: `Then you'll die alone, and I'll have opened the gate for it. ...Fine. It's open. I'll be here when you change your mind.` },
       later: { s: 'odo', t: `Changed your mind? The fen hasn't.`, c: [
-        { t: `Come with me.`, to: 'joined', fx: 'join:odo quest:tam:start' }, { t: `Not yet.` }] },
+        { t: `Come with me.`, to: 'joined', if: '!flag:tam_done', fx: 'join:odo quest:tam:start' },
+        { t: `Come with me. There's something of your brother's you should have.`, to: 'joined', if: 'flag:tam_done', fx: 'join:odo' }, { t: `Not yet.` }] },
     },
   },
   sable: {
