@@ -118,13 +118,47 @@ export const QUESTS = {
       withheld: 'You kept the name from Marl. She does not know what she is missing, which was the idea.',
     },
   },
+  muster: {
+    name: 'The Last Muster', kind: 'companion', who: 'odo', xp: 80,
+    intro: 'What is left of the East Gate deserters is camped in the Drowned Orchard, east of Stiltwick. They were Odo\'s watch.',
+    stages: { 1: { text: 'Find Corrin Wace and the deserters in the Drowned Orchard.', marker: { area: 'orchard', x: 14, y: 9 } } },
+    outcomes: { returned: 'Odo called the muster, and they answered. They are going back to the wall.', judged: 'The deserters died as deserters. Odo said the words over them himself.', released: 'You let them go. Odo did not argue. He did not agree, either.' },
+  },
+  share: {
+    name: 'The Third Share', kind: 'companion', who: 'sable', xp: 80,
+    intro: 'Sable\'s reed-runner was sold on, seized, and now sits impounded at an Assessor\'s hard in the Drowned Orchard.',
+    stages: { 1: { text: 'Get Sable\'s boat back from Assessor Brand in the Drowned Orchard.', marker: { area: 'orchard', x: 29, y: 22 } } },
+    outcomes: { paid: 'You paid the fine. Sable framed the receipt.', stolen: 'You cut the boat loose in the night. Sable was insufferable for a week.', taken: 'The Assessor\'s last assessment was of his own position.', burned: 'Sable burned her own boat on the water and watched until it sank.' },
+  },
+  eighth: {
+    name: 'The Eighth Note', kind: 'companion', who: 'ilse', xp: 80,
+    intro: 'A Chimewright tuning-stone stands in the Drowned Orchard. Ilse wants to know whether the eighth note can be sung by the living.',
+    stages: { 1: { text: 'Bring Ilse to the tuning-stone in the Drowned Orchard.', marker: { area: 'orchard', ref: 'tuning_stone' } } },
+    outcomes: { learned: 'Ilse struck the stone, stood her ground, and learned the eighth note as a gift instead of a theft.', left: 'You read the stone and left it silent. Some notes can wait.' },
+  },
+  chair: {
+    name: 'The Empty Chair', kind: 'side', xp: 120,
+    intro: 'Mother Oon wants her own name sealed in wax before she forgets it, so the roll will have it when she cannot give it.',
+    stages: {
+      1: { text: 'Fetch wax from the old bee-skeps in the Drowned Orchard.', marker: { area: 'orchard', ref: 'old_hives' } },
+      2: { text: 'Bring the wax to Mother Oon in Stiltwick.', marker: { area: 'reedmere', ref: 'oon' } },
+    },
+    outcomes: { sealed: 'Oon pressed her name into the wax with her thumb. It hangs by the hearth, in case.' },
+  },
+  king: {
+    name: 'A Name to Go By', kind: 'side', xp: 150,
+    intro: 'A crowned shade on the Sunless Shore has lost everything to the Still except the knowledge that he once had a name.',
+    stages: { 1: { text: 'Answer the crowned shade on the Sunless Shore.', marker: { area: 'shore', ref: 'king' } } },
+    outcomes: { named: 'You gave the king a name to go by. He went, and the Still got nothing.', refused: 'You refused him, and he took it as kings do.' },
+  },
   still: {
     name: 'The Quiet Deep', kind: 'main', xp: 0,
     intro: 'Under the Listeners lies the thing the Hush is only the edge of. It is waking.',
     stages: {
-      1: { text: 'Descend through the Quiet Deep.', marker: { area: 'deep', x: 24, y: 22 } },
-      2: { text: 'Face the Still.', marker: { area: 'deep', x: 24, y: 27 } },
-      3: { text: 'Decide who listens now.', marker: { area: 'deep', ref: 'the_quiet' } },
+      1: { text: 'Cross the Sunless Shore and find the last stair.', marker: { area: 'shore', x: 41, y: 29 } },
+      2: { text: 'Descend through the Quiet Deep.', marker: { area: 'deep', x: 24, y: 22 } },
+      3: { text: 'Face the Still.', marker: { area: 'deep', x: 24, y: 27 } },
+      4: { text: 'Decide who listens now.', marker: { area: 'deep', ref: 'the_quiet' } },
     },
     outcomes: {
       compact: 'You renewed the Compact. A new bell will be cast, and it will be fed.',
@@ -143,6 +177,8 @@ export const WORLD_MAP = {
     foundry: { name: 'The Drowned Foundry', x: 1260, y: 430, entry: 'map', needs: 'flag:found_foundry', desc: 'Where the bell was cast.' },
     reedmere: { name: 'Stiltwick', x: 520, y: 250, entry: 'map', needs: 'flag:ch2', desc: 'The village on the Reedmere.' },
     undercroft: { name: 'The Undercroft', x: 980, y: 210, entry: 'map', needs: 'flag:found_undercroft', desc: 'The Listeners\' hall.' },
-    deep: { name: 'The Quiet Deep', x: 1180, y: 700, entry: 'map', needs: 'flag:ch3', desc: 'Below everything.' },
+    orchard: { name: 'The Drowned Orchard', x: 700, y: 180, entry: 'map', needs: 'flag:ch2', desc: 'Flooded apple terraces east of Stiltwick.' },
+    shore: { name: 'The Sunless Shore', x: 1080, y: 520, entry: 'map', needs: 'flag:ch3', desc: 'Under the Undercroft.' },
+    deep: { name: 'The Quiet Deep', x: 1180, y: 700, entry: 'map', needs: 'flag:deep_open', desc: 'Below everything.' },
   },
 };

@@ -24,7 +24,7 @@ export default {
     { type: 'rock', x: 5, y: 10 }, { type: 'rock', x: 44, y: 7 },
   ],
   entries: { start: [24, 2], map: [24, 2] },
-  exits: [{ id: 'up', x: 22, y: 0, w: 5, h: 1, to: 'worldmap', label: 'Back up to the Undercroft' }],
+  exits: [{ id: 'up', x: 22, y: 0, w: 5, h: 1, to: 'worldmap', label: 'Back up to the Sunless Shore' }],
   gates: [],
   npcs: [],
   interactables: [
@@ -45,7 +45,7 @@ export default {
     { id: 'd_unsung', aggro: 6, enemies: [{ def: 'unsung', x: 21, y: 18 }, { def: 'unsung', x: 27, y: 18 }, { def: 'deepwisp', x: 19, y: 20 }, { def: 'deepwisp', x: 29, y: 20 }],
       partyStart: [24, 14], sim: { level: 8, tier: 4 }, target: [0.72, 0.88], note: 'The honour guard of a forgotten king.' },
     { id: 'd_still', aggro: 0, talk: 'still', enemies: [{ def: 'still', x: 24, y: 28 }],
-      partyStart: [24, 24], onWin: 'flag:still_done quest:still:3 dialogue:still_dies',
+      partyStart: [24, 24], onWin: 'flag:still_done quest:still:4 dialogue:still_dies',
       sim: { level: 8, tier: 4 }, target: [0.55, 0.75], note: 'Final boss: three waves of Quietlings and the Stillwave.' },
   ],
 };

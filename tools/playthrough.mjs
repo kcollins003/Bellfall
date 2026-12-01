@@ -281,6 +281,23 @@ try {
   await use('marl', ['Pip. His name']);
   await use('dallow');
   await goTo(36, 15); await goTo(39, 15, { radius: 70 }); await sleep(300); await untilQuiet(); await report('after echoes');
+  // ---------- the Drowned Orchard: companion quests ----------
+  await page.evaluate(() => { const g = window.__bellfall.game; g.setParty(['odo', 'sable', 'ilse']); }); await setSpeed(); await untilQuiet();
+  await travel([13, 28], 'The Drowned Orchard'); await shot('orchard'); await untilQuiet();
+  prefs = ['Odo. They\'re your watch', 'Deserters hang'];
+  await goTo(12, 14); await goTo(14, 11, { radius: 40 }); await sleep(400); await shot('corrin'); await untilQuiet();
+  if (!(await S()).flags.muster_done) { await use('corrin', ['Odo. They\'re your watch', 'Deserters hang']); await untilQuiet(); }
+  await use('or_camp'); await use('old_hives');
+  prefs = process.argv.includes('--peace') ? ['Sable. It\'s your boat', 'We\'re taking the boat'] : ['We\'re taking the boat'];
+  await goTo(20, 21); await goTo(25, 21, { radius: 40 }); await sleep(400); await untilQuiet();
+  for (let i = 0; i < 3 && !(await S()).flags.share_done; i++) { await use('brand', ['We\'re taking the boat']); await untilQuiet(); }
+  await report('after assessor');
+  await use('tuning_stone', ['Ilse. If you want to try it', 'Read the cutting', 'Leave it']); await sleep(500); await untilQuiet(); await report('after tuning stone'); await autoEquip();
+  if (process.argv.includes('--keeper')) { await goTo(39, 19); await sleep(300); await untilQuiet(); await use('or_keeper'); await report('after keeper'); }
+  await travel([0, 16], 'Stiltwick');
+  await use('oon', ['I brought the wax', 'Rest well']);
+  await use('hearth', ['Choose who travels']); await untilQuiet();
+  await goTo(30, 15); await goTo(42, 15);
   await travel([46, 15], 'The Undercroft');
   // ---------- the Undercroft ----------
   await shot('undercroft'); await untilQuiet();
@@ -291,9 +308,16 @@ try {
   await use('door_names', ['Veyra. The roll', '(Open Oren', '(Say the names', 'Break it down']); await untilQuiet(); await shot('name-door');
   await goTo(24, 12);
   await boss({ done: 'warden_done', met: 'met_warden', id: 'warden', at: [24, 8], say: process.argv.includes('--peace') ? ['Neither. I came to ask', 'Stand aside. I\'m going below'] : ['Stand aside. I\'m going below'], back: null });
-  for (let i = 0; i < 400 && (await S()).area !== 'deep'; i++) { await settle(); await sleep(120); }
+  for (let i = 0; i < 400 && (await S()).area !== 'shore'; i++) { await settle(); await sleep(120); }
   await report('CHAPTER TWO DONE');
   // ---------- Chapter Three: the Quiet Deep ----------
+  await untilQuiet(); await shot('shore');
+  await use('last_fire', ['Sit with Odo', 'Sit with Ilse', 'Sit with Veyra', 'Sit with Sable', 'Go on']); await untilQuiet();
+  await use('king', process.argv.includes('--peace') ? ['Take mine', 'Let me think'] : ['You had your name']); await sleep(400); await shot('king'); await untilQuiet();
+  await use('sh_court'); await report('after king');
+  await goTo(26, 11, { radius: 50 }); await sleep(300); await untilQuiet(); await use('sh_wrack'); await report('after shore quietlings'); await autoEquip();
+  await goTo(36, 20, { radius: 50 }); await sleep(300); await shot('herald'); await untilQuiet(); await report('after herald');
+  await travel([41, 31], 'The Quiet Deep');
   await untilQuiet(); await shot('deep');
   await goTo(24, 5, { radius: 50 }); await sleep(300); await untilQuiet(); await report('after quietlings');
   await use('dp_west'); await use('dp_east'); await autoEquip();

@@ -99,6 +99,21 @@
     0
    ],
    "status": "placeholder",
+   "id": "bg.orchard.0",
+   "type": "background",
+   "file": "assets/bg/orchard.0.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "The Drowned Orchard, background 1 of 1. Apple terraces the Reedmere took back a century ago. The trees still fruit. Nobody eats it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
    "id": "bg.undercroft.0",
    "type": "background",
    "file": "assets/bg/undercroft.0.png",
@@ -106,6 +121,21 @@
    "h": 1024,
    "priority": 1,
    "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "bg.shore.0",
+   "type": "background",
+   "file": "assets/bg/shore.0.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "The Sunless Shore, background 1 of 1. A beach of grey sand under a stone sky, on a lake that has never had a wave."
   },
   {
    "frames": 1,
@@ -1039,6 +1069,99 @@
     0.94
    ],
    "status": "placeholder",
+   "id": "npc.corrin",
+   "type": "sprite",
+   "file": "assets/sprites/npc_corrin.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.corrin",
+   "type": "portrait",
+   "file": "assets/portraits/corrin.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "npc.brand",
+   "type": "sprite",
+   "file": "assets/sprites/npc_brand.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.brand",
+   "type": "portrait",
+   "file": "assets/portraits/brand.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "npc.king",
+   "type": "sprite",
+   "file": "assets/sprites/npc_king.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.king",
+   "type": "portrait",
+   "file": "assets/portraits/king.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
    "id": "npc.brin",
    "type": "sprite",
    "file": "assets/sprites/npc_brin.png",
@@ -1552,6 +1675,38 @@
    "scale": 0.3,
    "priority": 1,
    "desc": "the Still: a vast, vaguely seated shape of absolute darkness with a thin pale rim, light bending into it"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.keeper",
+   "type": "sprite",
+   "file": "assets/sprites/en_keeper.png",
+   "w": 448,
+   "h": 448,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "the Orchard Keeper: a hulking grafting-engine of brass and living applewood, rooted legs, shears for hands, blossom growing from its joints"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.herald",
+   "type": "sprite",
+   "file": "assets/sprites/en_herald.png",
+   "w": 352,
+   "h": 448,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "the Herald of the Still: a tall thin figure of pale mist holding a long horn it never sounds, a dark halo behind it"
   },
   {
    "frames": 1,
@@ -4020,6 +4175,81 @@
    "h": 128,
    "priority": 4,
    "desc": "Item icon for \"The First Name\": The oldest name the Listeners kept. Nobody alive can pronounce it. It is enough to hold it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.musters_badge",
+   "type": "icon",
+   "file": "assets/icons/it_musters_badge.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Corporal's Whistle\": The East Gate muster-whistle. Corrin kept it through everything, in case anyone ever called the watch again."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.third_share",
+   "type": "icon",
+   "file": "assets/icons/it_third_share.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The Third Share\": The brass name-plate off a fast little reed-runner. Sable says a third of something is plenty, if it's yours."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.eighth_fork",
+   "type": "icon",
+   "file": "assets/icons/it_eighth_fork.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Ilse's Fork\": A tuning fork she cut herself, pitched to the eighth note. It only sounds when someone offers."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.orchard_heart",
+   "type": "icon",
+   "file": "assets/icons/it_orchard_heart.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Orchard Heart\": The brass-and-applewood core of the Keeper. It is warm, and smells faintly of cider."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.name_wax",
+   "type": "icon",
+   "file": "assets/icons/it_name_wax.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Skep Wax\": Old beeswax from the Drowned Orchard. Stiltwick seals names in it."
   },
   {
    "frames": 1,

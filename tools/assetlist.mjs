@@ -33,6 +33,9 @@ export const NPCS = {
   oon: { name: 'Mother Oon', color: '#6a6f8a', skin: '#c79a70', hair: '#f4f4f4', desc: 'a blind, very old namekeeper wrapped in knotted cords, smiling' },
   gull: { name: 'Gull', color: '#8a7a3a', skin: '#d6ad8c', hair: '#7a4a1c', desc: 'a wiry raft-trader hung with bottles and fish-hooks' },
   marl: { name: 'Marl', color: '#5a4a5a', skin: '#ddb594', hair: '#3a2a1c', desc: 'a hollow-eyed fisher woman in a patched shawl' },
+  corrin: { name: 'Corrin Wace', color: '#7a3b2e', skin: '#d0a17c', hair: '#5a4a3a', desc: 'a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place' },
+  brand: { name: 'Assessor Brand', color: '#2f3f5a', skin: '#e3c0a0', hair: '#9a9a9a', desc: 'a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff' },
+  king: { name: 'The Nameless King', color: '#22242e', skin: '#8f95a3', hair: '#d9b24a', desc: 'the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless' },
   brin: { name: 'Gate-hand Brin', color: '#8a5a3a', skin: '#e0b48c', hair: '#c9a227', desc: 'a nervous teenage gate guard in mail too big for him, leaning on a spear' },
 };
 const ENEMY_ART = {
@@ -61,6 +64,8 @@ const ENEMY_ART = {
   unsung: { size: [288, 352], desc: 'one of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing' },
   deepwisp: { size: [224, 256], desc: 'a Deep Wisp: a cold blue-black orb ringed with slow dark halos' },
   still: { size: [512, 512], desc: 'the Still: a vast, vaguely seated shape of absolute darkness with a thin pale rim, light bending into it' },
+  keeper: { size: [448, 448], desc: 'the Orchard Keeper: a hulking grafting-engine of brass and living applewood, rooted legs, shears for hands, blossom growing from its joints' },
+  herald: { size: [352, 448], desc: 'the Herald of the Still: a tall thin figure of pale mist holding a long horn it never sounds, a dark halo behind it' },
   cantor: { size: [352, 448], desc: 'the Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head' },
 };
 const PROP_ART = {

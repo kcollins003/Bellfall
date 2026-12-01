@@ -49,7 +49,7 @@ export function createGame(ui) {
     openShop: id => defer(() => ui.openShop(id)),
     startDialogue: id => defer(() => g.talk(id)),
     banter: id => g.banter(id),
-    chapter: n => defer(() => { g.autosave(); ui.showSlides(n, () => { if (n === 2) { g.runFx('flag:ch2'); g.enterArea('reedmere', 'start'); } else { g.runFx('flag:ch3 quest:still:1'); g.enterArea('deep', 'start'); } g.autosave(); }); }),
+    chapter: n => defer(() => { g.autosave(); ui.showSlides(n, () => { if (n === 2) { g.runFx('flag:ch2'); g.enterArea('reedmere', 'start'); } else { g.runFx('flag:ch3 quest:still:1'); g.enterArea('shore', 'start'); } g.autosave(); }); }),
     finale: () => defer(() => { g.over = true; g.autosave(); ui.showSlides('final'); }),
     partySwap: () => defer(() => ui.openParty()),
     healParty: () => { for (const a of partyActors()) { a.hp = a.maxHp; a.downed = false; } },

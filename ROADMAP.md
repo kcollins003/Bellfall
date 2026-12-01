@@ -1,5 +1,8 @@
 # ROADMAP
 
+## Done (v0.3, chapters Two and Three deepened)
+The Drowned Orchard (Chapter Two wilderness) with personal quests for Odo (*The Last Muster*), Sable (*The Third Share*) and Ilse (*The Eighth Note*), an optional boss, and the side quest *The Empty Chair*. The Sunless Shore (Chapter Three) with a last camp where each companion has a final talk, the side quest *A Name to Go By*, and a mini-boss guarding the last stair. 29 tuned encounters, 15 quests, 8 areas.
+
 ## Done (v0.2, all three chapters)
 Chapter Two (Stiltwick, the Undercroft, a fourth companion, party swapping at the hearth, levels 6–7) and Chapter Three (the Quiet Deep, level 8, three final endings that remember the Chapter One choice). 22 simulator-tuned encounters, 10 quests, 24 more talents, tier 3–4 gear.
 
@@ -19,7 +22,7 @@ Character creation · 3 areas · 12 simulator-tuned encounters · 4 classes with
 ## Next three milestones
 1. **Final art pass (P1 and P2 of ART_PLAN.md).** Five backgrounds, the default party sprites, portraits, bosses, then the rest through `tools/import-art.mjs`. Check each background against its layout reference in game.
 2. **Feel and input.** Sound and music, a gamepad cursor with radial ability menu, a turn-based toggle on the existing round sim, hit-stop and screen shake, and a hands-on balance pass on Normal and Hard from real phone play.
-3. **Depth pass on Chapters Two and Three.** They are shorter than Chapter One (one area each beyond the hub). Add a second Reedmere wilderness area, personal-quest finales for Odo, Sable and Ilse, more side quests in Stiltwick, a third talent option per tier, and interiors.
+3. **More choice and more places.** A third talent option per tier, building interiors, a personal quest for Veyra, and a second merchant with rotating stock.
 
 ## Later
 Free-form stealth and traps, crafting from bell-bronze, companion relationship scenes, more enemy behaviors, accessibility options (text size, colour-blind telegraphs), localisation.

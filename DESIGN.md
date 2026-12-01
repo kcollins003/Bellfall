@@ -5,8 +5,8 @@ Brinemoor's Low Bell has stopped, and the Hush (a silence that eats names) is wa
 
 ## Chapters
 1. **The Low Bell of Brinemoor** (levels 1–5): Brinemoor, the Fenward, the Drowned Foundry. Ends at the bell: ring it, break it, or carry its voice.
-2. **The Listeners Below** (levels 6–7): Stiltwick on the Reedmere, where the dead are named aloud each night; Tolliver Quay's brass-pickers; the Undercroft, the Door of Names and the Warden of Names. Side quest *The Unsaid*. New companion Veyra Oon (Chanter); swap companions at the hearth.
-3. **The Quiet Deep** (level 8): the descent, the Unsung, and the Still. Final choice at the Listeners' seat: renew the Compact, teach the Rite, or take the seat. The epilogue combines both choices and everything remembered.
+2. **The Listeners Below** (levels 6–7): Stiltwick on the Reedmere, where the dead are named aloud each night; Tolliver Quay's brass-pickers; the Drowned Orchard (companion quests for Odo, Sable and Ilse, optional Orchard Keeper); the Undercroft, the Door of Names and the Warden of Names. Side quests *The Unsaid* and *The Empty Chair*. New companion Veyra Oon (Chanter); swap companions at the hearth.
+3. **The Quiet Deep** (level 8): the Sunless Shore (last camp, the Nameless King, the Herald), then the descent, the Unsung, and the Still. Final choice at the Listeners' seat: renew the Compact, teach the Rite, or take the seat. The epilogue combines both choices and everything remembered.
 
 ## The Tollbook rules
 - **Attributes:** Might, Grace, Vigor, Wits, Presence (bonuses, 0–6). **Skills:** Persuade, Sneak, Lore, Tinker.

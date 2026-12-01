@@ -1,6 +1,6 @@
 # Bellfall
 
-An original party-based fantasy RPG in the spirit of the late-90s isometric classics, with modern quality-of-life design. The whole story is here in three chapters: *The Low Bell of Brinemoor*, *The Listeners Below* and *The Quiet Deep* (levels 1–8, roughly 3–4 hours). Art is placeholder for now.
+An original party-based fantasy RPG in the spirit of the late-90s isometric classics, with modern quality-of-life design. The whole story is here in three chapters: *The Low Bell of Brinemoor*, *The Listeners Below* and *The Quiet Deep* (levels 1–8, roughly 4–5 hours). Art is placeholder for now.
 
 **Play:** https://kcollins003.github.io/Bellfall/ (static site, installable, works offline)
 

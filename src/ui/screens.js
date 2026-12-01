@@ -116,7 +116,7 @@ export function createScreens(root, g, ui) {
     const s = g.state, here = s.areaId;
     const nodes = Object.entries(WORLD_MAP.nodes).filter(([id, n]) => !n.needs || test(s, n.needs));
     const map = h('div.wmap', { style: { backgroundImage: `url(${Assets.url(WORLD_MAP.asset)})` } },
-      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / 1536 * 100) + '%', top: (n.y / 1024 * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : n.entry; g.enterArea(id, entry); g.autosave(); } },
+      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / 1536 * 100) + '%', top: (n.y / 1024 * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : id === 'shore' && here === 'deep' ? 'south' : n.entry; g.enterArea(id, entry); g.autosave(); } },
         h('span.pin'), h('b', null, n.name), h('span.small', null, id === here ? 'You are here' : s.visited.includes(id) ? 'Travel' : 'Travel (new)'))));
     showModal([h('div.mtitle', null, 'The Brinemoor Reach'), map, h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Stay here'))], { wide: true, onClose: () => { // step the party back off the exit
       g.exitCooldown = 60; } });

@@ -30,4 +30,4 @@ Bellfall is a static-site RPG (no backend, no build step). Plain JavaScript ES m
 - Debug hook in the browser console: `__bellfall.game` (e.g. `__bellfall.game.runFx('xp:500 give:fork')`).
 
 ## Known gaps (see ROADMAP.md)
-Turn-based mode, a gamepad cursor, audio, interiors, free-form stealth and final art are not built yet. Chapters Two and Three are complete but thinner than Chapter One.
+Turn-based mode, a gamepad cursor, audio, interiors, free-form stealth and final art are not built yet. The full playthrough (`npm run play`) now takes 10–15 minutes at `--speed 20`; run it in the background.

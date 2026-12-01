@@ -5,7 +5,10 @@ export default {
     nodes: {
       a: { fx: 'quest:listeners:1 xp:350', s: 'narrator', t: `Three days by ferry up the Reedmere. The village of Stiltwick stands on a thousand black legs over the water, and from every doorway comes the same low sound: people reciting.`, to: 'b' },
       b: { if: 'flag:bell_take', else: 'c', s: 'narrator', t: `The Tongue hums against your ribs. Here, for the first time since the Vault, something hums back.`, to: 'c' },
-      c: { if: 'party:ilse', s: 'ilse', t: `Names. They're saying names. Every one of them, out loud, to the water. This is what the bell replaced.` },
+      c: { if: 'party:ilse', else: 'd', s: 'ilse', t: `Names. They're saying names. Every one of them, out loud, to the water. This is what the bell replaced.`, to: 'd' },
+      d: { if: 'known:ilse', else: 'e', s: 'narrator', t: `A ferryman mentions a Chimewright tuning-stone still standing in the Drowned Orchard, east of here. Ilse has gone very quiet.`, fx: 'quest:eighth:start', to: 'e' },
+      e: { if: 'known:odo', else: 'f', s: 'narrator', t: `The same ferryman has carried men in East Gate mail out to that orchard. Deserters. Odo asks how many, and then does not say anything else.`, fx: 'quest:muster:start', to: 'f' },
+      f: { if: 'known:sable', s: 'narrator', t: `And tied up at an Assessor's hard out there, impounded for unpaid duty: a fast little reed-runner. Sable knows the name-plate.`, fx: 'quest:share:start' },
     },
   },
   dallow: {
@@ -34,7 +37,12 @@ export default {
         { t: `Rest, Mother.` }] },
       roll: { s: 'oon', t: `Every soul who ever died here, said aloud, sunset to moonrise. The Listeners hear, and keep them. Veyra says it now. She's quicker than I was. Don't tell her.`, to: 'a' },
       hush: { s: 'oon', t: `It's age, child. Not everything is a monster. But take this. My knot. A knot for every name. I can't read it any more, and where you're going you'll want something that remembers.`, fx: 'give:oons_knot flag:oon_knot', to: 'again' },
-      again: { s: 'oon', t: `Go on. And if the Listeners ask after Oon, tell them I'm coming, but I'm taking my time.` },
+      again: { s: 'oon', t: `Go on. And if the Listeners ask after Oon, tell them I'm coming, but I'm taking my time.`, c: [
+        { t: `Is there anything you need, Mother?`, to: 'chair', if: '!started:chair' },
+        { t: `I brought the wax.`, to: 'seal', if: 'has:name_wax', fx: 'take:name_wax quest:chair:done:sealed give:grand_tonic approve:veyra:+1 approve:ilse:+1 flag:oon_sealed' },
+        { t: `Rest well.` }] },
+      chair: { s: 'oon', t: `One thing. There's old skep-wax in the Drowned Orchard. We seal a name in it when the owner can't be trusted to keep it. Bring me some. I'd like mine put by before it slides off with the rest.`, fx: 'quest:chair:start' },
+      seal: { s: 'oon', t: `(She presses her thumb into the wax and says a name you have never heard anyone call her.) There. Now I can forget in peace. Take this for your trouble, and don't look so solemn.` },
     },
   },
   gull: {
@@ -158,7 +166,7 @@ export default {
   still: {
     start: [['flag:still_done', 'done'], ['flag:met_still', 'ch'], ['', 'a']],
     nodes: {
-      a: { fx: 'flag:met_still quest:still:2', s: 'narrator', t: `The last chamber has no far wall. Where it should be there is a shape, or the lack of one: a place where the torchlight goes and does not come back. Your own breathing sounds borrowed.`, to: 'o' },
+      a: { fx: 'flag:met_still quest:still:3', s: 'narrator', t: `The last chamber has no far wall. Where it should be there is a shape, or the lack of one: a place where the torchlight goes and does not come back. Your own breathing sounds borrowed.`, to: 'o' },
       o: { if: 'party:odo', else: 's', s: 'odo', t: `I've stood a wall against worse-looking things. Not against anything this patient. Shields up.`, to: 's' },
       s: { if: 'party:sable', else: 'i', s: 'sable', t: `For the record, I'd have settled for the boat.`, to: 'i' },
       i: { if: 'party:ilse', else: 'v', s: 'ilse', t: `It isn't evil. It's just the end of the sentence. We only have to make it wait.`, to: 'v' },

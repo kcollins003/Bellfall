@@ -52,6 +52,10 @@ Decisions made without asking, with the reasoning. Newest sections at the bottom
 40. **The final choice has three options** (renew the Compact, teach the Rite, take the seat). The Rite needs something earned (Veyra, the kept ledger, or Pip's name) so it is not a free best answer.
 41. **Chapters Two and Three reuse the placeholder drawers** for new enemies; ART_PLAN.md lists their real descriptions and prompts.
 
+42. **Deepening pass:** each chapter after the first gets a second area rather than longer dungeons. Companion quest finales live in the Drowned Orchard so they are optional and visitable in any order; each has a peaceful resolution tied to that companion being present, and each changes that companion's epilogue and last-camp talk.
+43. **Chapter Three opens on the Sunless Shore** (camp, one moral side quest, a mini-boss) so the finale has a breath before the last dungeon. The Quiet Deep now unlocks from the Shore's far stair.
+44. **New human enemies reuse existing sprite ids** (gate-watch mail) to keep the art list down; only the Keeper, the Herald, Corrin, Brand and the king add art.
+
 ## Art pipeline
 32. **Placeholders are real PNG files at final sizes, generated from data.** Final art replaces the file at the same path; the manifest holds size, anchor, scale and description.
 33. **Gear shows as whole-sprite variants** (armor weight x weapon type; 29 party sprites) plus a paper doll per armor weight. All motion is code.

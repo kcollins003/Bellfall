@@ -17,6 +17,8 @@ export const BANTER = {
   reedmere_east: { lines: [['sable', `Brass-pickers. I know the type. I am the type, with better manners.`], ['veyra', `They are taking the hinges off a door they have not looked behind.`], ['odo', `Then we close it for them.`]] },
   undercroft_enter: { lines: [['ilse', `This is older than the Foundry. Older than the Compact. They sang here before anyone thought of bronze.`], ['veyra', `Lower your voices. Not from fear. From manners.`]] },
   deep_enter: { lines: [['odo', `No echo. Listen. Nothing comes back.`], ['sable', `I liked it better when the dark at least had the decency to be haunted.`], ['ilse', `Keep talking. Any of you. Please keep talking.`]] },
+  orchard_enter: { lines: [['sable', `Apples. In a swamp. I don't trust fruit that's had this long to think.`], ['odo', `Smoke, north of the path. Small fire, badly laid. Those are my lads. I taught them better than that.`]] },
+  shore_enter: { lines: [['veyra', `No tide. No wind. This water has never once been surprised.`], ['odo', `Fire-ring, there. Someone camped here before us. I'd give a lot to know if they walked back up.`]] },
   b_veyra1: { auto: true, when: 'party:veyra party:ilse', lines: [['ilse', `Four thousand names, by heart? I can barely keep my tuning tables.`], ['veyra', `You keep them in a book. That is a kind of heart. A cold one.`]] },
   b_veyra2: { auto: true, when: 'party:veyra party:sable', lines: [['sable', `Is there money in remembering people?`], ['veyra', `No.`], ['sable', `Then why do it so well?`], ['veyra', `You have just answered yourself.`]] },
 };

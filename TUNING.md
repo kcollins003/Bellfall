@@ -20,10 +20,17 @@ The party is AI-controlled, uses no consumables, and has only main-path gear, so
 | r_stalkers | Stiltwick on the Reedmere | L6, tier 2 | 1.45 | 92% | 88%–98% | 95% / 92% / 94% / 88% | 9.0 | 100% | 60% |
 | r_pickers | Stiltwick on the Reedmere | L6, tier 2 | 0.70 | 76% | 70%–85% | 78% / 67% / 84% / 75% | 10.7 | 100% | 29% |
 | r_echoes | Stiltwick on the Reedmere | L6, tier 3 | 1.30 | 85% | 80%–93% | 85% / 84% / 80% / 92% | 9.1 | 100% | 39% |
+| o_muster | The Drowned Orchard | L7, tier 3 | 1.10 | 77% | 75%–90% | 91% / 62% / 77% / 80% | 10.7 | 100% | 42% |
+| o_hard | The Drowned Orchard | L7, tier 3 | 1.35 | 82% | 78%–92% | 93% / 80% / 74% / 82% | 10.4 | 100% | 43% |
+| o_choir | The Drowned Orchard | L7, tier 3 | 1.20 | 83% | 75%–90% | 89% / 85% / 75% / 84% | 9.8 | 100% | 35% |
+| o_keeper | The Drowned Orchard | L7, tier 3 | 1.55 | 59% | 50%–70% | 49% / 37% / 72% / 78% | 21.5 | 97% | 27% |
 | u_choir | The Undercroft | L6, tier 3 | 1.20 | 88% | 82%–95% | 91% / 85% / 93% / 84% | 10.0 | 100% | 42% |
 | u_frame | The Undercroft | L6, tier 3 | 0.80 | 82% | 70%–85% | 94% / 70% / 68% / 96% | 14.4 | 100% | 50% |
 | u_gate | The Undercroft | L7, tier 3 | 1.15 | 81% | 75%–90% | 91% / 80% / 68% / 84% | 10.6 | 100% | 25% |
 | u_warden | The Undercroft | L7, tier 3 | 1.45 | 69% | 62%–80% | 57% / 47% / 84% / 86% | 19.1 | 99% | 36% |
+| s_quietlings | The Sunless Shore | L8, tier 3 | 1.20 | 90% | 82%–95% | 91% / 93% / 92% / 84% | 8.4 | 100% | 60% |
+| s_court | The Sunless Shore | L8, tier 3 | 1.00 | 77% | 70%–87% | 62% / 70% / 94% / 84% | 14.4 | 100% | 37% |
+| s_herald | The Sunless Shore | L8, tier 3 | 1.10 | 78% | 68%–85% | 69% / 63% / 87% / 92% | 16.3 | 100% | 40% |
 | d_quietlings | The Quiet Deep | L8, tier 3 | 1.40 | 90% | 85%–96% | 92% / 81% / 100% / 87% | 7.4 | 100% | 59% |
 | d_unsung | The Quiet Deep | L8, tier 4 | 0.90 | 81% | 72%–88% | 77% / 66% / 89% / 90% | 11.3 | 100% | 45% |
 | d_still | The Quiet Deep | L8, tier 4 | 0.70 | 64% | 55%–75% | 56% / 41% / 94% / 64% | 19.9 | 98% | 34% |
@@ -44,10 +51,17 @@ Notes per encounter:
 - **r_stalkers** — Chapter Two opener; optional nest loot.
 - **r_pickers** — Tolliver Quay. Can be bought off or talked down.
 - **r_echoes** — What has been coming up the Heron Stair.
+- **o_muster** — Odo's old watch. Can be brought home or released.
+- **o_hard** — The Assessor holding Sable's boat. Pay, steal, burn or fight.
+- **o_choir** — What answers when the tuning-stone is struck.
+- **o_keeper** — Optional and hard. Named loot.
 - **u_choir** — The drowned choir.
 - **u_frame** — Mini-boss: slam, sweep and summons.
 - **u_gate** — Only if the Door of Names is forced.
 - **u_warden** — Chapter Two boss. Can be answered instead of fought.
+- **s_quietlings** — First taste of the Deep.
+- **s_court** — Only if the king is refused a name.
+- **s_herald** — Guards the last stair.
 - **d_quietlings** — The Deep's welcome.
 - **d_unsung** — The honour guard of a forgotten king.
 - **d_still** — Final boss: three waves of Quietlings and the Stillwave.

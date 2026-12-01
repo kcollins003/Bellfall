@@ -60,7 +60,7 @@ function enemySvg(a) {
     tam: { color: '#5d6f8a', skin: '#b9bec4', weight: 'light', face: false, hunched: true } }[id];
   const P2 = { picker: { color: '#8a7440', weight: 'medium', wtype: 'blade' }, pickershot: { color: '#6a5a30', weight: 'medium', wtype: 'bow' }, quay: { color: '#b8963e', weight: 'heavy', wtype: 'blade' },
     chorister: { color: '#35507a', skin: '#9fb0a8', weight: 'light', face: false, hunched: true }, quietling: { color: '#0a0a12', skin: '#0a0a12', weight: 'light', face: false }, unsung: { color: '#2a2c38', skin: '#3a3c48', weight: 'heavy', wtype: 'blade', face: false } }[id];
-  const ALIAS = { stalker: 'hound', echo: 'wisp', deepwisp: 'wisp', warden: 'cantor', still: 'bogmother' }[id];
+  const ALIAS = { stalker: 'hound', echo: 'wisp', deepwisp: 'wisp', warden: 'cantor', still: 'bogmother', keeper: 'bogmother', herald: 'cantor' }[id];
   let body;
   if (P2) body = fit(w, h, pawn(P2));
   else if (id === 'frame') body = ENEMY_DRAW.sexton(w, h, true);
