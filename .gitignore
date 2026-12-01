@@ -2,3 +2,4 @@ node_modules/
 art/raw/
 shots/
 *.log
+tools/scratch/

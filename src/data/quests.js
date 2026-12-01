@@ -20,7 +20,7 @@ export const QUESTS = {
     },
   },
   bridge: {
-    name: 'Gallows Bridge', kind: 'main', xp: 60,
+    name: 'Gallows Bridge', kind: 'main', xp: 40,
     intro: 'Captain Hesk and his deserters hold the only bridge over the Fenward river and charge blood-toll to cross.',
     stages: { 1: { text: 'Get across the river: fight Hesk, talk him round, pay him, or find another way over.', marker: { area: 'fenward', x: 42, y: 16 } } },
     outcomes: {
@@ -32,7 +32,7 @@ export const QUESTS = {
     },
   },
   measures: {
-    name: 'Short Measures', kind: 'side', xp: 50,
+    name: 'Short Measures', kind: 'side', xp: 30,
     intro: 'Widow Carrow swears Dunmore Pell\'s flour weights are shaved. With the fen road closed, his is the only flour in town.',
     stages: {
       1: { text: 'Find proof that Pell is cheating: lean on him, examine his scales, or get into his storeroom.', marker: { area: 'brinemoor', ref: 'pell' } },
@@ -45,7 +45,7 @@ export const QUESTS = {
     },
   },
   lantern: {
-    name: 'The Ferryman\'s Lantern', kind: 'side', xp: 40,
+    name: 'The Ferryman\'s Lantern', kind: 'side', xp: 30,
     intro: 'Old Ansel\'s ferry went down in the Fenward the night the bell stopped. He wants his lantern back.',
     stages: {
       1: { text: 'Search the wreck of Ansel\'s ferry, south of the causeway in the Fenward.', marker: { area: 'fenward', x: 24, y: 25 } },
@@ -57,7 +57,7 @@ export const QUESTS = {
     },
   },
   tam: {
-    name: 'A Brother\'s Name', kind: 'companion', who: 'odo', xp: 80,
+    name: 'A Brother\'s Name', kind: 'companion', who: 'odo', xp: 40,
     intro: 'Odo\'s brother Tam went to the Foundry as a bell-hand nine years ago. No letter ever came back.',
     stages: {
       1: { text: 'Look for any trace of Tam Marrin in the Drowned Foundry.', marker: { area: 'foundry', x: 42, y: 37 } },
@@ -69,7 +69,7 @@ export const QUESTS = {
     },
   },
   debts: {
-    name: 'Old Debts', kind: 'companion', who: 'sable', xp: 80,
+    name: 'Old Debts', kind: 'companion', who: 'sable', xp: 40,
     intro: 'Captain Hesk took Sable\'s boat, her cargo and her route. She would like a word.',
     stages: { 1: { text: 'Bring Sable to Captain Hesk at Gallows Bridge.', marker: { area: 'fenward', x: 42, y: 16 } } },
     outcomes: {
@@ -80,7 +80,7 @@ export const QUESTS = {
     },
   },
   ledger: {
-    name: 'The Master\'s Ledger', kind: 'companion', who: 'ilse', xp: 80,
+    name: 'The Master\'s Ledger', kind: 'companion', who: 'ilse', xp: 40,
     intro: 'Ilse\'s master, Chimewright Oren, cast the Low Bell. His casting ledger never left the Foundry.',
     stages: {
       1: { text: 'Find the Chimewrights\' reliquary in the Drowned Foundry and open it.', marker: { area: 'foundry', x: 5, y: 37 } },

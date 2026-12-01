@@ -73,9 +73,9 @@ export default {
     nodes: { a: { s: 'narrator', t: `A round bronze door, cast with rings like a struck bell. No handle. It will open for the Gatewarden's sigil and nothing else.` } },
   },
   cantor: {
-    start: [['flag:cantor_done', 'done'], ['', 'a']],
+    start: [['flag:cantor_done', 'done'], ['flag:met_cantor', 'ch'], ['', 'a']],
     nodes: {
-      a: { s: 'narrator', t: `The Bell Vault. The Low Bell hangs cracked over the casting pit, taller than a house. Beneath it kneels a man in a drowned bronze cope. Where his mouth and throat should be is a smooth, careful hollow.`, to: 'b' },
+      a: { fx: 'flag:met_cantor', s: 'narrator', t: `The Bell Vault. The Low Bell hangs cracked over the casting pit, taller than a house. Beneath it kneels a man in a drowned bronze cope. Where his mouth and throat should be is a smooth, careful hollow.`, to: 'b' },
       b: { s: 'narrator', t: `He does not speak. The bell hums, and you understand him anyway.`, to: 'c' },
       c: { s: 'cantor', t: `«Go back. I gave my voice so that it would stay quiet. I will not let you feed it again.»`, to: 'i' },
       i: { if: 'party:ilse', else: 'ch', s: 'ilse', t: `Cantor Corvane. He cut out his own voice so that no one could ever make him sing the eighth note.`, to: 'ch' },

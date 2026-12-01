@@ -8,7 +8,8 @@
     "test": "node --test tests/*.test.mjs",
     "sim": "node tools/sim.mjs",
     "serve": "node tools/serve.mjs",
-    "assets": "node tools/gen-placeholders.mjs && node tools/export-layouts.mjs && node tools/gen-sw-files.mjs",
+    "assets": "node tools/gen-placeholders.mjs && node tools/export-layouts.mjs && node tools/gen-art-plan.mjs && node tools/gen-sw-files.mjs",
+    "tune": "node tools/tune.mjs",
     "play": "node tools/playthrough.mjs"
   },
   "devDependencies": {

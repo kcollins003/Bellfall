@@ -1,0 +1,41 @@
+# DESIGN: Bellfall, Chapter One
+
+## Premise
+Brinemoor's Low Bell has stopped, and the Hush (a silence that eats names) is walking in off the fen. You are sent to find the bell's stolen Tongue. The truth, in the Master's Ledger: the bell never held the Hush back. It paid it, in the town's dead. The slice ends at the bell with three choices: ring it, break it, or carry its voice yourself.
+
+## The Tollbook rules
+- **Attributes:** Might, Grace, Vigor, Wits, Presence (bonuses, 0–6). **Skills:** Persuade, Sneak, Lore, Tinker.
+- **Attack:** d20 + to-hit vs Guard / Body / Will. To-hit = level bonus (1 + level/2) + key attribute + 2 + gear.
+- **Defenses:** Guard = 10 + armor + shield + Grace (capped by armor). Body = 10 + level bonus + Vigor + Might/2. Will = 10 + level bonus + Presence + Wits/2.
+- **Rounds:** 2.5 s; one action per actor per round; abilities have cast times and cooldowns in rounds.
+- **Classes:** Vanguard (Might, tank/interrupt), Shade (Grace, flanking damage, Sneak/Tinker), Chanter (Wits, area damage/control), Mender (Presence, healing/shields). Talents are in `src/data/abilities.js`.
+- **Statuses:** Stunned, Lulled, Hobbled, Blinded, Envenomed, Challenged, Unvoiced, Deathmarked, Mettle, Roused, Veiled, Warded, Vanished.
+
+## Companions
+| | Class | Wants | Personal quest |
+|---|---|---|---|
+| Odo Marrin | Vanguard | duty, honest dealing | *A Brother's Name*: find Tam in the Foundry; lay him to rest by name, or by steel |
+| Sable Wren | Shade | freedom, a fair cut | *Old Debts*: settle with Captain Hesk (pay, blood, or take his bridge) |
+| Ilse Venn | Mender | the truth, mercy | *The Master's Ledger*: find it, then keep it or burn it |
+
+Each has approval (shown as "approves / disapproves"), banter, a talk menu, a say at the final choice, and an epilogue that depends on approval and choices.
+
+## Areas and encounters
+- **Brinemoor** (town hub): Reeve, bell tower, shop, two side quests (*Short Measures*, *The Ferryman's Lantern*), all three recruits, tutorial fight.
+- **The Fenward** (wilderness): Mire Hounds; the wreck (leeches); **Gallows Bridge** (fight / pay / Persuade 5 / Sable's deal / hidden ford by Sneak 4, Sable or Fen-walker); the Hushed; a shrine; the optional **Bog-Mother**.
+- **The Drowned Foundry** (dungeon): hall; chime-trap; **Brass Sexton** (first big telegraph); reliquary (key or Tinker 4); Tam; flooded gallery (or bypass by the flue, Sneak 5); **Gatewarden**; **The Hollow Cantor** (fight, or talk him down with the ledger and Persuade/Lore 5).
+
+Targets and measured win rates are in TUNING.md.
+
+## Interface
+- **HUD:** portraits (tap select, tap again to centre, long-press for the sheet, ▲ = level-up waiting), quest line, combat log (tap to expand), ability bar for the selected character (long-press for numbers), All / Highlight / Speed, a large Pause.
+- **Orders:** tap ground to move (whole party keeps formation), tap an enemy to attack, tap an ability then a target (abilities fire at the current target if there is one). Orders can be given while paused.
+- **Panels:** Inventory (shared pack, paper doll, compare), Character (math breakdowns, AI behavior, retrain), Journal (track a quest), Map (area map + world map fast travel), System (saves, export/import, difficulty, auto-pause).
+
+## Data model
+- `state` (src/game/state.js) is the whole save: characters, party, xp, gold, inventory, flags, quests, dead encounters, opened containers, fired triggers, explored fog, settings.
+- Script mini-language (src/game/script.js): conditions such as `flag:x !quest:bell:3 party:odo skill:lore:4`; effects such as `give:writ quest:bell:3 approve:odo:+1 xp:30 combat:fen_bridge`.
+- Area files define layout ops, props, entries, exits, gates, NPCs, interactables, containers, triggers and encounters. Adding a chapter means adding area, dialogue, quest and item data, plus manifest entries.
+
+## Asset pipeline
+`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk; sprites 256x320 drawn at 0.3 scale, anchored at the feet; portraits 256; icons 128. See ART_PLAN.md.

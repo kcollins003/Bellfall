@@ -115,7 +115,7 @@ export function startCombat(w, encId) {
       const init = w.rng.d(20) + (a.st.init || 0);
       a.readyAt = w.tick + Math.max(0, Math.round((22 - Math.min(22, init)) * 0.8));
       a.usedUndying = false; a.crescendo = 0;
-      if (a.team === 'party' && !a.manual) a.intent = null;
+      if (a.team === 'party') { a.manual = false; a.intent = null; a.path = null; }
     }
     emit(w, { type: 'combat_start', encId });
   } else {
@@ -370,10 +370,10 @@ function separate(w) {
     for (let j = 0; j < L.length; j++) {
       if (i === j) continue;
       const b = L[j]; if (!b.alive || b.downed) continue;
-      const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy), min = (a.r + b.r) * 0.8;
+      const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy), min = (a.r + b.r) * (a.team === b.team ? 1.3 : 0.8);
       if (d < min) {
         const ux = d > 0.01 ? dx / d : Math.cos(i * 2.4), uy = d > 0.01 ? dy / d : Math.sin(i * 2.4);
-        const nx = a.x + ux * 1.5, ny = a.y + uy * 1.5;
+        const nx = a.x + ux * 2, ny = a.y + uy * 2;
         if (walkablePx(w.grid, nx, ny)) { a.x = nx; a.y = ny; }
       }
     }

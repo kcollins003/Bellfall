@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS = {
 
 export function newGame({ name, classId, spend, background, look = 'hero_a', difficulty = 'normal', seed = Date.now() >>> 0 }) {
   const hero = newChar({ id: 'hero', name, classId, spend, background, look, isHero: true });
-  hero.ai.auto = false;
+  hero.ai.auto = false; hero.ai.dodge = false;
   return {
     v: SAVE_VERSION, seed, rng: seed, ticks: 0,
     chars: { hero }, party: ['hero'], xp: 0, gold: 25,

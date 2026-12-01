@@ -6,5 +6,5 @@ export const BASIC_WINDUP = 4;     // ticks between starting a basic attack and 
 export const MELEE_RANGE = 46;     // px, centre to centre
 export const BASE_SPEED = 11;      // px per tick (~3.4 cells / s)
 export const MAX_LEVEL = 5;
-export const XP_LEVELS = [0, 0, 100, 300, 600, 1000]; // XP_LEVELS[n] = total xp needed for level n
+export const XP_LEVELS = [0, 0, 100, 300, 750, 1250]; // XP_LEVELS[n] = total xp needed for level n
 export const PARTY_MAX = 4;

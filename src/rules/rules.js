@@ -122,7 +122,7 @@ export function derive(char) {
   for (const id of talentIds) { const ab = ABILITIES[id]; if (ab && ab.mods && ab.mods.maxHpPct) { const add = Math.round(hp * ab.mods.maxHpPct); hp += add; bd.maxHp.push([ab.name, add]); } }
   st.maxHp = hp;
   st.speed = BASE_SPEED;
-  st.sight = 9 + (mods.sight || 0);
+  st.sight = 10 + (mods.sight || 0);
   st.init = A.grace + Math.floor(A.wits / 2);
   const skills = {};
   const bg = BACKGROUNDS[char.background] || { skills: {} };

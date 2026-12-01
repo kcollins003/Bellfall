@@ -57,7 +57,7 @@ export default {
     start: [['flag:bell_inspected', 'after'], ['', 'a']],
     nodes: {
       a: { s: 'narrator', t: `The bell-rope hangs slack. Far above, the Low Bell is a dark mouth with nothing in it. You pull. The rope gives. No sound comes down.`, to: 'b' },
-      b: { s: 'narrator', t: `Something else does.`, fx: 'quest:bell:1 flag:bell_inspected' },
+      b: { s: 'narrator', t: `Something else does.`, fx: 'quest:bell:1 flag:bell_inspected xp:40' },
       after: { s: 'narrator', t: `The rope hangs slack. The bell above is empty.` },
     },
   },
