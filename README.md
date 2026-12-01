@@ -2,7 +2,7 @@
 
 An original party-based fantasy RPG in the spirit of the late-90s isometric classics, with modern quality-of-life design. Chapter One, *The Low Bell of Brinemoor*, is a 1–2 hour vertical slice.
 
-**Play:** https://kcollins003.github.io/bellfall/ (static site, installable, works offline)
+**Play:** https://kcollins003.github.io/Bellfall/ (static site, installable, works offline)
 
 **Install on iPhone:** open the link in Safari → Share → *Add to Home Screen* → launch from the icon and hold the phone sideways.
 
