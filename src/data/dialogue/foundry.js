@@ -114,9 +114,9 @@ export default {
         { t: `Break the bell. Let them go.`, to: 'brk', fx: 'approve:sable:+2 approve:odo:-1 approve:ilse:+1' },
         { t: `Carry the Tongue yourself: one living voice instead of all the dead.`, to: 'take', check: 'flag:ledger_kept|skill:lore:5', fx: 'approve:ilse:+2 approve:odo:+1' },
         { t: `Not yet.` }] },
-      ring: { s: 'narrator', t: `You hang the Tongue. The Low Bell swings, and rings, and the sound goes out across the Fenward like a tide coming in. Under it, very faint, a great many voices take up the eighth note.`, fx: 'quest:bell:done:ring ending:ring' },
-      brk: { s: 'narrator', t: `You bring the Tongue down on the crack. The Low Bell opens like a hand. For one breath the vault is full of voices, all of them saying their own names, and then they are gone, and they are free.`, fx: 'quest:bell:done:break ending:break' },
-      take: { s: 'narrator', t: `You hold the Tongue to your chest and sing the eighth note yourself. It hurts. It keeps hurting. The bell falls silent for good, and the silence around you, for the first time, is only silence.`, fx: 'give:tongue_shard quest:bell:done:take ending:take' },
+      ring: { s: 'narrator', t: `You hang the Tongue. The Low Bell swings, and rings, and the sound goes out across the Fenward like a tide coming in. Under it, very faint, a great many voices take up the eighth note.`, fx: 'quest:bell:done:ring flag:bell_ring ending:ring chapter:2' },
+      brk: { s: 'narrator', t: `You bring the Tongue down on the crack. The Low Bell opens like a hand. For one breath the vault is full of voices, all of them saying their own names, and then they are gone, and they are free.`, fx: 'quest:bell:done:break flag:bell_break ending:break chapter:2' },
+      take: { s: 'narrator', t: `You hold the Tongue to your chest and sing the eighth note yourself. It hurts. It keeps hurting. The bell falls silent for good, and the silence around you, for the first time, is only silence.`, fx: 'give:tongue_shard quest:bell:done:take flag:bell_take ending:take chapter:2' },
     },
   },
 };

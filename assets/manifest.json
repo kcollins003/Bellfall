@@ -84,6 +84,51 @@
     0
    ],
    "status": "placeholder",
+   "id": "bg.reedmere.0",
+   "type": "background",
+   "file": "assets/bg/reedmere.0.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "Stiltwick on the Reedmere, background 1 of 1. A village on stilts over black water, where the dead are named aloud every night so that nothing has to come and take them."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "bg.undercroft.0",
+   "type": "background",
+   "file": "assets/bg/undercroft.0.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "bg.deep.0",
+   "type": "background",
+   "file": "assets/bg/deep.0.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "The Quiet Deep, background 1 of 1. Below the Listeners. The place the Hush was only ever the edge of."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
    "id": "ui.worldmap",
    "type": "background",
    "file": "assets/ui/worldmap.png",
@@ -575,6 +620,22 @@
    "frames": 1,
    "anchor": [
     0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "pc.veyra.light.staff",
+   "type": "sprite",
+   "file": "assets/sprites/pc_veyra_light_staff.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
     0.5
    ],
    "status": "placeholder",
@@ -645,6 +706,21 @@
    "h": 256,
    "priority": 1,
    "desc": "Portrait of Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.veyra",
+   "type": "portrait",
+   "file": "assets/portraits/veyra.png",
+   "w": 256,
+   "h": 256,
+   "priority": 1,
+   "desc": "Portrait of Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord."
   },
   {
    "frames": 1,
@@ -839,6 +915,130 @@
     0.94
    ],
    "status": "placeholder",
+   "id": "npc.dallow",
+   "type": "sprite",
+   "file": "assets/sprites/npc_dallow.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.dallow",
+   "type": "portrait",
+   "file": "assets/portraits/dallow.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "npc.oon",
+   "type": "sprite",
+   "file": "assets/sprites/npc_oon.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.oon",
+   "type": "portrait",
+   "file": "assets/portraits/oon.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "npc.gull",
+   "type": "sprite",
+   "file": "assets/sprites/npc_gull.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Gull: a wiry raft-trader hung with bottles and fish-hooks."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.gull",
+   "type": "portrait",
+   "file": "assets/portraits/gull.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Gull: a wiry raft-trader hung with bottles and fish-hooks."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "npc.marl",
+   "type": "sprite",
+   "file": "assets/sprites/npc_marl.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Marl: a hollow-eyed fisher woman in a patched shawl."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.marl",
+   "type": "portrait",
+   "file": "assets/portraits/marl.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Marl: a hollow-eyed fisher woman in a patched shawl."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
    "id": "npc.brin",
    "type": "sprite",
    "file": "assets/sprites/npc_brin.png",
@@ -907,6 +1107,36 @@
    "h": 256,
    "priority": 2,
    "desc": "Portrait of The Hollow Cantor: the Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.quay",
+   "type": "portrait",
+   "file": "assets/portraits/quay.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of Tolliver Quay: Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "port.warden",
+   "type": "portrait",
+   "file": "assets/portraits/warden.png",
+   "w": 256,
+   "h": 256,
+   "priority": 2,
+   "desc": "Portrait of The Warden of Names: the Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin."
   },
   {
    "frames": 1,
@@ -1130,6 +1360,198 @@
    "scale": 0.3,
    "priority": 1,
    "desc": "the Gatewarden: a huge brass automaton twice a man's height, bell-headed, trailing heavy chains, plates stamped with chime-marks"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.stalker",
+   "type": "sprite",
+   "file": "assets/sprites/en_stalker.png",
+   "w": 288,
+   "h": 352,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a Reed Stalker: a gaunt grey heron as tall as a horse, dagger beak, eyes like wet stones"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.picker",
+   "type": "sprite",
+   "file": "assets/sprites/en_picker.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a brass-picker salvager in a coat hung with pried-off bronze plates, crowbar in hand"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.pickershot",
+   "type": "sprite",
+   "file": "assets/sprites/en_pickershot.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a brass-picker with a heavy crank crossbow and a satchel of bolts"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.quay",
+   "type": "sprite",
+   "file": "assets/sprites/en_quay.png",
+   "w": 288,
+   "h": 352,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.echo",
+   "type": "sprite",
+   "file": "assets/sprites/en_echo.png",
+   "w": 224,
+   "h": 288,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "an Echo: a translucent human outline made of overlapping pale ripples, mouth open mid-word"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.chorister",
+   "type": "sprite",
+   "file": "assets/sprites/en_chorister.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a Drowned Chorister: a water-swollen singer in a rotted blue choir robe, eyes closed, mouth sewn with weed"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.frame",
+   "type": "sprite",
+   "file": "assets/sprites/en_frame.png",
+   "w": 448,
+   "h": 512,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "the Choirmaster's Frame: a tall brass conducting engine of rods and wires with two long baton arms and a metronome for a head"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.warden",
+   "type": "sprite",
+   "file": "assets/sprites/en_warden.png",
+   "w": 416,
+   "h": 512,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "the Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.quietling",
+   "type": "sprite",
+   "file": "assets/sprites/en_quietling.png",
+   "w": 224,
+   "h": 256,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a Quietling: a waist-high void-black figure with a faint pale outline and no features at all"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.unsung",
+   "type": "sprite",
+   "file": "assets/sprites/en_unsung.png",
+   "w": 288,
+   "h": 352,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "one of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.deepwisp",
+   "type": "sprite",
+   "file": "assets/sprites/en_deepwisp.png",
+   "w": 224,
+   "h": 256,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "a Deep Wisp: a cold blue-black orb ringed with slow dark halos"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "en.still",
+   "type": "sprite",
+   "file": "assets/sprites/en_still.png",
+   "w": 512,
+   "h": 512,
+   "scale": 0.3,
+   "priority": 1,
+   "desc": "the Still: a vast, vaguely seated shape of absolute darkness with a thin pale rim, light bending into it"
   },
   {
    "frames": 1,
@@ -1450,6 +1872,38 @@
    "scale": 0.4,
    "priority": 3,
    "desc": "a bronze dedication plaque set in the floor"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.hearth",
+   "type": "prop",
+   "file": "assets/props/hearth.png",
+   "w": 128,
+   "h": 128,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "an iron brazier of glowing coals on a plank deck"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.post",
+   "type": "prop",
+   "file": "assets/props/post.png",
+   "w": 128,
+   "h": 160,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "a row of three rotten mooring posts with children's carvings"
   },
   {
    "frames": 1,
@@ -2314,6 +2768,411 @@
     0.5
    ],
    "status": "placeholder",
+   "id": "ic.ab.v_holdline",
+   "type": "icon",
+   "file": "assets/icons/ab_v_holdline.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Hold the Line\": Allies within 6 paces gain +2 Guard and a ward against 14 + Power damage for 3 rounds."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.v_ironhide",
+   "type": "icon",
+   "file": "assets/icons/ab_v_ironhide.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Iron Hide\": Passive. +1 Guard, +2 Body, +2 Will."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.v_sunder",
+   "type": "icon",
+   "file": "assets/icons/ab_v_sunder.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Sunder\": 160% weapon damage and Sundered (-3 Guard) for 3 rounds."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.v_master",
+   "type": "icon",
+   "file": "assets/icons/ab_v_master.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Weapon Master\": Passive. +1 to hit and +3 weapon damage."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.v_avalanche",
+   "type": "icon",
+   "file": "assets/icons/ab_v_avalanche.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Avalanche\": Double weapon damage and Hobble to every enemy within 3 paces. Half on a miss."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.v_lastwall",
+   "type": "icon",
+   "file": "assets/icons/ab_v_lastwall.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"The Last Wall\": Passive. +25% health and +1 Guard."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_garrote",
+   "type": "icon",
+   "file": "assets/icons/ab_s_garrote.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Garrote\": 140% weapon damage and Unvoiced for 2 rounds: the target cannot use abilities."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_aim",
+   "type": "icon",
+   "file": "assets/icons/ab_s_aim.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Lethal Aim\": Passive. +2 to hit and +2 weapon damage."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_fan",
+   "type": "icon",
+   "file": "assets/icons/ab_s_fan.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Fan of Knives\": 110% weapon damage and Envenom to every enemy within 3 paces."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_ghost",
+   "type": "icon",
+   "file": "assets/icons/ab_s_ghost.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Ghost\": Passive. +2 Guard and +2 Will."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_assassinate",
+   "type": "icon",
+   "file": "assets/icons/ab_s_assassinate.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Assassinate\": 260% weapon damage, or 360% against a distracted or helpless target."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.s_predator",
+   "type": "icon",
+   "file": "assets/icons/ab_s_predator.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Predator\": Passive. +1 to hit, and 50% more damage to enemies below 30% health."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_rupture",
+   "type": "icon",
+   "file": "assets/icons/ab_c_rupture.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Rupture\": 3d8 + Power and Sundered (-3 Guard) for 3 rounds. Half on a miss."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_deepvoice",
+   "type": "icon",
+   "file": "assets/icons/ab_c_deepvoice.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Deep Voice\": Passive. +3 Power."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_thunder",
+   "type": "icon",
+   "file": "assets/icons/ab_c_thunder.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Thunderclap\": 2d8 + Power and Stun for 1 round to enemies within 2.5 paces of the target."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_composure",
+   "type": "icon",
+   "file": "assets/icons/ab_c_composure.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Composure\": Passive. +14 health, +1 Guard, +2 Will."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_requiem",
+   "type": "icon",
+   "file": "assets/icons/ab_c_requiem.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Requiem\": A long cast, then 7d6 + Power to enemies within 3.5 paces. Half on a miss."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.c_overtone",
+   "type": "icon",
+   "file": "assets/icons/ab_c_overtone.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Overtone\": Passive. +2 Power and +2 to hit."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_benediction",
+   "type": "icon",
+   "file": "assets/icons/ab_m_benediction.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Benediction\": Allies within 7 paces gain +2 to hit for 3 rounds and are healed for 2d6 + Power."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_devotion",
+   "type": "icon",
+   "file": "assets/icons/ab_m_devotion.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Devotion\": Passive. +3 Power."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_massward",
+   "type": "icon",
+   "file": "assets/icons/ab_m_massward.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Mass Ward\": Wards every ally within 6 paces against 10 + 2x Power damage for 3 rounds."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_martyr",
+   "type": "icon",
+   "file": "assets/icons/ab_m_martyr.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Martyr's Grace\": Passive. +20% health and +2 Will."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_dawn",
+   "type": "icon",
+   "file": "assets/icons/ab_m_dawn.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Second Dawn\": Heal every ally within 6 paces for half their health and clear their ailments."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.m_halo",
+   "type": "icon",
+   "file": "assets/icons/ab_m_halo.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Halo\": Passive. +2 Power, +1 Guard, +1 to hit."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.e_namefall",
+   "type": "icon",
+   "file": "assets/icons/ab_e_namefall.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Namefall\": A rain of forgotten names. Leave the ring."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.e_wave",
+   "type": "icon",
+   "file": "assets/icons/ab_e_wave.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Stillwave\": Everything near it stops. Get well clear."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.ab.e_call2",
+   "type": "icon",
+   "file": "assets/icons/ab_e_call2.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Ability icon for \"Unmake\": Pieces of the quiet come loose."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
    "id": "ic.it.militia_blade",
    "type": "icon",
    "file": "assets/icons/it_militia_blade.png",
@@ -2884,6 +3743,336 @@
     0.5
    ],
    "status": "placeholder",
+   "id": "ic.it.vestment_plain",
+   "type": "icon",
+   "file": "assets/icons/it_vestment_plain.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Namekeeper's Wrap\": Blue-dyed reed cloth. The hem is knotted, one knot for each of the dead she has learned by heart."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.heronbill",
+   "type": "icon",
+   "file": "assets/icons/it_heronbill.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Heronbill\": A Stiltwick spear-blade, hafted short. It has speared eels, pike and one tax assessor."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.mooring_pins",
+   "type": "icon",
+   "file": "assets/icons/it_mooring_pins.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The Mooring Pins\": Two bronze pins that held a ferry to a pier for a century. They are very good at holding things still."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.mereglass",
+   "type": "icon",
+   "file": "assets/icons/it_mereglass.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Mereglass Bow\": Limbs of lake-horn, clear as shallow water. Stiltwick hunters say you can see the shot before you loose it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.namekeepers_reed",
+   "type": "icon",
+   "file": "assets/icons/it_namekeepers_reed.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The Namekeeper's Reed\": Cut fresh each year and notched once for every name spoken over the water. This one has no room left."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.stiltwarden_plate",
+   "type": "icon",
+   "file": "assets/icons/it_stiltwarden_plate.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Stiltwarden Plate\": Lacquered reed over bronze scale. It floats, which its makers considered the main point."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.brassweave",
+   "type": "icon",
+   "file": "assets/icons/it_brassweave.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Pickers' Brass-weave\": A coat knitted from Sexton wire. Tolliver Quay wore it to every negotiation, including his last."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.speakers_mantle",
+   "type": "icon",
+   "file": "assets/icons/it_speakers_mantle.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Speaker's Mantle\": Heron-down and blue thread. Whoever wears it is expected to remember everyone."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.tide_door",
+   "type": "icon",
+   "file": "assets/icons/it_tide_door.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Tide-door\": A sluice-gate from the Undercroft with a strap bolted on. It has held back worse than swords."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.oons_knot",
+   "type": "icon",
+   "file": "assets/icons/it_oons_knot.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Mother Oon's Knot\": A cord with a knot for every name she ever spoke. She gave it away because she could no longer read it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.name_stone",
+   "type": "icon",
+   "file": "assets/icons/it_name_stone.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Shard of the Name-Stone\": The Listeners wrote on it by wearing it away. What is left is everything they chose to keep."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.unsung_blade",
+   "type": "icon",
+   "file": "assets/icons/it_unsung_blade.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The Unsung Blade\": It belonged to a king. That is all anyone will ever know about him."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.quieter",
+   "type": "icon",
+   "file": "assets/icons/it_quieter.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Quiet and Quieter\": One blade makes no sound going in. The other makes no sound at all."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.last_breath",
+   "type": "icon",
+   "file": "assets/icons/it_last_breath.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Last Breath\": Strung with a single hair from the Warden of Names. Each arrow is someone's final word, returned to sender."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.eighth_reed",
+   "type": "icon",
+   "file": "assets/icons/it_eighth_reed.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The Eighth Reed\": It sounds the note nobody sings. Held by the living, for once."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.stillplate",
+   "type": "icon",
+   "file": "assets/icons/it_stillplate.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Stillplate\": Armor of the Unsung. It carries no crest, no maker's mark and no dents, though it has clearly been hit."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.deepskin",
+   "type": "icon",
+   "file": "assets/icons/it_deepskin.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Deepskin\": Hide of something that lived below the Listeners. It is always the temperature of the room."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.listeners_shroud",
+   "type": "icon",
+   "file": "assets/icons/it_listeners_shroud.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Listener's Shroud\": Woven from the quiet between two heartbeats. It rustles half a second after you move."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.first_name",
+   "type": "icon",
+   "file": "assets/icons/it_first_name.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"The First Name\": The oldest name the Listeners kept. Nobody alive can pronounce it. It is enough to hold it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.grand_tonic",
+   "type": "icon",
+   "file": "assets/icons/it_grand_tonic.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Stiltwick Cordial\": Fermented reed-heart. Restores a great deal of health to one companion."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.moor_post",
+   "type": "icon",
+   "file": "assets/icons/it_moor_post.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Carved Mooring Post\": A length of pier timber with one name cut deep into it: PIP."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.it.stair_key",
+   "type": "icon",
+   "file": "assets/icons/it_stair_key.png",
+   "w": 128,
+   "h": 128,
+   "priority": 4,
+   "desc": "Item icon for \"Heron Seal\": Speaker Dallow's leave to descend the Heron Stair."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
    "id": "ic.st.stun",
    "type": "icon",
    "file": "assets/icons/st_stun.png",
@@ -2981,6 +4170,21 @@
    "h": 64,
    "priority": 5,
    "desc": "Small status icon for \"Unvoiced\": Cannot use abilities."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ic.st.sundered",
+   "type": "icon",
+   "file": "assets/icons/st_sundered.png",
+   "w": 64,
+   "h": 64,
+   "priority": 5,
+   "desc": "Small status icon for \"Sundered\": -3 Guard."
   },
   {
    "frames": 1,

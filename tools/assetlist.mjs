@@ -16,6 +16,8 @@ export const LOOKS = {
     desc: 'a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile' },
   ilse: { name: 'Ilse Venn', color: '#4d8fcf', skin: '#ecc7a4', hair: '#b5652a', combos: ['light.blade', 'medium.blade', 'light.staff', 'medium.staff'],
     desc: 'a young bell-scholar with a copper braid, sky-blue chorister\'s stole, ink-stained fingers, tuning fork at her belt' },
+  veyra: { name: 'Veyra Oon', color: '#3f7f8a', skin: '#c9a07c', hair: '#101820', combos: ['light.staff'],
+    desc: 'a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord' },
 };
 const WEIGHT_DESC = { light: 'cloth robes or a travelling coat', medium: 'boiled leather with reed lacing', heavy: 'ring-mail and plate with a helm' };
 const WTYPE_DESC = { blade: 'a one-handed blade or hammer and a round shield', dagger: 'a pair of long knives', bow: 'a short recurve bow, arrow nocked', staff: 'a tall tuning stave topped with a brass ring' };
@@ -27,6 +29,10 @@ export const NPCS = {
   pell: { name: 'Dunmore Pell', color: '#c9c2a8', skin: '#e3c0a0', hair: '#3a2a1c', desc: 'a flour-dusted miller with a thin moustache and a too-ready smile' },
   carrow: { name: 'Widow Carrow', color: '#2d2d3a', skin: '#ddb594', hair: '#6a6a6a', desc: 'a sharp-eyed widow in black, basket on her arm' },
   ansel: { name: 'Old Ansel', color: '#3f5a6d', skin: '#b98a64', hair: '#e8e8e8', desc: 'a ruined old ferryman in an oilskin, staring at the water' },
+  dallow: { name: 'Speaker Dallow', color: '#3f5a6d', skin: '#b98a64', hair: '#e0e0e0', desc: 'a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff' },
+  oon: { name: 'Mother Oon', color: '#6a6f8a', skin: '#c79a70', hair: '#f4f4f4', desc: 'a blind, very old namekeeper wrapped in knotted cords, smiling' },
+  gull: { name: 'Gull', color: '#8a7a3a', skin: '#d6ad8c', hair: '#7a4a1c', desc: 'a wiry raft-trader hung with bottles and fish-hooks' },
+  marl: { name: 'Marl', color: '#5a4a5a', skin: '#ddb594', hair: '#3a2a1c', desc: 'a hollow-eyed fisher woman in a patched shawl' },
   brin: { name: 'Gate-hand Brin', color: '#8a5a3a', skin: '#e0b48c', hair: '#c9a227', desc: 'a nervous teenage gate guard in mail too big for him, leaning on a spear' },
 };
 const ENEMY_ART = {
@@ -43,6 +49,18 @@ const ENEMY_ART = {
   sexton: { size: [320, 400], desc: 'a Brass Sexton: a verdigris-streaked brass automaton with a bell for a head, one arm ending in a great ringing hammer' },
   tam: { size: [256, 320], desc: 'Tam Marrin: a Hushed bell-hand in a rotted chorister\'s robe, a tarnished gate-badge still pinned to his chest' },
   gatewarden: { size: [448, 512], desc: 'the Gatewarden: a huge brass automaton twice a man\'s height, bell-headed, trailing heavy chains, plates stamped with chime-marks' },
+  stalker: { size: [288, 352], desc: 'a Reed Stalker: a gaunt grey heron as tall as a horse, dagger beak, eyes like wet stones' },
+  picker: { size: [256, 320], desc: 'a brass-picker salvager in a coat hung with pried-off bronze plates, crowbar in hand' },
+  pickershot: { size: [256, 320], desc: 'a brass-picker with a heavy crank crossbow and a satchel of bolts' },
+  quay: { size: [288, 352], desc: 'Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand' },
+  echo: { size: [224, 288], desc: 'an Echo: a translucent human outline made of overlapping pale ripples, mouth open mid-word' },
+  chorister: { size: [256, 320], desc: 'a Drowned Chorister: a water-swollen singer in a rotted blue choir robe, eyes closed, mouth sewn with weed' },
+  frame: { size: [448, 512], desc: 'the Choirmaster\'s Frame: a tall brass conducting engine of rods and wires with two long baton arms and a metronome for a head' },
+  warden: { size: [416, 512], desc: 'the Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin' },
+  quietling: { size: [224, 256], desc: 'a Quietling: a waist-high void-black figure with a faint pale outline and no features at all' },
+  unsung: { size: [288, 352], desc: 'one of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing' },
+  deepwisp: { size: [224, 256], desc: 'a Deep Wisp: a cold blue-black orb ringed with slow dark halos' },
+  still: { size: [512, 512], desc: 'the Still: a vast, vaguely seated shape of absolute darkness with a thin pale rim, light bending into it' },
   cantor: { size: [352, 448], desc: 'the Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head' },
 };
 const PROP_ART = {
@@ -58,6 +76,8 @@ const PROP_ART = {
   shrine: [128, 192, 'a small weathered stone fen shrine hung with sea-glass charms'], sign: [96, 160, 'a rotten wooden marker post with a skull-and-wave warning carved in it'],
   gibbet: [128, 224, 'an old gallows frame beside a causeway, empty noose'], lock: [96, 96, 'a brass keyhole plate shaped like a bell'],
   flue: [128, 128, 'a collapsed brick flue opening, just wide enough to crawl through'], plaque: [128, 96, 'a bronze dedication plaque set in the floor'],
+  hearth: [128, 128, 'an iron brazier of glowing coals on a plank deck'],
+  post: [128, 160, 'a row of three rotten mooring posts with children\'s carvings'],
   bellglow: [160, 160, 'a faint ring of pale light on the floor in front of a great bell'],
 };
 const UI_ICONS = { pause: 'II', play: '▶', speed: '»', highlight: '◎', journal: '☰', inventory: '▣', map: '✦', menu: '⚙', all: '◈', log: '≡', sheet: '☺', close: '✕' };
@@ -85,7 +105,7 @@ export function requiredAssets() {
     add({ id: `npc.${id}`, type: 'sprite', file: `assets/sprites/npc_${id}.png`, w: 256, h: 320, anchor: [0.5, 0.94], scale: 0.3, priority: 2, npc: id, desc: `${N.name}: ${N.desc}.` });
     add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, npc: id, desc: `Portrait of ${N.name}: ${N.desc}.` });
   }
-  for (const id of ['hesk', 'tam', 'cantor']) add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, enemy: id, desc: `Portrait of ${ENEMIES[id].name}: ${ENEMY_ART[id].desc}.` });
+  for (const id of ['hesk', 'tam', 'cantor', 'quay', 'warden']) add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, enemy: id, desc: `Portrait of ${ENEMIES[id].name}: ${ENEMY_ART[id].desc}.` });
   add({ id: 'port.narrator', type: 'portrait', file: 'assets/portraits/narrator.png', w: 256, h: 256, priority: 3, desc: 'An emblem: a cracked bronze bell on dark slate.' });
   for (const [id, E] of Object.entries(ENEMY_ART)) add({ id: `en.${id}`, type: 'sprite', file: `assets/sprites/en_${id}.png`, w: E.size[0], h: E.size[1], anchor: [0.5, 0.94], scale: 0.3, priority: ENEMIES[id].boss ? 1 : 2, enemy: id, desc: E.desc });
   for (const [id, [w, h, desc]] of Object.entries(PROP_ART)) add({ id: `prop.${id}`, type: 'prop', file: `assets/props/${id}.png`, w, h, anchor: [0.5, 0.9], scale: 0.4, priority: 3, prop: id, desc });

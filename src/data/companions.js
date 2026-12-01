@@ -21,5 +21,12 @@ export const COMPANIONS = {
     likes: 'truth, curiosity, mercy', dislikes: 'lies, burning books, needless killing',
     quest: 'ledger',
   },
+  veyra: {
+    name: 'Veyra Oon', classId: 'chanter', background: 'ringer', spend: { wits: 2, vigor: 1, grace: 1 }, look: 'veyra', gear: { weapon: 'reedpipe_staff', armor: 'vestment_plain' },
+    title: 'Namekeeper of Stiltwick',
+    bio: 'Granddaughter of Mother Oon and the last in Stiltwick who can speak the whole roll of the dead from memory. She has never left the Reedmere and is not sure the rest of the world deserves her.',
+    likes: 'remembrance, patience, keeping your word', dislikes: 'salvagers, forgetting, haste',
+    quest: 'unsaid',
+  },
 };
 for (const [id, c] of Object.entries(COMPANIONS)) c.id = id;

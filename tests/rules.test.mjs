@@ -40,7 +40,7 @@ test('attack roll matches hit chance empirically; natural 1 and 20', () => {
 });
 test('derived stats: breakdowns add up to the totals shown', () => {
   for (const classId of Object.keys(CLASSES)) {
-    const c = newChar({ id: 'x', name: 'X', classId }); c.level = 5; autoLevel(c);
+    const c = newChar({ id: 'x', name: 'X', classId }); c.level = MAX_LEVEL; autoLevel(c);
     const d = derive(c);
     for (const k of ['acc', 'guard', 'body', 'will', 'maxHp']) {
       const sum = d.breakdown[k].reduce((s, [, v]) => s + v, 0);
@@ -56,12 +56,12 @@ test('no dead levels: every level 2-5 offers at least two real options, plus att
       for (const a of cls.tiers[t]) { assert.ok(ABILITIES[a], a); assert.ok(ABILITIES[a].desc.length > 10); }
       assert.ok(cls.tiers[t].includes(cls.rec.talents[t]));
     }
-    const c = newChar({ id: 'x', name: 'X', classId: id }); c.level = 5;
+    const c = newChar({ id: 'x', name: 'X', classId: id }); c.level = MAX_LEVEL;
     const p = pendingChoices(c);
-    assert.equal(p.filter(x => x.type === 'talent').length, 4);
-    assert.equal(p.filter(x => x.type === 'bump').length, 2);
+    assert.equal(p.filter(x => x.type === 'talent').length, MAX_LEVEL - 1);
+    assert.equal(p.filter(x => x.type === 'bump').length, 3);
     autoLevel(c); assert.equal(pendingChoices(c).length, 0);
-    respec(c); assert.equal(pendingChoices(c).length, 6);
+    respec(c); assert.equal(pendingChoices(c).length, MAX_LEVEL + 2);
   }
 });
 test('no trap builds: the worst legal attribute spread is at most 2 to-hit behind the best', () => {

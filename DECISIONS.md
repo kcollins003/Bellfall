@@ -43,6 +43,15 @@ Decisions made without asking, with the reasoning. Newest sections at the bottom
 30. **Saves in localStorage** (a few KB of JSON) with export/import to a file via the share sheet or a download; `navigator.storage.persist()` is requested.
 31. **Offline:** a service worker precaches every file; the cache version is a content hash.
 
+## Chapters Two and Three
+35. **"All chapters" = a three-chapter story.** The slice set up one mystery (what the bell pays, and to whom); two more chapters answer it and stop. Chapter Two: Stiltwick and the Undercroft. Chapter Three: the Quiet Deep.
+36. **Chapter One's ending carries forward** as flags (`bell_ring` / `bell_break` / `bell_take`) read by Chapter Two dialogue, the Warden, and the final epilogue. The old one-save "ending" became an interlude; the game now ends after Chapter Three.
+37. **Levels 6–8**, two new talents per class per level and a third attribute point at 7. Thresholds 1900 / 3600 / 4700 with milestone XP on arriving in Stiltwick and on passing the Warden, so a main-path player is level 6 for Chapter Two and level 8 for the finale.
+38. **Fourth companion (Veyra, a Chanter) and party swapping** at the Stiltwick hearth. The party stays at four; companions in reserve keep pace in XP and choose their talents when they return.
+39. **Both late bosses can be answered instead of fought** only where it fits: the Warden of Names (ask, with Veyra, the kept ledger, the carried Tongue or Persuade 6). The Still cannot be talked to; that is what it is.
+40. **The final choice has three options** (renew the Compact, teach the Rite, take the seat). The Rite needs something earned (Veyra, the kept ledger, or Pip's name) so it is not a free best answer.
+41. **Chapters Two and Three reuse the placeholder drawers** for new enemies; ART_PLAN.md lists their real descriptions and prompts.
+
 ## Art pipeline
 32. **Placeholders are real PNG files at final sizes, generated from data.** Final art replaces the file at the same path; the manifest holds size, anchor, scale and description.
 33. **Gear shows as whole-sprite variants** (armor weight x weapon type; 29 party sprites) plus a paper doll per armor weight. All motion is code.

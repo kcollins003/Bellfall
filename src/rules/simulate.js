@@ -14,7 +14,7 @@ function built(area) { if (!builtCache.has(area.id)) builtCache.set(area.id, bui
 
 export function simParty(heroClass, sim) {
   const chars = [newChar({ id: 'hero', name: 'Hero', classId: heroClass, isHero: true })];
-  if (!sim.solo) for (const c of Object.values(COMPANIONS)) chars.push(newChar({ id: c.id, name: c.name, classId: c.classId, spend: c.spend, background: c.background }));
+  if (!sim.solo) for (const c of ['odo', 'sable', 'ilse'].map(id => COMPANIONS[id])) chars.push(newChar({ id: c.id, name: c.name, classId: c.classId, spend: c.spend, background: c.background }));
   const taken = new Set();
   for (const ch of chars) {
     ch.level = sim.level; autoLevel(ch);

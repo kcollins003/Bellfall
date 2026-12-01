@@ -21,7 +21,7 @@ b { font-weight: 650; }
 .sec:first-child { margin-top: 0; }
 .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: #2c3644; color: var(--dim); margin-left: 6px; vertical-align: middle; }
 .tag.on { background: #4a3d1c; color: var(--bronze); }
-.t1 { color: #8fd0ff; } .t2 { color: #d6a8ff; } .t3 { color: #ffd24a; }
+.t1 { color: #8fd0ff; } .t2 { color: #d6a8ff; } .t3 { color: #ffd24a; } .t4 { color: #ff9a6a; }
 button.act { min-height: 44px; padding: 8px 16px; background: #6b5320; border-color: #a8873a; font-weight: 600; border-radius: 10px; }
 button.act.ghost { background: var(--panel2); border-color: var(--line); font-weight: 500; }
 button.act.pulse { animation: pulse 1.6s infinite; width: 100%; margin-top: 6px; }

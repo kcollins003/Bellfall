@@ -11,5 +11,15 @@ export const ENCOUNTER_SCALE = {
   "fd_tam": 1.65,
   "fd_gallery": 1,
   "fd_gatewarden": 1.2,
-  "fd_cantor": 1.2
+  "fd_cantor": 1.2,
+  "r_stalkers": 1.45,
+  "r_pickers": 0.7,
+  "r_echoes": 1.3,
+  "u_choir": 1.2,
+  "u_frame": 0.8,
+  "u_gate": 1.15,
+  "u_warden": 1.45,
+  "d_quietlings": 1.4,
+  "d_unsung": 0.9,
+  "d_still": 0.7
 };

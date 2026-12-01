@@ -6,7 +6,7 @@ import { QUESTS, WORLD_MAP } from '../src/data/quests.js';
 import { BANTER } from '../src/data/banter.js';
 import { ITEMS } from '../src/data/items.js';
 import { COMPANIONS } from '../src/data/companions.js';
-import { epilogue } from '../src/data/endings.js';
+import { epilogue, interlude, finale } from '../src/data/endings.js';
 import { buildArea, setGate, gateCells } from '../src/game/areabuild.js';
 import { flood, walkable } from '../src/rules/path.js';
 import { test as cond, run, tokens, COND_KEYS, FX_KEYS, describeCheck } from '../src/game/script.js';
@@ -84,7 +84,7 @@ test('areas: everything the player must reach is reachable; gates really block',
   }
   // closed gates must separate: Brinemoor exit, Fenward east bank, the reliquary and the vault
   const sep = (areaId, from, to) => { const area = AREAS[areaId], b = buildArea(area); for (const gate of area.gates) setGate(b.grid, gate, false); const s = flood(b.grid, from[0], from[1]); assert.ok(!s[to[1] * b.grid.w + to[0]], `${areaId}: gates do not block ${from} -> ${to}`); };
-  sep('brinemoor', [3, 15], [46, 15]); sep('fenward', [2, 16], [60, 16]); sep('foundry', [24, 61], [4, 35]); sep('foundry', [24, 61], [24, 5]);
+  sep('brinemoor', [3, 15], [46, 15]); sep('fenward', [2, 16], [60, 16]); sep('foundry', [24, 61], [4, 35]); sep('foundry', [24, 61], [24, 5]); sep('reedmere', [13, 26], [46, 15]); sep('undercroft', [24, 30], [24, 3]);
 });
 test('world map nodes point at real areas and entries', () => {
   for (const [id, n] of Object.entries(WORLD_MAP.nodes)) { assert.ok(AREAS[id]); assert.ok(AREAS[id].entries[n.entry]); }
@@ -103,7 +103,7 @@ test('asset manifest covers every sprite and icon the data refers to', () => {
 test('state: join, equip swap, xp levels, save round-trip', () => {
   const s = newGame({ name: 'Tess', classId: 'vanguard', background: 'tollhand', seed: 5 });
   run(s, 'join:odo join:sable join:ilse gold:+100 quest:bell:1 flag:x');
-  assert.equal(s.party.length, 4); assert.equal(s.gold, 125);
+  assert.equal(s.party.length, 4); run(s, 'join:veyra'); assert.equal(s.party.length, 4); assert.ok(s.chars.veyra); assert.equal(s.gold, 125);
   addItem(s, 'reckoner'); assert.ok(equip(s, 'hero', 'reckoner')); assert.equal(s.chars.hero.equip.weapon, 'reckoner'); assert.equal(countItem(s, 'militia_blade'), 1);
   addItem(s, 'fork'); assert.equal(equip(s, 'hero', 'fork'), false);
   const up = addXp(s, 100); assert.ok(up.includes('hero')); assert.equal(s.chars.odo.level, 2);
@@ -116,5 +116,7 @@ test('every ending combination produces an epilogue', () => {
     const s = newGame({ name: 'T', classId: 'mender', background: 'ringer' });
     run(s, 'join:odo join:sable join:ilse'); s.ending = end;
     const e = epilogue(s); assert.ok(e.length >= 5); for (const sl of e) assert.ok(sl.text.length > 40);
+    assert.ok(interlude(s, 2).length >= 5); assert.ok(interlude(s, 3).length === 1);
+    for (const fin of ['compact', 'rite', 'seat']) { s.finale = fin; run(s, 'join:veyra'); const f = finale(s); assert.ok(f.length >= 6, fin); for (const sl of f) assert.ok(sl.text.trim().length > 40, fin + ':' + sl.title); }
   }
 });

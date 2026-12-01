@@ -2,7 +2,8 @@ import town from './town.js';
 import fen from './fen.js';
 import foundry from './foundry.js';
 import companions from './companions.js';
-export const DIALOGUES = { ...town, ...fen, ...foundry, ...companions };
+import chapter2 from './chapter2.js';
+export const DIALOGUES = { ...town, ...fen, ...foundry, ...companions, ...chapter2 };
 
 // Who can speak, and which portrait they use.
 export const SPEAKERS = {
@@ -11,5 +12,7 @@ export const SPEAKERS = {
   odo: { name: 'Odo', port: 'port.odo' }, sable: { name: 'Sable', port: 'port.sable' }, ilse: { name: 'Ilse', port: 'port.ilse' },
   reeve: { name: 'Reeve Aldith', port: 'port.reeve' }, wenna: { name: 'Old Wenna', port: 'port.wenna' }, hobb: { name: 'Hobb', port: 'port.hobb' },
   pell: { name: 'Dunmore Pell', port: 'port.pell' }, carrow: { name: 'Widow Carrow', port: 'port.carrow' }, ansel: { name: 'Old Ansel', port: 'port.ansel' },
+  veyra: { name: 'Veyra', port: 'port.veyra' }, dallow: { name: 'Speaker Dallow', port: 'port.dallow' }, oon: { name: 'Mother Oon', port: 'port.oon' }, gull: { name: 'Gull', port: 'port.gull' },
+  marl: { name: 'Marl', port: 'port.marl' }, quay: { name: 'Tolliver Quay', port: 'port.quay' }, warden: { name: 'The Warden of Names', port: 'port.warden' },
   brin: { name: 'Gate-hand Brin', port: 'port.brin' }, hesk: { name: 'Captain Hesk', port: 'port.hesk' }, cantor: { name: 'The Hollow Cantor', port: 'port.cantor' },
 };

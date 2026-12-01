@@ -40,7 +40,7 @@ export function pendingChoices(char) {
   const cls = CLASSES[char.classId];
   const out = [];
   for (let t = 2; t <= char.level; t++) if (!char.talents[t]) out.push({ type: 'talent', tier: t, options: cls.tiers[t] });
-  const bumpsOwed = (char.level >= 3 ? 1 : 0) + (char.level >= 5 ? 1 : 0);
+  const bumpsOwed = (char.level >= 3 ? 1 : 0) + (char.level >= 5 ? 1 : 0) + (char.level >= 7 ? 1 : 0);
   for (let i = char.bumps.length; i < bumpsOwed; i++) out.push({ type: 'bump' });
   return out;
 }

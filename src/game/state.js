@@ -35,17 +35,19 @@ export function removeItem(s, id, n = 1) { if (!s.inv[id]) return false; s.inv[i
 export function addXp(s, n) {
   s.xp += n;
   const lvl = levelForXp(s.xp), up = [];
-  for (const c of Object.values(s.chars)) if (c.level < lvl) { c.level = lvl; up.push(c.id); if (!s.party.includes(c.id)) autoLevel(c); }
+  for (const c of Object.values(s.chars)) if (c.level < lvl) { c.level = lvl; if (s.party.includes(c.id)) up.push(c.id); }
   return up;
 }
 export function joinParty(s, id) {
-  if (s.party.includes(id) || s.party.length >= PARTY_MAX) return false;
+  if (s.party.includes(id)) return false;
   if (!s.chars[id]) {
     const c = COMPANIONS[id];
     const ch = newChar({ id, name: c.name, classId: c.classId, spend: c.spend, background: c.background, look: c.look });
     ch.level = levelForXp(s.xp); autoLevel(ch);
+    if (c.gear) Object.assign(ch.equip, c.gear);
     s.chars[id] = ch;
   }
+  if (s.party.length >= PARTY_MAX) return 'reserve';
   s.party.push(id);
   return true;
 }

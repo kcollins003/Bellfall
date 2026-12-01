@@ -1,7 +1,12 @@
-# DESIGN: Bellfall, Chapter One
+# DESIGN: Bellfall
 
 ## Premise
 Brinemoor's Low Bell has stopped, and the Hush (a silence that eats names) is walking in off the fen. You are sent to find the bell's stolen Tongue. The truth, in the Master's Ledger: the bell never held the Hush back. It paid it, in the town's dead. The slice ends at the bell with three choices: ring it, break it, or carry its voice yourself.
+
+## Chapters
+1. **The Low Bell of Brinemoor** (levels 1–5): Brinemoor, the Fenward, the Drowned Foundry. Ends at the bell: ring it, break it, or carry its voice.
+2. **The Listeners Below** (levels 6–7): Stiltwick on the Reedmere, where the dead are named aloud each night; Tolliver Quay's brass-pickers; the Undercroft, the Door of Names and the Warden of Names. Side quest *The Unsaid*. New companion Veyra Oon (Chanter); swap companions at the hearth.
+3. **The Quiet Deep** (level 8): the descent, the Unsung, and the Still. Final choice at the Listeners' seat: renew the Compact, teach the Rite, or take the seat. The epilogue combines both choices and everything remembered.
 
 ## The Tollbook rules
 - **Attributes:** Might, Grace, Vigor, Wits, Presence (bonuses, 0–6). **Skills:** Persuade, Sneak, Lore, Tinker.

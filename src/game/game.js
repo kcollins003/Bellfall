@@ -49,7 +49,9 @@ export function createGame(ui) {
     openShop: id => defer(() => ui.openShop(id)),
     startDialogue: id => defer(() => g.talk(id)),
     banter: id => g.banter(id),
-    ending: key => defer(() => { g.over = true; g.autosave(); ui.showEnding(); }),
+    chapter: n => defer(() => { g.autosave(); ui.showSlides(n, () => { if (n === 2) { g.runFx('flag:ch2'); g.enterArea('reedmere', 'start'); } else { g.runFx('flag:ch3 quest:still:1'); g.enterArea('deep', 'start'); } g.autosave(); }); }),
+    finale: () => defer(() => { g.over = true; g.autosave(); ui.showSlides('final'); }),
+    partySwap: () => defer(() => ui.openParty()),
     healParty: () => { for (const a of partyActors()) { a.hp = a.maxHp; a.downed = false; } },
   };
   g.host = host;
@@ -88,6 +90,14 @@ export function createGame(ui) {
       if (healFull && !W().inCombat) { a.hp = a.maxHp; }
     }
     ui.hudDirty();
+  };
+  /** Change who is walking with the hero (others wait in reserve). */
+  g.setParty = ids => {
+    const h = W().byId.hero; savePositions(g.rt, g.state);
+    g.state.party = ['hero', ...ids.filter(id => id !== 'hero' && g.state.chars[id])].slice(0, 4);
+    for (const id of g.state.party) if (!g.state.pos[id]) g.state.pos[id] = [Math.round(h.x), Math.round(h.y)];
+    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true);
+    g.anims = {}; g.sel = g.state.party.slice(); g.refreshParty(true); g.updateMarker(); ui.hudDirty();
   };
   g.autosave = (force = false) => { if (!g.rt || (W().inCombat && !force)) return; savePositions(g.rt, g.state); writeSave('auto', g.state); g.lastSave = g.state.ticks; };
   g.saveTo = slot => { savePositions(g.rt, g.state); return writeSave(slot, g.state); };

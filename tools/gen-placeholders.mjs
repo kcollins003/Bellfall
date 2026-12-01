@@ -58,8 +58,14 @@ function enemySvg(a) {
   const P = { deserter: { color: '#8f3b2e', weight: 'heavy', wtype: 'blade' }, archer: { color: '#6b4a3a', weight: 'medium', wtype: 'bow' }, hesk: { color: '#5c2222', weight: 'heavy', wtype: 'blade' },
     thrall: { color: '#7d8590', skin: '#b9bec4', weight: 'light', face: false, hunched: true }, husk: { color: '#8f8a72', skin: '#a9a48c', weight: 'light', face: false, hunched: true },
     tam: { color: '#5d6f8a', skin: '#b9bec4', weight: 'light', face: false, hunched: true } }[id];
+  const P2 = { picker: { color: '#8a7440', weight: 'medium', wtype: 'blade' }, pickershot: { color: '#6a5a30', weight: 'medium', wtype: 'bow' }, quay: { color: '#b8963e', weight: 'heavy', wtype: 'blade' },
+    chorister: { color: '#35507a', skin: '#9fb0a8', weight: 'light', face: false, hunched: true }, quietling: { color: '#0a0a12', skin: '#0a0a12', weight: 'light', face: false }, unsung: { color: '#2a2c38', skin: '#3a3c48', weight: 'heavy', wtype: 'blade', face: false } }[id];
+  const ALIAS = { stalker: 'hound', echo: 'wisp', deepwisp: 'wisp', warden: 'cantor', still: 'bogmother' }[id];
   let body;
-  if (P) { body = fit(w, h, pawn(P)); if (id === 'tam') body += `<circle cx="${w * 0.42}" cy="${h * 0.55}" r="10" fill="#6fae8a" stroke="${INK}" stroke-width="3"/>`; if (id === 'hesk') body += `<path d="M${w / 2} ${h * 0.12} q14 -30 34 -8" stroke="#c9a227" stroke-width="9" fill="none"/>`; }
+  if (P2) body = fit(w, h, pawn(P2));
+  else if (id === 'frame') body = ENEMY_DRAW.sexton(w, h, true);
+  else if (ALIAS) body = `<g${id === 'still' || id === 'deepwisp' ? ' style="filter:invert(0.92) hue-rotate(180deg)"' : ''}>${ENEMY_DRAW[ALIAS](w, h)}</g>`;
+  else if (P) { body = fit(w, h, pawn(P)); if (id === 'tam') body += `<circle cx="${w * 0.42}" cy="${h * 0.55}" r="10" fill="#6fae8a" stroke="${INK}" stroke-width="3"/>`; if (id === 'hesk') body += `<path d="M${w / 2} ${h * 0.12} q14 -30 34 -8" stroke="#c9a227" stroke-width="9" fill="none"/>`; }
   else if (id === 'gatewarden') body = ENEMY_DRAW.sexton(w, h, true);
   else body = ENEMY_DRAW[id](w, h);
   return svg(w, h, body);
@@ -67,7 +73,7 @@ function enemySvg(a) {
 
 // ---------- portraits, icons, props ----------
 function portraitSvg(a) {
-  const L = LOOKS[a.look] || NPCS[a.npc] || { hesk: { color: '#5c2222', skin: '#d0a17c', hair: '#2a2a2a' }, tam: { color: '#5d6f8a', skin: '#b9bec4', hair: '#70757c' }, cantor: { color: '#3f6b5e', skin: '#cfd4cc', hair: '#cfd4cc' } }[a.enemy];
+  const L = LOOKS[a.look] || NPCS[a.npc] || { hesk: { color: '#5c2222', skin: '#d0a17c', hair: '#2a2a2a' }, quay: { color: '#b8963e', skin: '#d6ad8c', hair: '#1c1c1c' }, warden: { color: '#55607a', skin: '#c9c9c0', hair: '#c9c9c0' }, tam: { color: '#5d6f8a', skin: '#b9bec4', hair: '#70757c' }, cantor: { color: '#3f6b5e', skin: '#cfd4cc', hair: '#cfd4cc' } }[a.enemy];
   if (!L) return svg(256, 256, `<rect width="256" height="256" fill="#20242c"/><path d="M88 190 Q84 80 128 64 Q172 80 168 190 Z" fill="#b8963e" stroke="${INK}" stroke-width="6"/><path d="M130 70 l-10 50 l14 24 l-8 44" stroke="${INK}" stroke-width="4" fill="none"/><circle cx="128" cy="200" r="12" fill="#8a6a2a" stroke="${INK}" stroke-width="5"/>`);
   const hollow = a.enemy === 'cantor' || a.enemy === 'tam';
   return svg(256, 256, `<rect width="256" height="256" fill="${shade(L.color, -0.55)}"/><path d="M28 256 Q32 176 128 168 Q224 176 228 256 Z" fill="${L.color}" stroke="${INK}" stroke-width="6"/><circle cx="128" cy="108" r="62" fill="${L.skin}" stroke="${INK}" stroke-width="6"/><path d="M68 96 A60 60 0 0 1 188 96 Q128 46 68 96 Z" fill="${L.hair}" stroke="${INK}" stroke-width="6"/>${hollow ? `<ellipse cx="128" cy="134" rx="16" ry="22" fill="${INK}"/>` : `<path d="M108 140 Q128 152 148 140" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}<circle cx="106" cy="108" r="7" fill="${INK}"/><circle cx="150" cy="108" r="7" fill="${INK}"/>`);
@@ -84,7 +90,7 @@ const ITEM_SHAPE = {
   consumable: `<path d="M52 22 H76 V46 L96 92 Q100 108 84 108 H44 Q28 108 32 92 L52 46 Z" fill="#6fae8a" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="48" y="16" width="32" height="10" fill="#8a6a3a" stroke="${INK}" stroke-width="4"/>`,
   quest: `<rect x="30" y="26" width="68" height="78" rx="6" fill="#e8dcb8" stroke="${INK}" stroke-width="5"/><path d="M42 46 H86 M42 62 H86 M42 78 H70" stroke="#8a6a3a" stroke-width="5"/>`,
 };
-const TIER_BG = ['#3a3d47', '#2f4a5e', '#5a3f6d', '#7a5a1e'];
+const TIER_BG = ['#3a3d47', '#2f4a5e', '#5a3f6d', '#7a5a1e', '#7a3a1e'];
 function iconSvg(a) {
   if (a.glyph) return svg(96, 96, `<text x="48" y="50" font-family="DejaVu Sans" font-size="56" font-weight="bold" fill="#e9dfc3" text-anchor="middle" dominant-baseline="middle">${esc(a.glyph)}</text>`);
   if (a.item) {
@@ -119,6 +125,8 @@ function propSvg(a) {
     lock: () => `<circle cx="48" cy="48" r="36" fill="#b8963e" ${st}/><path d="M48 34 a8 8 0 1 1 0.1 0 M44 48 L40 70 H56 L52 48" fill="${INK}"/>`,
     flue: () => `<ellipse cx="${w / 2}" cy="${h * 0.6}" rx="${w * 0.42}" ry="${h * 0.3}" fill="#6a3f36" ${st}/><ellipse cx="${w / 2}" cy="${h * 0.62}" rx="${w * 0.26}" ry="${h * 0.18}" fill="${INK}"/>`,
     plaque: () => `<rect x="10" y="20" width="${w - 20}" height="${h - 40}" rx="6" fill="#8c7440" ${st}/><path d="M26 40 H${w - 26} M26 56 H${w - 40}" stroke="#3a2f18" stroke-width="5"/>`,
+    hearth: () => `<ellipse cx="64" cy="112" rx="46" ry="10" fill="#000" opacity=".3"/><path d="M28 60 H100 L88 108 H40 Z" fill="#3a3b45" ${st}/><ellipse cx="64" cy="60" rx="36" ry="12" fill="#ff8a3c" ${st}/><ellipse cx="64" cy="56" rx="20" ry="6" fill="#ffd27a"/>`,
+    post: () => [28, 64, 100].map((x, i) => `<rect x="${x - 9}" y="${40 + i * 14}" width="18" height="${110 - i * 14}" rx="5" fill="#5a4630" ${st}/>`).join(''),
     bellglow: () => `<ellipse cx="80" cy="100" rx="70" ry="34" fill="none" stroke="#e8fbff" stroke-width="6" opacity=".8"/><ellipse cx="80" cy="100" rx="46" ry="22" fill="#e8fbff" opacity=".25"/>`,
   };
   return svg(w, h, D[id]());

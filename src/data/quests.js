@@ -91,6 +91,47 @@ export const QUESTS = {
       burned: 'You burned the ledger. Nobody else will have to know what the bell is made of.',
     },
   },
+  listeners: {
+    name: 'The Listeners Below', kind: 'main', xp: 150,
+    intro: 'The fen shrine was raised "To the Listeners Below, who keep our names". Whatever the bell was paying, it lives under the Reedmere.',
+    stages: {
+      1: { text: 'Speak with Speaker Dallow in Stiltwick.', marker: { area: 'reedmere', ref: 'dallow' } },
+      2: { text: 'Get Tolliver Quay\'s brass-pickers off the Heron Stair: fight, pay, or talk.', marker: { area: 'reedmere', x: 36, y: 21 } },
+      3: { text: 'Return to Speaker Dallow for the Heron Seal.', marker: { area: 'reedmere', ref: 'dallow' } },
+      4: { text: 'Go down the Heron Stair, at the east end of the Reedmere.', marker: { area: 'reedmere', x: 46, y: 15 } },
+      5: { text: 'Find the Warden of Names beyond the Door of Names.', marker: { area: 'undercroft', x: 24, y: 9 } },
+    },
+    outcomes: {
+      answered: 'You answered the Warden of Names, and it let you pass below.',
+      slain: 'You cut down a Listener. Two hundred years of names went out like a lamp.',
+    },
+  },
+  unsaid: {
+    name: 'The Unsaid', kind: 'side', xp: 120,
+    intro: 'Marl of Stiltwick has forgotten her drowned son\'s name. It is the first name the village has ever lost.',
+    stages: {
+      1: { text: 'Look for the boy\'s name on the old mooring posts east of Stiltwick.', marker: { area: 'reedmere', ref: 'moor_post' } },
+      2: { text: 'Bring the carved post to Marl in Stiltwick.', marker: { area: 'reedmere', ref: 'marl' } },
+    },
+    outcomes: {
+      told: 'You gave Marl her son\'s name. Stiltwick says it every night now, twice.',
+      withheld: 'You kept the name from Marl. She does not know what she is missing, which was the idea.',
+    },
+  },
+  still: {
+    name: 'The Quiet Deep', kind: 'main', xp: 0,
+    intro: 'Under the Listeners lies the thing the Hush is only the edge of. It is waking.',
+    stages: {
+      1: { text: 'Descend through the Quiet Deep.', marker: { area: 'deep', x: 24, y: 22 } },
+      2: { text: 'Face the Still.', marker: { area: 'deep', x: 24, y: 27 } },
+      3: { text: 'Decide who listens now.', marker: { area: 'deep', ref: 'the_quiet' } },
+    },
+    outcomes: {
+      compact: 'You renewed the Compact. A new bell will be cast, and it will be fed.',
+      rite: 'You carried the Stiltwick rite up into the world: the living will name their own dead.',
+      seat: 'You took the Listeners\' seat. Someone has to hear them. Now someone does.',
+    },
+  },
 };
 for (const [id, q] of Object.entries(QUESTS)) q.id = id;
 
@@ -100,5 +141,8 @@ export const WORLD_MAP = {
     brinemoor: { name: 'Brinemoor', x: 300, y: 560, entry: 'map', desc: 'The town of the Low Bell.' },
     fenward: { name: 'The Fenward', x: 760, y: 500, entry: 'map', needs: 'flag:gate_open', desc: 'Marsh, causeway and Gallows Bridge.' },
     foundry: { name: 'The Drowned Foundry', x: 1260, y: 430, entry: 'map', needs: 'flag:found_foundry', desc: 'Where the bell was cast.' },
+    reedmere: { name: 'Stiltwick', x: 520, y: 250, entry: 'map', needs: 'flag:ch2', desc: 'The village on the Reedmere.' },
+    undercroft: { name: 'The Undercroft', x: 980, y: 210, entry: 'map', needs: 'flag:found_undercroft', desc: 'The Listeners\' hall.' },
+    deep: { name: 'The Quiet Deep', x: 1180, y: 700, entry: 'map', needs: 'flag:ch3', desc: 'Below everything.' },
   },
 };

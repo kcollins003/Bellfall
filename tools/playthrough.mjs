@@ -52,12 +52,16 @@ const entityPos = (id) => page.evaluate(id => {
   return a ? { x: a.x, y: a.y - 26 } : null;
 }, id);
 
-let prefs = [], travelTo = null, openWarned = false;
+let prefs = [], travelTo = null, openWarned = false, slideShots = 3;
 /** Deal with whatever is on screen: defeat, loot, level-up, map, dialogue, combat. Returns what it handled, or null. */
 async function settle() {
   if (await vis('#modal:not(.hidden)')) {
     const txt = await page.locator('#modal').innerText();
     if (txt.includes('Try again')) { defeats++; log('  DEFEAT #' + defeats); await shot('defeat'); await tap('#modal >> text=Try again'); await sleep(600); await setSpeed(); return 'defeat'; }
+    if (txt.includes('Begin Chapter') || txt.includes('Descend ›')) { await shot('chapter'); await tap('#modal button.act'); await sleep(700); await setSpeed(); return 'chapter'; }
+    if (txt.includes('Continue ›')) { if (slideShots-- > 0) await shot('slide'); await tap('#modal >> text=Continue ›'); return 'slide'; }
+    if (txt.includes('Set out')) { await shot('party-swap'); const v = page.locator('#modal .card:has-text("Veyra")'); if (await v.locator('text=Waiting').count()) { await tap('#modal .card:has-text("Sable")'); await v.tap(); } await shot('party-swap2'); await tap('#modal >> text=Set out'); await sleep(400); await setSpeed(); return 'party'; }
+    if (txt.includes('Return to title')) return null;
     if (txt.includes('Take all')) { await tap('#modal >> text=Take all'); return 'loot'; }
     if (txt.includes('Open it')) { await tap('#modal >> text=' + (openWarned ? 'Open it' : 'Leave it')); return 'confirm'; }
     if (await vis('#modal .wmap')) { if (travelTo) { await tap(`#modal .wnode:has-text("${travelTo}")`); travelTo = null; await sleep(500); await setSpeed(); } else await tap('#modal >> text=Stay here'); return 'map'; }
@@ -99,7 +103,7 @@ async function untilQuiet(max = 240000) {
   throw new Error('untilQuiet timed out');
 }
 /** Walk the party to a cell, handling anything that happens on the way. */
-async function goTo(cx, cy, { radius = 56, max = 90000 } = {}) {
+async function goTo(cx, cy, { radius = 56, max = 90000, until = null } = {}) {
   const tx = cx * 32 + 16, ty = cy * 32 + 16, t0 = Date.now(); let lastTap = 0, area = (await S()).area, taps = 0, lastD = 1e9;
   for (;;) {
     if (Date.now() - t0 > max) throw new Error(`goTo(${cx},${cy}) timed out at ${JSON.stringify(await S().then(s => [Math.round(s.hx / 32), Math.round(s.hy / 32), s.area]))}`);
@@ -107,6 +111,7 @@ async function goTo(cx, cy, { radius = 56, max = 90000 } = {}) {
     if (r) { lastTap = 0; await sleep(r === 'combat' ? 200 : 100); continue; }
     const s = await S();
     if (s.area !== area) return 'area';
+    if (until && s.flags[until]) return 'until';
     const dd = Math.hypot(s.hx - tx, s.hy - ty);
     if (dd <= radius) return 'ok';
     if (Date.now() - lastTap > 1200) { if (taps > 2 && dd < 130 && Math.abs(dd - lastD) < 2) return 'near'; lastD = dd; taps++; await page.locator('#all').tap().catch(() => {}); const o = [[0, 0], [44, 0], [-44, 0], [0, 44], [0, -44]][taps % 5]; await tapWorld(tx + o[0], ty + o[1]); lastTap = Date.now(); }
@@ -138,6 +143,22 @@ async function autoEquip() {
     g.refreshParty(); return n;
   });
   if (n) log('  equipped', n, 'upgrades');
+}
+/** Fight a talk-started boss, retrying after defeats; after three losses drop to Story difficulty through the menu. */
+async function boss({ done, met, id, at, say, back }) {
+  for (let attempt = 1; attempt <= 7 && !(await S()).flags[done]; attempt++) {
+    const d0 = defeats;
+    if (attempt === 4) { log('  switching to Story difficulty'); await untilQuiet(); await tap('#b-menu'); await sleep(200); await tap('#panel .chip:has-text("Story")'); await sleep(100); await shot('difficulty'); await tap('#panel button.x'); await page.evaluate(() => { const g = window.__bellfall.game; g.setParty(g.state.party.filter(x => x !== 'hero')); }); await setSpeed(); }
+    prefs = say.slice();
+    if (!(await S()).flags[met]) { await goTo(at[0], at[1], { radius: 40, until: done }); await sleep(400); await shot(id); }
+    else { const p = await entityPos(id); await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); }
+    for (let i = 0; i < 60; i++) { await sleep(200); if ((await S()).inCombat) break; await settle(); }
+    await sleep(1200); if (attempt === 1) await shot(id + '-fight');
+    for (let i = 0; i < 2500; i++) { const r = await settle(); const s = await S(); if (defeats > d0 || s.flags[done]) break; await sleep(r === 'combat' ? 200 : 100); }
+    await sleep(300);
+    log('  ' + id + ' attempt', attempt, (await S()).flags[done] ? 'WON' : 'lost');
+  }
+  if (!(await S()).flags[done]) throw new Error('could not beat ' + id);
 }
 const report = async label => { const s = await S(); log(`${label}: L${s.level} xp ${s.xp} gold ${s.gold} party [${s.party}] defeats ${defeats}`); return s; };
 
@@ -233,37 +254,67 @@ try {
   await goTo(24, 20, { radius: 40 }); await sleep(300); await shot('gatewarden'); await untilQuiet(); await report('after gatewarden'); await autoEquip();
   await tap('#b-inv'); await sleep(250); await shot('inventory-late'); await tap('#panel .ptab:has-text("Character")'); await sleep(200); await shot('character-late'); await tap('#panel button.x');
   await goTo(24, 13);
-  for (let attempt = 1; attempt <= 6 && !(await S()).flags.cantor_done; attempt++) {
-    const d0 = defeats;
-    if (attempt === 4) { // three losses: drop to Story difficulty through the menu, as a player would
-      log('  switching to Story difficulty'); await untilQuiet(); await tap('#b-menu'); await sleep(200); await tap('#panel .chip:has-text("Story")'); await sleep(100); await shot('difficulty'); await tap('#panel button.x');
-      travelTo = 'The Fenward'; await goTo(24, 63, { radius: 20 }); await sleep(400); await untilQuiet(); await travel([95, 16], 'The Drowned Foundry'); await goTo(24, 44); await goTo(24, 30); await goTo(24, 20); await goTo(24, 13);
-    }
-    prefs = ['Stand aside or fall'];
-    if (!(await S()).flags.met_cantor) { await goTo(24, 10, { radius: 40 }); await sleep(400); await shot('cantor'); }
-    else { const p = await entityPos('cantor'); await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); }
-    for (let i = 0; i < 60; i++) { await sleep(200); if ((await S()).inCombat) break; await settle(); }
-    await sleep(1500); if (attempt === 1) await shot('boss-fight');
-    for (let i = 0; i < 2000; i++) { const r = await settle(); const s = await S(); if (defeats > d0 || s.flags.cantor_done) break; if (i === 40 && attempt === 1) await shot('boss-fight-2'); await sleep(r === 'combat' ? 200 : 100); }
-    await untilQuiet();
-    log('  boss attempt', attempt, (await S()).flags.cantor_done ? 'WON' : 'lost');
-  }
+  await boss({ done: 'cantor_done', met: 'met_cantor', id: 'cantor', at: [24, 10], say: ['Stand aside or fall'], back: async () => { travelTo = 'The Fenward'; await goTo(24, 63, { radius: 20 }); await sleep(400); await untilQuiet(); await travel([95, 16], 'The Drowned Foundry'); await goTo(24, 44); await goTo(24, 30); await goTo(24, 20); await goTo(24, 13); } });
   await report('after cantor');
-  // ---------- the choice ----------
+  // ---------- the choice, and on to Chapter Two ----------
   prefs = ['Carry the Tongue yourself', 'Break the bell'];
   { const p = await entityPos('the_bell'); await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); for (let i = 0; i < 60 && !(await vis('#dlg:not(.hidden)')); i++) await sleep(150); }
   await shot('final-choice');
-  for (let i = 0; i < 30 && !(await vis('#modal:not(.hidden)')); i++) { if (await vis('#dlg:not(.hidden)')) { const hasChoices = await page.locator('#dlg button.choice:not(.cont)').count(); if (hasChoices) await shot('final-options'); await settle(); } await sleep(150); }
-  let n = 0;
-  while (await vis('#modal >> text=Continue ›')) { await shot('ending-' + (++n)); await tap('#modal >> text=Continue ›'); await sleep(150); }
-  await shot('ending-last');
-  const end = await S(); log('ENDING', end.quests.bell, 'ticks', end.ticks, `(~${Math.round(end.ticks / 600)} min of game time at 1x, excluding reading and menus)`);
+  for (let i = 0; i < 400 && (await S()).area !== 'reedmere'; i++) { await settle(); await sleep(120); }
+  const c1 = await S(); log('CHAPTER ONE DONE', c1.quests.bell, 'ticks', c1.ticks);
+
+  // ---------- Chapter Two: Stiltwick ----------
+  await untilQuiet(); await shot('stiltwick');
+  await use('dallow', ['Who are the Listeners', 'Open the Stair']);
+  await use('oon', ['You\'re losing names', 'Rest, Mother']);
+  await use('veyra', ['Come with us']);
+  await use('marl', ['I\'ll find the post']);
+  await use('hearth', ['Choose who travels']); await untilQuiet();
+  await use('gull', ['Let\'s see it']);
+  await report('stiltwick party'); await shot('stiltwick-party');
+  await goTo(30, 15); await goTo(33, 13); await sleep(300); await untilQuiet(); await report('after stalkers');
+  await use('rm_nest'); await use('moor_post'); await autoEquip();
+  prefs = ['Gone. That bronze'];
+  await goTo(35, 17, { radius: 60 }); await sleep(400); await shot('quay'); await untilQuiet();
+  for (let i = 0; i < 4 && !(await S()).flags.pickers_done; i++) { await use('quay', ['Gone. That bronze']); await untilQuiet(); }
+  await report('after pickers'); await use('rm_haul'); await autoEquip();
+  await use('marl', ['Pip. His name']);
+  await use('dallow');
+  await goTo(36, 15); await goTo(39, 15, { radius: 70 }); await sleep(300); await untilQuiet(); await report('after echoes');
+  await travel([46, 15], 'The Undercroft');
+  // ---------- the Undercroft ----------
+  await shot('undercroft'); await untilQuiet();
+  await goTo(24, 27, { radius: 50 }); await sleep(300); await untilQuiet(); await report('after choir');
+  await use('uc_chapel'); await use('uc_vestry'); await use('roll', ['Read the last entries', 'Move on']); await autoEquip();
+  await goTo(24, 19); await goTo(24, 17, { radius: 50 }); await sleep(300); await shot('frame'); await untilQuiet(); await report('after frame');
+  await use('uc_dais'); await autoEquip();
+  await use('door_names', ['Veyra. The roll', '(Open Oren', '(Say the names', 'Break it down']); await untilQuiet(); await shot('name-door');
+  await goTo(24, 12);
+  await boss({ done: 'warden_done', met: 'met_warden', id: 'warden', at: [24, 8], say: process.argv.includes('--peace') ? ['Neither. I came to ask', 'Stand aside. I\'m going below'] : ['Stand aside. I\'m going below'], back: null });
+  for (let i = 0; i < 400 && (await S()).area !== 'deep'; i++) { await settle(); await sleep(120); }
+  await report('CHAPTER TWO DONE');
+  // ---------- Chapter Three: the Quiet Deep ----------
+  await untilQuiet(); await shot('deep');
+  await goTo(24, 5, { radius: 50 }); await sleep(300); await untilQuiet(); await report('after quietlings');
+  await use('dp_west'); await use('dp_east'); await autoEquip();
+  await goTo(24, 13); await goTo(24, 15, { radius: 50 }); await sleep(300); await untilQuiet(); await report('after unsung');
+  await use('dp_side'); await autoEquip();
+  await tap('#b-inv'); await sleep(250); await shot('inventory-final'); await tap('#panel .ptab:has-text("Character")'); await sleep(200); await shot('character-final'); await tap('#panel button.x');
+  await goTo(24, 21);
+  await boss({ done: 'still_done', met: 'met_still', id: 'still', at: [24, 24], say: [], back: null });
+  await report('after the Still');
+  prefs = ['Teach the Rite', 'Sit down'];
+  { const p = await entityPos('the_quiet'); await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); for (let i = 0; i < 60 && !(await vis('#dlg:not(.hidden)')); i++) await sleep(150); }
+  await shot('final-seat'); slideShots = 2;
+  for (let i = 0; i < 400 && !(await vis('#modal >> text=Return to title')); i++) { await settle(); await sleep(120); }
+  await shot('finale-last');
+  const end = await S(); log('GAME COMPLETE', JSON.stringify(end.quests.still), 'level', end.level, 'ticks', end.ticks, `(~${Math.round(end.ticks / 600)} min of game time at 1x, excluding reading and menus)`);
   await tap('#modal >> text=Return to title'); await sleep(300); await shot('title-continue');
 
   // ---------- persistence: reload, continue, export, offline ----------
   await page.reload(); await page.waitForSelector('#title .tbox'); await sleep(300);
   await tap('#title >> text=Continue'); await page.waitForFunction(() => window.__bellfall.game.rt); await sleep(400);
-  const re = await S(); log('reloaded save: area', re.area, 'level', re.level, 'ending', re.quests.bell.outcome);
+  const re = await S(); log('reloaded save: area', re.area, 'level', re.level, 'ending', re.quests.still.outcome);
   await tap('#b-menu'); await sleep(200);
   const dl = page.waitForEvent('download', { timeout: 5000 }).catch(() => null);
   await tap('text=Export save to a file'); const d = await dl; log('export:', d ? d.suggestedFilename() : 'no download event (share sheet path)');

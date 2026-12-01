@@ -14,5 +14,10 @@ export const BANTER = {
   b_mercy: { auto: true, when: 'flag:pell_mercy party:sable', lines: [['sable', `You let the miller off for a bottle of tonic. I'd have had his mill.`], ['ilse', `And his children would have had what, exactly?`]] },
   b_bridge: { auto: true, when: 'flag:sable_bridge party:odo', lines: [['odo', `A smuggler holding Gallows Bridge with my deserters. I'll be writing that report for a week.`], ['sable', `Put down that tolls are up a third and nobody's been hanged. He'll forgive the rest.`]] },
   b_ledger: { auto: true, when: 'flag:ledger_kept party:odo party:ilse', lines: [['odo', `Is my mother's name in that book?`], ['ilse', `...Yes. Third page from the end. I'm sorry.`], ['odo', `Don't be. Read it to me sometime.`]] },
+  reedmere_east: { lines: [['sable', `Brass-pickers. I know the type. I am the type, with better manners.`], ['veyra', `They are taking the hinges off a door they have not looked behind.`], ['odo', `Then we close it for them.`]] },
+  undercroft_enter: { lines: [['ilse', `This is older than the Foundry. Older than the Compact. They sang here before anyone thought of bronze.`], ['veyra', `Lower your voices. Not from fear. From manners.`]] },
+  deep_enter: { lines: [['odo', `No echo. Listen. Nothing comes back.`], ['sable', `I liked it better when the dark at least had the decency to be haunted.`], ['ilse', `Keep talking. Any of you. Please keep talking.`]] },
+  b_veyra1: { auto: true, when: 'party:veyra party:ilse', lines: [['ilse', `Four thousand names, by heart? I can barely keep my tuning tables.`], ['veyra', `You keep them in a book. That is a kind of heart. A cold one.`]] },
+  b_veyra2: { auto: true, when: 'party:veyra party:sable', lines: [['sable', `Is there money in remembering people?`], ['veyra', `No.`], ['sable', `Then why do it so well?`], ['veyra', `You have just answered yourself.`]] },
 };
 for (const [id, b] of Object.entries(BANTER)) b.id = id;

@@ -9,7 +9,7 @@ import { CLASSES, ATTRS, ATTR_INFO, BACKGROUNDS, SKILLS, ATTR_START_POINTS, ATTR
 import { DIFFICULTY } from '../data/enemies.js';
 import { WORLD_MAP } from '../data/quests.js';
 import { AREAS } from '../data/areas/index.js';
-import { epilogue } from '../data/endings.js';
+import { interlude, finale } from '../data/endings.js';
 import { pendingChoices, derive, attrTotal, newChar, autoLevel } from '../rules/rules.js';
 import { newGame, shopStock, addItem, removeItem, countItem } from '../game/state.js';
 import { test } from '../game/script.js';
@@ -116,18 +116,25 @@ export function createScreens(root, g, ui) {
     const s = g.state, here = s.areaId;
     const nodes = Object.entries(WORLD_MAP.nodes).filter(([id, n]) => !n.needs || test(s, n.needs));
     const map = h('div.wmap', { style: { backgroundImage: `url(${Assets.url(WORLD_MAP.asset)})` } },
-      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / 1536 * 100) + '%', top: (n.y / 1024 * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : n.entry; g.enterArea(id, entry); g.autosave(); } },
+      nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / 1536 * 100) + '%', top: (n.y / 1024 * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : n.entry; g.enterArea(id, entry); g.autosave(); } },
         h('span.pin'), h('b', null, n.name), h('span.small', null, id === here ? 'You are here' : s.visited.includes(id) ? 'Travel' : 'Travel (new)'))));
     showModal([h('div.mtitle', null, 'The Brinemoor Reach'), map, h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Stay here'))], { wide: true, onClose: () => { // step the party back off the exit
       g.exitCooldown = 60; } });
   }
 
   // ---------------- ending, defeat, install ----------------
-  function showEnding() {
-    const slides = epilogue(g.state); let i = 0;
+  function showSlides(kind, then) {
+    const slides = kind === 'final' ? finale(g.state) : interlude(g.state, kind); let i = 0;
     const show = () => { const sl = slides[i]; showModal([h('div.mtitle.end', null, sl.title), h('div.endtext', null, sl.text), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
-      i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')])], { wide: true, dismiss: false }); };
+      i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : kind === 'final' ? [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')] : h('button.act', { onclick: () => { closeModal(); then && then(); } }, kind === 2 ? 'Begin Chapter Two ›' : 'Descend ›'))], { wide: true, dismiss: false }); };
     show();
+  }
+  function openParty() {
+    const s = g.state, all = Object.keys(s.chars).filter(id => id !== 'hero'); let pick = s.party.filter(id => id !== 'hero');
+    const render = () => showModal([h('div.mtitle', null, 'Who walks with you?'), h('div.small.dim', null, 'Choose up to three. The others wait at the hearth and keep pace in experience.'),
+      h('div.cards', null, all.map(id => { const c = s.chars[id], on = pick.includes(id); return h('button.card', { class: on ? 'on' : '', onclick: () => { if (on) pick = pick.filter(x => x !== id); else if (pick.length < 3) pick.push(id); else return ui.toast('Three companions at most.'); render(); } }, icon('port.' + c.look, 'cport'), h('b', null, c.name), h('div.small', null, `Level ${c.level} ${CLASSES[c.classId].name}`), on ? h('span.tag.on', null, 'In the party') : h('span.tag', null, 'Waiting')); })),
+      h('div.row', null, h('button.act', { onclick: () => { closeModal(); g.setParty(pick); } }, 'Set out'), h('button.act.ghost', { onclick: closeModal }, 'Cancel'))], { wide: true });
+    render();
   }
   function showDefeat() {
     showModal([h('div.mtitle', null, 'The party has fallen'), h('div.mtext', null, 'The quiet closes over you. The last autosave was made just before this fight.'),
@@ -146,13 +153,13 @@ export function createScreens(root, g, ui) {
     clear(title); title.classList.remove('hidden'); title.style.backgroundImage = `url(${Assets.url('ui.title')})`;
     const last = latestSlot();
     const load = () => showModal([h('div.mtitle', null, 'Load game'), SLOTS.map(sl => { const m = readMeta(sl); return h('div.saverow', null, h('div', null, h('b', null, SLOT_NAMES[sl]), h('div.small.dim', null, m ? `${m.name}, level ${m.level} ${m.cls} · ${m.area}` : 'Empty')), m ? h('button.small', { onclick: () => { closeModal(); begin(readSave(sl), true); } }, 'Load') : null); }), h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Back'))]);
-    title.append(h('div.tbox', null, h('h1', null, 'BELLFALL'), h('div.sub', null, 'Chapter One: The Low Bell of Brinemoor'),
+    title.append(h('div.tbox', null, h('h1', null, 'BELLFALL'), h('div.sub', null, 'A tale of the Brinemoor Reach, in three chapters'),
       last ? h('button.act', { onclick: () => begin(readSave(last.slot), true) }, `Continue: ${last.name}, level ${last.level} · ${last.area}`) : null,
       h('button.act', { class: last ? 'ghost' : '', onclick: creation }, 'New game'),
       last ? h('button.act.ghost', { onclick: load }, 'Load game') : null,
       h('button.act.ghost', { onclick: async () => { try { begin(await importSave(), true); } catch (e) { ui.toast(e.message); } } }, 'Import a save file'),
       h('button.act.ghost', { onclick: showInstall }, 'How to install'),
-      h('div.small.dim', null, 'v0.1 vertical slice · placeholder art')));
+      h('div.small.dim', null, 'v0.2 · all three chapters · placeholder art')));
   }
   function begin(state, usePos) { title.classList.add('hidden'); ui.hud.el.classList.remove('hidden'); requestPersistence(); g.start(state, usePos); }
 
@@ -189,5 +196,5 @@ export function createScreens(root, g, ui) {
     render();
   }
 
-  return { openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showEnding, showDefeat, showInstall, confirm, toTitle, closeModal };
+  return { openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showSlides, openParty, showDefeat, showInstall, confirm, toTitle, closeModal };
 }

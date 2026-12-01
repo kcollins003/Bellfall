@@ -27,6 +27,7 @@ function atom(s, a) {
     case 'approve': return !!s.chars[p[1]] && s.chars[p[1]].approval >= +p[2];
     case 'level': return s.chars.hero.level >= +p[1];
     case 'full': return s.party.length >= 4;
+    case 'known': return !!s.chars[p[1]];
     default: throw new Error('unknown condition: ' + a);
   }
 }
@@ -40,7 +41,7 @@ export function test(s, cond) {
   return true;
 }
 /** Human-readable tag for a dialogue check, with whether it passes and who is doing it. */
-const FLAG_LABELS = { ledger_kept: "The Master's Ledger" };
+const FLAG_LABELS = { ledger_kept: "The Master's Ledger", veyra_joined: 'Veyra', pip_told: "Pip's name" };
 export function describeCheck(s, check) {
   if (check.includes('|')) {
     const parts = check.split('|').map(c => describeCheck(s, c)), win = parts.find(x => x.ok);
@@ -80,7 +81,7 @@ export function run(s, fx, host = {}) {
       case 'take': { if (!removeItem(s, p[1])) for (const c of Object.values(s.chars)) for (const k of Object.keys(c.equip)) if (c.equip[k] === p[1]) c.equip[k] = null; break; }
       case 'gold': { const n = +p[1]; s.gold = Math.max(0, s.gold + n); say(n >= 0 ? `+${n} marks` : `${n} marks`); break; }
       case 'xp': { const up = addXp(s, +p[1]); say(`+${p[1]} XP`); if (up.length && host.onLevel) host.onLevel(up); break; }
-      case 'join': { if (joinParty(s, p[1])) { say(`${COMPANIONS[p[1]].name} joins you.`); host.onJoin && host.onJoin(p[1]); } break; }
+      case 'join': { const r = joinParty(s, p[1]); if (r === 'reserve') say(`${COMPANIONS[p[1]].name} will wait at the hearth. Swap companions there.`); else if (r) { say(`${COMPANIONS[p[1]].name} joins you.`); host.onJoin && host.onJoin(p[1]); } break; }
       case 'approve': { const c = s.chars[p[1]]; if (c && s.party.includes(p[1])) { c.approval += +p[2]; say(`${c.name.split(' ')[0]} ${+p[2] > 0 ? 'approves' : 'disapproves'} (${+p[2] > 0 ? '+' : ''}${+p[2]})`); } break; }
       case 'combat': host.startCombat && host.startCombat(p[1]); break;
       case 'resolve': s.dead[p[1]] = 'peace'; host.resolveEncounter && host.resolveEncounter(p[1]); break;
@@ -88,7 +89,10 @@ export function run(s, fx, host = {}) {
       case 'shop': host.openShop && host.openShop(p[1]); break;
       case 'dialogue': host.startDialogue && host.startDialogue(p[1]); break;
       case 'banter': host.banter && host.banter(p[1]); break;
-      case 'ending': s.ending = p[1]; host.ending && host.ending(p[1]); break;
+      case 'ending': s.ending = p[1]; break;
+      case 'finale': s.finale = p[1]; host.finale && host.finale(p[1]); break;
+      case 'chapter': host.chapter && host.chapter(+p[1]); break;
+      case 'party': host.partySwap && host.partySwap(); break;
       case 'heal': host.healParty && host.healParty(); break;
       case 'respec': host.respec && host.respec(); break;
       default: throw new Error('unknown effect: ' + tok);
@@ -99,5 +103,5 @@ export function run(s, fx, host = {}) {
 
 /** Static validation used by tests: every token parses. */
 export function tokens(str) { return str ? str.trim().split(/\s+/) : []; }
-export const COND_KEYS = ['flag', 'quest', 'stage', 'started', 'done', 'has', 'party', 'class', 'bg', 'attr', 'skill', 'gold', 'dead', 'approve', 'level', 'full'];
-export const FX_KEYS = ['flag', 'unflag', 'quest', 'give', 'take', 'gold', 'xp', 'join', 'approve', 'combat', 'resolve', 'goto', 'shop', 'dialogue', 'banter', 'ending', 'heal', 'respec'];
+export const COND_KEYS = ['flag', 'quest', 'stage', 'started', 'done', 'has', 'party', 'class', 'bg', 'attr', 'skill', 'gold', 'dead', 'approve', 'level', 'full', 'known'];
+export const FX_KEYS = ['flag', 'unflag', 'quest', 'give', 'take', 'gold', 'xp', 'join', 'approve', 'combat', 'resolve', 'goto', 'shop', 'dialogue', 'banter', 'ending', 'finale', 'chapter', 'party', 'heal', 'respec'];
