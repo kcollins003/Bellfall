@@ -192,7 +192,7 @@ try {
   await tap('#panel button.x'); await sleep(150);
 
   // ---------- Brinemoor ----------
-  await use('reeve', ['What does a bell', 'What do you need from me?']);
+  await use('reeve', ['What has a bell', 'Tell me what you need done']);
   await report('got quest');
   await use('wenna', ['Who took the Tongue', 'Thank you']);
   await use('low_bell'); await sleep(300); await shot('first-fight');
@@ -206,7 +206,7 @@ try {
   await use('hobb', ['Show me what you have']); await sleep(200);
   await use('ansel', ['I\'ll look for it']);
   await use('bm_crate');
-  await use('odo', ['Glad to have a shield']);
+  await use('odo', ['glad of a shield']);
   await report('party assembled'); await shot('party');
   // look at the panels
   await tap('#b-inv'); await sleep(250); await shot('inventory');
@@ -223,10 +223,10 @@ try {
   await goTo(19, 22); await sleep(200); await shot('wreck'); await untilQuiet(); await report('after leeches');
   await use('fw_ferrybox'); await autoEquip();
   await goTo(30, 12);
-  prefs = (await S()).party.includes('sable') && process.argv.includes('--peace') ? ['Sable. This one\'s yours'] : ['We\'re crossing'];
+  prefs = (await S()).party.includes('sable') && process.argv.includes('--peace') ? ['this one\'s yours'] : ['We\'re crossing'];
   await goTo(37, 16, { radius: 80 }); await sleep(400); await shot('bridge'); await untilQuiet();
-  if (!(await S()).flags.bridge_clear) { log('  bridge not clear yet; talking to Hesk'); await use('hesk', defeats >= 2 ? ['Sable. This one\'s yours', 'We\'re crossing'] : ['We\'re crossing']); await untilQuiet(); }
-  if (!(await S()).flags.bridge_clear) { await use('hesk', ['Sable. This one\'s yours', 'We\'re crossing']); await untilQuiet(); }
+  if (!(await S()).flags.bridge_clear) { log('  bridge not clear yet; talking to Hesk'); await use('hesk', defeats >= 2 ? ['this one\'s yours', 'We\'re crossing'] : ['We\'re crossing']); await untilQuiet(); }
+  if (!(await S()).flags.bridge_clear) { await use('hesk', ['this one\'s yours', 'We\'re crossing']); await untilQuiet(); }
   await report('after bridge'); await shot('bridge-done');
   await use('fw_camp'); await autoEquip();
   await goTo(54, 16); await untilQuiet();
@@ -249,7 +249,7 @@ try {
   await use('plaque', ['"Fed"?', 'Move on']);
   await use('reliquary_lock', ['Use the Reliquary Key', 'Work the lock']);
   await use('fd_coffer', ['People have to know']); await autoEquip(); await shot('ledger');
-  await goTo(37, 38); prefs = ['Odo. Say his name', '(Sing the eighth note', 'It isn\'t him anymore'];
+  await goTo(37, 38); prefs = ['Odo. Say his name', '(Sing the eighth note', 'It isn\'t him any more'];
   await goTo(40, 38, { radius: 50 }); await sleep(300); await shot('tam'); await untilQuiet(); await report('after Tam');
   await use('fd_quarters'); await autoEquip();
   await goTo(24, 30); await goTo(24, 27, { radius: 50 }); await sleep(300); await shot('gallery'); await untilQuiet(); await report('after gallery');
