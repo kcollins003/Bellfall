@@ -39,6 +39,20 @@ export const NPCS = {
   king: { name: 'The Nameless King', color: '#22242e', skin: '#8f95a3', hair: '#d9b24a', desc: 'the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless' },
   brin: { name: 'Gate-hand Brin', color: '#8a5a3a', skin: '#e0b48c', hair: '#c9a227', desc: 'a nervous teenage gate guard in mail too big for him, leaning on a spear' },
 };
+// People and animals with no part in the story: they walk, work and react so a place feels lived in (src/data/life.js).
+export const AMBIENT = {
+  fisher: { kind: 'person', size: [256, 320], color: '#6f6a4d', skin: '#c99874', hair: '#4a3a2a', desc: 'A Brinemoor eel-fisher: a wiry, weather-beaten man in a salt-stained oilskin smock and a knitted cap, a wicker eel-basket on his back' },
+  porter: { kind: 'person', size: [256, 320], color: '#7a5a3a', skin: '#d9a57c', hair: '#2a2018', desc: 'A dock porter: a thick-armed young man in a sleeveless leather jerkin and rolled trousers, a grain sack over one shoulder' },
+  goodwife: { kind: 'person', size: [256, 320], color: '#55703f', skin: '#e3c0a0', hair: '#f0f0f0', desc: 'A Brinemoor townswoman: a brisk woman in her forties in a moss-green wool dress, white coif and apron, a bundle of cut reeds under one arm' },
+  child: { kind: 'person', size: [256, 320], scale: 0.22, color: '#c9c2a8', skin: '#e0b48c', hair: '#b08a4a', desc: 'A barefoot town child of about nine in a patched undyed smock, tousled sandy hair, holding a toy boat carved from bark' },
+  watch: { kind: 'person', size: [256, 320], color: '#8f3b2e', skin: '#d0a17c', hair: '#5a4a3a', desc: 'A town watchman: a stolid middle-aged man in a quilted jack and a kettle helm, a brick-red armband, carrying a lantern on a short pole' },
+  stilter: { kind: 'person', size: [256, 320], color: '#3f7f8a', skin: '#c9a07c', hair: '#101820', desc: 'A stilt-village reed-cutter: a lean woman in a blue reed-cloth wrap with a knotted hem and a wide woven hat, a sickle at her belt and a sheaf of reeds on her back' },
+  netter: { kind: 'person', size: [256, 320], color: '#4d6f8a', skin: '#b98a64', hair: '#e0e0e0', desc: 'A stilt-village net-mender: an old man in a faded blue reed-cloth wrap, a fishing net draped over one arm and a bone needle in his hand' },
+  dog: { kind: 'animal', size: [224, 192], color: '#7a6248', desc: 'A scruffy harbour dog: a medium-sized shaggy brown-and-grey mongrel with one torn ear' },
+  hen: { kind: 'animal', size: [128, 128], color: '#8a6a44', desc: 'A plump speckled brown hen with a red comb' },
+  cat: { kind: 'animal', size: [160, 128], color: '#8a8d92', desc: 'A lean grey tabby cat with white paws' },
+  heron: { kind: 'animal', size: [192, 256], color: '#9aa3ad', desc: 'A tall grey marsh heron with a dagger beak and a black crest' },
+};
 const ENEMY_ART = {
   hushling: { size: [192, 192], desc: 'a knee-high scrap of living silence: a smoke-black blob on thin legs with two pale pin-prick eyes and no mouth' },
   hound: { size: [288, 224], desc: 'a gaunt feral marsh hound, mud-matted grey-brown fur, ears pinned back, mid-snarl' },
@@ -114,6 +128,7 @@ export function requiredAssets() {
   for (const id of ['hesk', 'tam', 'cantor', 'quay', 'warden']) add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, enemy: id, desc: `Portrait of ${ENEMIES[id].name}: ${ENEMY_ART[id].desc}.` });
   add({ id: 'port.narrator', type: 'portrait', file: 'assets/portraits/narrator.png', w: 256, h: 256, priority: 3, desc: 'An emblem: a cracked bronze bell on dark slate.' });
   for (const [id, E] of Object.entries(ENEMY_ART)) add({ id: `en.${id}`, type: 'sprite', file: `assets/sprites/en_${id}.png`, w: E.size[0], h: E.size[1], anchor: [0.5, 0.94], scale: 0.3, priority: ENEMIES[id].boss ? 1 : 2, enemy: id, desc: E.desc });
+  for (const [id, A] of Object.entries(AMBIENT)) add({ id: `amb.${id}`, type: 'sprite', file: `assets/sprites/amb_${id}.png`, w: A.size[0], h: A.size[1], anchor: [0.5, 0.94], scale: A.scale || 0.3, priority: 3, amb: id, desc: A.desc + '.' });
   for (const [id, [w, h, desc]] of Object.entries(PROP_ART)) add({ id: `prop.${id}`, type: 'prop', file: `assets/props/${id}.png`, w, h, anchor: [0.5, 0.9], scale: 0.4, priority: 3, prop: id, desc });
   for (const w of ['light', 'medium', 'heavy']) add({ id: `doll.${w}`, type: 'doll', file: `assets/ui/doll_${w}.png`, w: 512, h: 768, priority: 3, weight: w, desc: `Inventory paper-doll figure, front view, neutral standing pose, wearing ${WEIGHT_DESC[w]}. Muted, slightly desaturated so item icons read on top.` });
   for (const ab of Object.values(ABILITIES)) add({ id: `ic.ab.${ab.id}`, type: 'icon', file: `assets/icons/ab_${ab.id}.png`, w: 128, h: 128, priority: 4, label: ab.name, color: CLASS_COLOR[ab.cls] || '#8a3030', desc: `Ability icon for "${ab.name}": ${ab.desc}` });

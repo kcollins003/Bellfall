@@ -3,6 +3,7 @@ export default {
   id: 'shore', name: 'The Sunless Shore', kind: 'dungeon', w: 48, h: 32,
   chunks: [{ asset: 'bg.shore.0', x: 0, y: 0 }],
   mood: { fog: '#030406', tint: 'rgba(15,20,45,0.20)' },
+  sound: 'shore',
   blurb: 'A beach of grey sand under a stone sky, on a lake that has never had a wave.',
   layout: [
     ['fill', 'void', 0, 0, 48, 32],

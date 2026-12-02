@@ -3,6 +3,10 @@
 import { TICK_MS, ROUND_TICKS, CELL } from '../rules/consts.js';
 import { tickWorld, orderMove, orderAttack, orderAbility, startCombat, addPartyActor, refreshPartyActor, abilityOf, dist, heal as healActor, dealDamage, eff, attackBonus, hasFlag } from '../rules/world.js';
 import { derive, gearVariant, hitChance, bestSkill, pendingChoices } from '../rules/rules.js';
+import { soundsFor, abilitySound } from './soundmap.js';
+import { createLife } from './life.js';
+import { isBlow } from '../engine/render.js';
+import { TERRAIN, TERRAIN_IDS } from './areabuild.js';
 import { rollDice, avgDice } from '../engine/rng.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
@@ -22,7 +26,7 @@ const VS = { guard: 'Guard', body: 'Body', will: 'Will' };
 export function createGame(ui) {
   const g = {
     state: null, rt: null, cam: { x: 0, y: 0, zoom: 1, follow: true }, paused: false, blocked: 0, sel: [], targeting: null, pending: null,
-    highlight: false, anims: {}, floats: [], particles: [], rings: [], bubble: null, bubbleQ: [], moveMark: null, marker: null, log: [],
+    highlight: false, anims: {}, floats: [], particles: [], rings: [], shots: [], slashes: [], shake: null, talkRef: null, bubble: null, bubbleQ: [], moveMark: null, marker: null, log: [],
     acc: 0, lastSave: 0, banterAt: 600, afterDialogue: [], dialogueOpen: false, exitCooldown: 0, over: false, speedMul: 1,
   };
   const now = () => performance.now();
@@ -36,12 +40,17 @@ export function createGame(ui) {
   const float = (a, text, color, size) => g.floats.push({ x: a.x + (Math.random() - 0.5) * 16, y: a.y, text, color, size, t: now(), life: 1100 });
   const burst = (x, y, color, n = 8) => { for (let i = 0; i < n; i++) { const ang = Math.random() * 6.28, sp = 20 + Math.random() * 30; g.particles.push({ x, y: y - 30, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 3 + Math.random() * 3, color, t: now(), life: 500 }); } };
 
+  const FLIGHT = { bell: '255,217,138', light: '255,246,200', heal: '150,255,170', hush: '176,156,255' };   // what a thrown note, prayer or curse looks like in the air
+  const shoot = (src, t, kind, color) => g.shots.push({ kind, color: color ? `rgba(${color},0.95)` : null, x0: src.x + src.facing * 10, y0: src.y - 34, x1: t.x, y1: t.y - 30, arc: kind === 'arrow' ? Math.min(26, Math.hypot(t.x - src.x, t.y - src.y) * 0.08) : 6, t: now(), life: kind === 'arrow' ? 150 : 230, r: 10 });
+  const slash = (t, color = '#fff') => g.slashes.push({ x: t.x, y: t.y - 30, r: 16 + t.r * 0.5, rot: Math.random() * 6.28, color, t: now(), life: 190 });
+  g.life = createLife(g);
+
   // ---------- host interface for scripts ----------
   const host = {
     toast: t => g.toast(t),
     refresh: () => g.sync(),
-    onQuest: () => g.updateMarker(),
-    onLevel: ids => { g.refreshParty(true); g.toast(`Level up! The party is now level ${g.state.chars.hero.level}.`, 'good'); g.addLog(`The party reaches level ${g.state.chars.hero.level}.`, 'good'); ui.hudDirty(); },
+    onQuest: () => { g.updateMarker(); g.sfx('quest'); },
+    onLevel: ids => { g.sfx('levelup'); g.refreshParty(true); g.toast(`Level up! The party is now level ${g.state.chars.hero.level}.`, 'good'); g.addLog(`The party reaches level ${g.state.chars.hero.level}.`, 'good'); ui.hudDirty(); },
     onJoin: id => { const h = W().byId.hero; const c = nearestWalkable(g.rt.grid, cellOf(h.x) + 1, cellOf(h.y) + 1) || [cellOf(h.x), cellOf(h.y)]; const a = addPartyActor(W(), g.state.chars[id], c[0] * CELL + 16, c[1] * CELL + 16); g.refreshParty(); g.sel = g.state.party.slice(); ui.hudDirty(); },
     startCombat: enc => defer(() => { g.sync(); startCombat(W(), enc); }),
     resolveEncounter: enc => removeEncounter(g.rt, enc),
@@ -56,7 +65,7 @@ export function createGame(ui) {
   };
   g.host = host;
   function defer(fn) { if (g.dialogueOpen) g.afterDialogue.push(fn); else fn(); }
-  g.dialogueClosed = () => { g.dialogueOpen = false; const q = g.afterDialogue.splice(0); for (const fn of q) fn(); g.sync(); };
+  g.dialogueClosed = () => { g.dialogueOpen = false; g.talkRef = null; const q = g.afterDialogue.splice(0); for (const fn of q) fn(); g.sync(); };
   g.talk = id => { if (!DIALOGUES[id]) return; g.dialogueOpen = true; ui.openDialogue(id); };
   g.runFx = fx => run(g.state, fx, host);
 
@@ -72,18 +81,25 @@ export function createGame(ui) {
     const first = !g.state.visited.includes(areaId);
     g.state.areaId = areaId; g.state.entry = entry;
     if (first) g.state.visited.push(areaId);
-    g.rt = createArea(g.state, areaId, entry, usePos);
-    g.anims = {}; g.floats = []; g.particles = []; g.rings = []; g.pending = null; g.targeting = null; g.bubble = null; g.bubbleQ = [];
+    g.rt = createArea(g.state, areaId, entry, usePos); g.life.enter();
+    g.anims = {}; g.floats = []; g.particles = []; g.rings = []; g.shots = []; g.slashes = []; g.pending = null; g.targeting = null; g.bubble = null; g.bubbleQ = []; g.talkRef = null;
     g.sel = g.state.party.slice();
     g.refreshParty();
     const h = W().byId.hero; g.cam.x = h.x; g.cam.y = h.y; g.cam.follow = true; clampCam();
     g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true;
+    if (g.audio) { g.audio.setMood(g.rt.def.sound || 'town'); g.audio.setCombat(false); }
     g.addLog(`— ${g.rt.def.name} —`, 'head');
     if (first) g.toast(g.rt.def.name, 'area');
     savePositions(g.rt, g.state);
     ui.hudDirty();
   };
-  g.sync = () => { if (!g.rt) return; syncArea(g.rt, g.state); for (const a of W().actors) if (a.team === 'enemy' && !a.sprite) { /* summoned */ } g.updateMarker(); ui.hudDirty(); };
+  g.sync = () => {
+    if (!g.rt) return;
+    const shut = g.rt.gates.filter(gt => gt.open === false);
+    syncArea(g.rt, g.state);
+    for (const gt of shut) if (gt.open) { gt.openT = now(); g.sfx('gate', gt); g.life.puff(gt.x, gt.y + 10, '170,160,140', 10); }   // a gate that was shut a moment ago grinds aside
+    g.updateMarker(); ui.hudDirty();
+  };
   g.refreshParty = (healFull = false) => {
     for (const a of partyActors()) {
       const c = g.state.chars[a.id]; refreshPartyActor(a, c);
@@ -97,14 +113,14 @@ export function createGame(ui) {
     const h = W().byId.hero; savePositions(g.rt, g.state);
     g.state.party = ['hero', ...ids.filter(id => id !== 'hero' && g.state.chars[id])].slice(0, 4);
     for (const id of g.state.party) if (!g.state.pos[id]) g.state.pos[id] = [Math.round(h.x), Math.round(h.y)];
-    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true);
+    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true); g.life.enter();
     g.anims = {}; g.sel = g.state.party.slice(); g.refreshParty(true); g.updateMarker(); ui.hudDirty();
   };
   /** Rebuild the current area in place (same positions): used when a setting that is baked into the world changes. */
   g.reloadArea = () => {
     if (!g.rt || W().inCombat) return false;
     savePositions(g.rt, g.state);
-    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true);
+    g.rt = createArea(g.state, g.state.areaId, g.state.entry, true); g.life.enter();
     g.anims = {}; g.pending = null; g.targeting = null; g.sel = g.state.party.slice(); g.refreshParty(); g.updateMarker(); g.wasInExit = true; ui.hudDirty();
     return true;
   };
@@ -139,6 +155,25 @@ export function createGame(ui) {
     g.cam.y = rt.pxH <= hh * 2 ? rt.pxH / 2 : Math.max(hh - 80 / z, Math.min(rt.pxH - hh + 80 / z, g.cam.y));
   }
   g.screenToWorld = (sx, sy) => { const { W: sw, H: sh } = ui.viewSize(); return { x: g.cam.x + (sx - sw / 2) / g.cam.zoom, y: g.cam.y + (sy - sh / 2) / g.cam.zoom }; };
+  /** Play a sound, placed left or right by where its actor is on screen. Quiet if the audio engine is not there. */
+  g.audio = null;
+  g.sfx = (name, a = null, o = {}) => {
+    if (!g.audio || !name) return;
+    let pan = 0;
+    if (a && g.rt) { const { W: sw } = ui.viewSize(), k = (g.worldToScreen(a.x, a.y).x / sw) * 2 - 1; if (Math.abs(k) > 1.6) return; pan = Math.max(-1, Math.min(1, k)) * 0.7; }
+    g.audio.play(name, { ...o, pan });
+  };
+  function footsteps(t) {
+    const w = W(), ter = g.rt.built.terrain, gw = g.rt.grid.w;
+    for (const a of w.actors) {
+      if (!a.alive || a.downed || !a.moving || (a.team === 'enemy' && !isVisible(g.rt, a.x, a.y))) continue;
+      const an = g.anims[a.id]; if (!an || t - (an.stepT || 0) < 300 / Math.min(2, g.speedMul)) continue;
+      an.stepT = t + (an.seed || 0) * 8;
+      const step = (TERRAIN[TERRAIN_IDS[ter[Math.floor(a.y / CELL) * gw + Math.floor(a.x / CELL)]]] || {}).step || 'dirt';
+      g.sfx(step === 'splash' ? 'splash' : 'step_' + step, a, { vol: a.team === 'party' ? 0.5 : 0.35, vary: 0.2 });
+      g.life.step(a, step);
+    }
+  }
   g.worldToScreen = (x, y) => { const { W: sw, H: sh } = ui.viewSize(); return { x: (x - g.cam.x) * g.cam.zoom + sw / 2, y: (y - g.cam.y) * g.cam.zoom + sh / 2 }; };
   g.centerOn = a => { if (a) { g.cam.x = a.x; g.cam.y = a.y; g.cam.follow = true; clampCam(); } };
   g.zoomBy = (f, sx, sy) => {
@@ -155,7 +190,7 @@ export function createGame(ui) {
     if (type === 'pan') { g.cam.x -= e.dx / g.cam.zoom; g.cam.y -= e.dy / g.cam.zoom; g.cam.follow = false; clampCam(); }
     else if (type === 'zoom') g.zoomBy(e.factor, e.x, e.y);
     else if (type === 'tap') onTap(e);
-    else if (type === 'inspect') { const w = g.screenToWorld(e.x, e.y); const p = pick(g.rt, g.state, w.x, w.y, 30); ui.inspect(p, w); }
+    else if (type === 'inspect') { const w = g.screenToWorld(e.x, e.y); const p = pick(g.rt, g.state, w.x, w.y, 30); const x = !p && g.life.at(w.x, w.y); if (x) g.life.poke(x); else ui.inspect(p, w); }   // a long press on a passer-by gets a word out of them
     else if (type === 'command') g.command(e.name);
   };
   g.command = name => {
@@ -257,7 +292,7 @@ export function createGame(ui) {
     g.pending = null;
     if (d > 110) return;
     for (const a of partyActors()) if (a.intent && a.intent.type === 'move') { a.intent = null; a.path = null; a.manual = false; }
-    if (p.kind === 'talk' || p.kind === 'npc' || p.kind === 'interactable') g.talk(p.dialogue || p.ref.dialogue);
+    if (p.kind === 'talk' || p.kind === 'npc' || p.kind === 'interactable') { g.talkRef = p.target; if (p.kind === 'interactable') p.target.shakeT = now(); g.talk(p.dialogue || p.ref.dialogue); }
     else if (p.kind === 'container') g.openContainer(p.ref);
   }
   g.openContainer = c => {
@@ -269,6 +304,7 @@ export function createGame(ui) {
       if (b.value < c.lock.tinker) return g.toast(`Locked. Needs Tinker ${c.lock.tinker} (your best is ${b.char.name.split(' ')[0]} with ${b.value}).`);
       g.addLog(`${b.char.name} opens the lock (Tinker ${b.value} vs ${c.lock.tinker}).`, 'good');
     }
+    c.shakeT = now();
     ui.openLoot(c, () => {
       s.opened[c.id] = true;
       if (c.gold) s.gold += c.gold;
@@ -342,25 +378,31 @@ export function createGame(ui) {
     const w = W(), ap = g.state.settings.autopause;
     const events = w.events.splice(0); // taken out first: if one event throws it is reported once, not replayed every frame
     for (const e of events) {
+      for (const [name, who, o] of soundsFor(e, w)) g.sfx(name, who != null ? w.byId[who] : null, o);
       const a = w.byId[e.id], src = w.byId[e.src];
       switch (e.type) {
-        case 'combat_start': g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; g.pending = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; break;
+        case 'combat_start': g.audio && g.audio.setCombat(true); g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; g.pending = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; break;
         case 'cast': { const ab = abilityOf(e.ability); if (a.team === 'enemy' && ab.telegraph) { g.addLog(`${a.name} begins ${ab.name}!`, 'warn'); if (ap.telegraph && ab.telegraph === 'area') { g.togglePause(true); g.toast(`${a.name}: ${ab.name}. Move out of the ring!`, 'bad'); } } break; }
         case 'attack': {
-          const ab = abilityOf(e.ability); const an = g.anims[e.src]; if (an && src && a) { const d = Math.hypot(a.x - src.x, a.y - src.y) || 1; an.lungeT = now(); an.lx = (a.x - src.x) / d; an.ly = (a.y - src.y) / d; }
+          const ab = abilityOf(e.ability); const an = g.anims[e.src], blow = isBlow(e.ability);
+          if (an && src && a) {
+            const d = Math.hypot(a.x - src.x, a.y - src.y) || 1, far = d > 80;
+            if (blow) { an.strikeT = now(); if (!far) { an.lungeT = now(); an.lx = (a.x - src.x) / d; an.ly = (a.y - src.y) / d; } } else an.skillT = now();
+            if (!e.out && isVisible(g.rt, src.x, src.y)) { if (far) shoot(src, a, blow ? 'arrow' : 'bolt', blow ? null : FLIGHT[abilitySound(e.ability)] || FLIGHT.hush); else if (e.hit !== false) slash(a, src.team === 'party' ? '#fff6d8' : '#ffb0a0'); }
+          }
           if (e.out) { g.addLog(`${src.name}'s ${ab.name} cannot reach ${a.name}.`, 'dim'); break; }
           g.addLog(`${src.name} · ${ab.name} → ${a.name}: d20 ${e.roll} + ${e.acc} = ${e.total} vs ${VS[e.vs]} ${e.def} — ${e.crit ? 'CRITICAL' : e.hit ? 'hit' : 'miss'}`, e.hit ? (src.team === 'party' ? 'hit' : 'bad') : 'dim');
           if (!e.hit) float(a, 'miss', '#cfd4dc', 12);
           break;
         }
-        case 'damage': { const an = g.anims[e.id]; if (an) an.flash = now(); float(a, (e.crit ? '✦' : '') + e.amount, a.team === 'party' ? '#ff7a5c' : '#fff', e.crit ? 20 : 15); if (e.absorbed) float(a, `(${e.absorbed} warded)`, '#9fd8ff', 11); burst(a.x, a.y, a.team === 'party' ? '#c33' : '#eee', e.crit ? 10 : 4);
+        case 'damage': { const an = g.anims[e.id]; if (an) an.flash = now(); if (!g.life.calm && (e.crit || (a.team === 'party' && e.amount >= a.maxHp * 0.3))) g.shake = { t: now(), amp: e.crit ? 5 : 3.5 }; float(a, (e.crit ? '✦' : '') + e.amount, a.team === 'party' ? '#ff7a5c' : '#fff', e.crit ? 20 : 15); if (e.absorbed) float(a, `(${e.absorbed} warded)`, '#9fd8ff', 11); burst(a.x, a.y, a.team === 'party' ? '#c33' : '#eee', e.crit ? 10 : 4);
           g.addLog(`  ${a.name} takes ${e.amount}${e.dot ? ' from ' + STATUSES[e.dot].name : ''}${e.absorbed ? ` (${e.absorbed} warded)` : ''}. [${Math.max(0, a.hp)}/${a.maxHp}]`, a.team === 'party' ? 'bad' : '');
           if (ap.low && a.isHero && a.hp > 0 && a.hp / a.maxHp < 0.3 && !a._lowWarned) { a._lowWarned = true; g.togglePause(true); g.toast('You are badly hurt.', 'bad'); }
           break; }
         case 'heal': if (e.amount > 0) { float(a, '+' + e.amount, '#7dff8a'); burst(a.x, a.y, '#7dff8a', 5); g.addLog(`${src.name} heals ${a.name} for ${e.amount}.`, 'good'); } break;
         case 'status': g.addLog(`  ${a.name} is ${STATUSES[e.status].name}.`, STATUSES[e.status].bad === (a.team === 'party') ? 'bad' : 'good'); float(a, STATUSES[e.status].name, STATUSES[e.status].bad ? '#ffb38a' : '#a8e6ff', 11); break;
         case 'interrupt': g.addLog(`${a.name}'s ${abilityOf(e.ability).name} is broken!`, 'good'); float(a, 'Interrupted!', '#ffe14d', 14); break;
-        case 'ability': g.addLog(`${src.name} uses ${abilityOf(e.ability).name}.`, src.team === 'party' ? 'hit' : 'warn'); break;
+        case 'ability': { const an = g.anims[e.src]; if (an) an[isBlow(e.ability) ? 'strikeT' : 'skillT'] = now(); g.addLog(`${src.name} uses ${abilityOf(e.ability).name}.`, src.team === 'party' ? 'hit' : 'warn'); break; }
         case 'area': g.rings.push({ x: e.x, y: e.y, r: e.r, color: e.side === 'allies' ? '#7dff8a' : src.team === 'enemy' ? '#ff5a3c' : '#9fd0ff', t: now(), life: 450 }); break;
         case 'death': g.addLog(`${a.name} is destroyed.`, 'good'); burst(a.x, a.y, '#888', 12); break;
         case 'down': g.addLog(`${a.name} is down!`, 'bad'); g.toast(`${a.name} is down!`, 'bad'); if (ap.down) g.togglePause(true); if (g.sel.includes(a.id)) { g.sel = g.sel.filter(id => id !== a.id); if (!g.sel.length) g.sel = g.state.party.filter(id => !w.byId[id].downed).slice(0, 1); } ui.hudDirty(); break;
@@ -368,12 +410,13 @@ export function createGame(ui) {
         case 'summon': { a.sprite = a.sprite || (a.defId && `en.${a.defId}`); g.rings.push({ x: a.x, y: a.y, r: 40, color: '#bfe9f5', t: now(), life: 500 }); g.addLog(`${a.name} rises.`, 'warn'); break; }
         case 'log': g.addLog(e.text, 'good'); break;
         case 'combat_end': onCombatEnd(e); break;
-        case 'combat_lapse': g.addLog('The fight breaks off. The enemy pulls back and recovers.', 'head'); g.toast('The fight breaks off.'); g.paused = false; g.targeting = null; g.sel = g.state.party.slice(); for (const p of partyActors()) p._lowWarned = false; g.autosave(); ui.hudDirty(); break;
-        case 'wipe': g.addLog('The party has fallen.', 'bad'); ui.showDefeat(); break;
+        case 'combat_lapse': g.audio && g.audio.setCombat(false); g.addLog('The fight breaks off. The enemy pulls back and recovers.', 'head'); g.toast('The fight breaks off.'); g.paused = false; g.targeting = null; g.sel = g.state.party.slice(); for (const p of partyActors()) p._lowWarned = false; g.autosave(); ui.hudDirty(); break;
+        case 'wipe': g.audio && g.audio.setCombat(false); g.addLog('The party has fallen.', 'bad'); ui.showDefeat(); break;
       }
     }
   }
   function onCombatEnd(e) {
+    g.audio && g.audio.setCombat(false);
     const w = W(), s = g.state;
     let xp = 0, gold = 0;
     for (const id of e.encIds) {
@@ -413,7 +456,7 @@ export function createGame(ui) {
     tickWorld(w); g.state.ticks++;
     processEvents();
     if (w.over) return;
-    checkPending(); checkTriggers(); stepBanter();
+    checkPending(); checkTriggers(); stepBanter(); g.life.tick();
     if (w.tick % 3 === 0) updateFog(g.rt);
     if (!w.inCombat && g.state.ticks - g.lastSave > 600 && !g.dialogueOpen) g.autosave();
   };
@@ -427,6 +470,10 @@ export function createGame(ui) {
     }
     if (g.cam.follow && !W().inCombat) { const f = focus() || W().byId.hero; if (f) { g.cam.x += (f.x - g.cam.x) * 0.08; g.cam.y += (f.y - g.cam.y) * 0.08; clampCam(); } }
     const t = now();
+    if (running) footsteps(t);
+    if (g.dialogueOpen && g.talkRef) g.life.talk(t);
+    if (g.shots.length > 40) g.shots = g.shots.filter(f => t - f.t < f.life);
+    if (g.slashes.length > 40) g.slashes = g.slashes.filter(f => t - f.t < f.life);
     if (g.floats.length > 60) g.floats = g.floats.filter(f => t - f.t < f.life);
     if (g.particles.length > 200) g.particles = g.particles.filter(f => t - f.t < f.life);
     if (g.rings.length > 30) g.rings = g.rings.filter(f => t - f.t < f.life);

@@ -32,9 +32,10 @@
   B.save = async (id, index = -1) => {
     const img = imgs().at(index); if (!img) throw new Error('no image');
     const blob = await (await fetch(img.src)).blob();
+    if (!B.seen) B.seen = new Set(); if (B.seen.has(blob.size)) throw new Error('same picture as one already saved'); // a re-mounted old picture gets a new blob address but not new bytes
     const ext = ({ 'image/png': 'png', 'image/webp': 'webp', 'image/jpeg': 'jpg' })[blob.type] || 'png';
     const fh = await B.dir.getFileHandle(`${id}.${ext}`, { create: true });
-    const w = await fh.createWritable(); await w.write(blob); await w.close();
+    const w = await fh.createWritable(); await w.write(blob); await w.close(); B.seen.add(blob.size);
     return `${safe(id)} ${ext} ${Math.round(blob.size / 1024)}KB ${img.naturalWidth}x${img.naturalHeight}`;
   };
   // Reference images: a URL is loaded through an <img> (the page's CSP blocks fetch to other hosts but not images),
@@ -85,7 +86,7 @@
       case 'type': {
         const e = ed(); if (!e || busy()) { if (age > 60000) halt('composer not ready'); break; }
         e.focus(); document.execCommand('selectAll', false); document.execCommand('insertText', false, job.prompt);
-        B.before = imgs().length; B.st = 'send'; B.t = now(); break;
+        B.before = imgs().length; B.beforeSrc = imgs().at(-1)?.src || ''; B.st = 'send'; B.t = now(); break;
       }
       case 'send': {
         if (age < 800) break;
@@ -97,7 +98,9 @@
         if (busy()) { B.quietT = 0; break; }
         if (!B.quietT) B.quietT = now();
         const im = imgs();
-        if (im.length > B.before) {
+        // A long conversation drops its older pictures from the page, so counting them misses new ones: a new picture
+        // is also "the last one on the page is not the one that was last when the prompt went in".
+        if (im.length > B.before || (im.length && im.at(-1).src !== B.beforeSrc)) {
           const last = im.at(-1);
           if (last.complete && last.naturalWidth > 0) {
             if (B.lastSrc !== last.src) { B.lastSrc = last.src; B.srcT = now(); }
@@ -107,7 +110,10 @@
                 L('OK ' + r + ' in ' + Math.round((now() - B.jobT) / 1000) + 's'); B.done.push(job.id); B.noimg = 0;
                 if (job.chat && !B.chats[job.chat] && /^\/c\//.test(location.pathname)) B.chats[job.chat] = location.pathname;
                 B.q.shift(); B.st = 'idle'; B.t = now(); persist();
-              }).catch(e => { B.st = 'idle'; halt('save failed for ' + safe(job.id) + ': ' + e.message); });
+              }).catch(e => {
+                if (/same picture/.test(e.message)) { L('DUP ' + safe(job.id) + ': an old picture came back under a new address, still waiting'); B.beforeSrc = last.src; B.lastSrc = null; B.st = 'wait'; B.quietT = now(); return; }
+                B.st = 'idle'; halt('save failed for ' + safe(job.id) + ': ' + e.message);
+              });
             }
           }
           break;

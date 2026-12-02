@@ -13,11 +13,11 @@ Bellfall is a static-site RPG (no backend, no build step). Plain JavaScript ES m
 
 ## Layout
 - `src/rules/`: pure, deterministic. `rules.js` (d20 math, derived stats), `world.js` (tick sim, one action per round), `ai.js` (shared AI from ability hints), `path.js`, `simulate.js`.
-- `src/data/`: ALL content. classes, abilities, items, enemies, companions, quests, banter, endings, `areas/*.js`, `dialogue/*.js`, `tuning.js` (generated).
-- `src/game/`: `state.js` (one JSON save object), `script.js` (condition/effect mini-language), `dialogue.js`, `area.js` (area runtime, fog), `areabuild.js` (collision from data), `game.js` (controller).
-- `src/engine/`: `assets.js` (manifest loader), `render.js`, `input.js` (touch/mouse/keyboard/gamepad → semantic events), `save.js`, `rng.js`.
+- `src/data/`: ALL content. classes, abilities, items, enemies, companions, quests, banter, endings, `areas/*.js`, `dialogue/*.js`, `tuning.js` (generated), `music.js` (moods), `life.js` (who and what moves in each place), `poses.js` (the order of a sprite sheet's nine poses).
+- `src/game/`: `state.js` (one JSON save object), `script.js` (condition/effect mini-language), `dialogue.js`, `area.js` (area runtime, fog), `areabuild.js` (collision from data), `game.js` (controller), `life.js` (ambient life: reads the sim, never writes to it, never saved), `soundmap.js` (event → sound).
+- `src/engine/`: `assets.js` (manifest loader, pose frames), `render.js`, `input.js` (touch/mouse/keyboard/gamepad → semantic events), `save.js`, `rng.js`, `audio.js` (all sound is synthesized here; no audio files), `compose.js` (the score, a bar at a time).
 - `src/ui/`: `hud.js`, `panels.js`, `screens.js` (dialogue, modals, title, creation), `dom.js`.
-- `tools/`: sim, tune, placeholder/layout/art-plan generators, `import-art.mjs`, `playthrough.mjs`, `serve.mjs`.
+- `tools/`: sim, tune, placeholder/layout/art-plan generators, `import-art.mjs` (+ `pose-cut.mjs`), `playthrough.mjs`, `serve.mjs`; the art pass: `art-style.mjs` (every prompt), `art-icons.mjs`, `art-jobs.mjs`, `art-worker.js` (runs in the ChatGPT tab).
 - `assets/manifest.json`: every visual. `art/layout/`: layout reference images for painting backgrounds.
 
 ## Rules of the road
@@ -27,9 +27,11 @@ Bellfall is a static-site RPG (no backend, no build step). Plain JavaScript ES m
 - New or changed encounters: set `sim` and `target` in the area file, then `npm run tune`.
 - Log design decisions in DECISIONS.md; keep DESIGN.md and ROADMAP.md current.
 - No D&D / Forgotten Realms names, monsters or text. The setting and the "Tollbook" rules are original.
-- Tests: `rules`, `sim`, `content` (every token, link and reachability), `fuzz` (random walks through every dialogue and script from random states), `lapse` (stalemates, walls). A bug found by hand should become a test in one of them.
+- Tests: `rules`, `sim`, `content` (every token, link and reachability), `fuzz` (random walks through every dialogue and script from random states), `lapse` (stalemates, walls), `audio` (every ability, area and terrain has a sound), `life` (extras' rounds are walkable; a long run of town life), `art` (pose sheets cut apart). A bug found by hand should become a test in one of them.
+- Art: `node tools/import-art.mjs --all art/raw --qc art/qc` takes `<asset-id>.png`, `poses.<sprite-id>.png` (nine poses on magenta) and `sheet.<name>.png` (nine icons), writes WebP and updates the manifest; then `node tools/gen-sw-files.mjs`. Look at `art/qc/` before shipping. A sprite's poses are numbered in `src/data/poses.js`; never reorder them without repainting.
+- A new ability may name its own sound with `snd:`; a new area must set `sound:` to a mood in `src/data/music.js` (it also picks the area's air in `src/data/life.js`).
 - The player's only bug channel is Menu › System › Report a problem (build, device, place, recorded errors). Ask for that text when a report is vague.
 - Debug hook in the browser console: `__bellfall.game` (e.g. `__bellfall.game.runFx('xp:500 give:fork')`).
 
 ## Known gaps (see ROADMAP.md)
-Turn-based mode, a gamepad cursor, audio, interiors, free-form stealth and final art are not built yet. The full playthrough (`npm run play`) now takes 10–15 minutes at `--speed 20`; run it in the background.
+Turn-based mode, a gamepad cursor, interiors and free-form stealth are not built yet. The final-art pass is in progress: read ART_PASS.md first. The full playthrough (`npm run play`) now takes 10–15 minutes at `--speed 20`; run it in the background.

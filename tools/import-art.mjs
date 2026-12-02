@@ -1,23 +1,50 @@
 #!/usr/bin/env node
-// Normalizes raw image-generator output into a game asset. The game needs no code changes afterwards.
+// Normalizes raw image-generator output into game assets. The game needs no code changes afterwards.
 //
 //   node tools/import-art.mjs <raw-file> <asset-id> [--bg auto|none|#rrggbb] [--tolerance 36] [--no-trim]
-//   node tools/import-art.mjs --all art/raw        (every file named <asset-id>.png|jpg|webp in that folder)
-//                                                  files named after a sheet in tools/art-sheets.json are cut into icons
+//   node tools/import-art.mjs --all art/raw [--qc art/qc]
 //
-// What it does: (1) removes a flat background for sprites, props, icons and portraits-with-cutout (flood fill from
-// the edges, or chroma key if --bg is a colour; skipped if the image already has transparency); (2) trims empty
-// margins; (3) resizes to the manifest's exact pixel size, bottom-anchored for sprites so feet stay on the anchor;
-// (4) writes the PNG at the manifest path and marks the asset "final" in assets/manifest.json.
+// --all takes every picture in the folder by its file name:
+//   <asset-id>.png            one picture for one asset (a background, a portrait, a prop, a single sprite)
+//   poses.<sprite-id>.png     nine poses of one character in a 3x3 grid on magenta -> an animated sprite (tools/pose-cut.mjs)
+//   sheet.<name>.png          up to nine icons, portraits, props or paper dolls in a grid on magenta, listed in
+//                             tools/art-sheets.json (icons, generated) and tools/art-sheets-more.json (the rest)
+// A pose sheet wins over a single picture of the same sprite.
+//
+// What it does: removes the flat background where the asset is a cut-out (magenta is keyed and un-mixed from the edges;
+// any other flat colour is flood-filled from the corners), trims, scales to the size the manifest asks for with feet on
+// the anchor, writes WebP (PNG only for the app icons) at the manifest path and marks the asset "final".
+// --qc also writes a contact picture of every imported sprite on a checkerboard, to look over before shipping.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { requiredAssets, AMBIENT } from './assetlist.mjs';
+import { matte, cells, lift, plan } from './pose-cut.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const MANIFEST = path.join(ROOT, 'assets/manifest.json');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const CUTOUT = new Set(['sprite', 'prop', 'icon']);
+const DESIGN = Object.fromEntries(requiredAssets().map(a => [a.id, a]));   // the size an asset was designed at, whatever an earlier import made of it
+const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
+const QC = opt('qc', null);
+const magentaCorners = (d, W, H) => [0, W - 1, (H - 1) * W, H * W - 1].filter(i => d[i * 4] > 170 && d[i * 4 + 2] > 170 && d[i * 4 + 1] < 120).length >= 3;
+/** Write an asset where the manifest says, as WebP unless it is an app icon, and forget the placeholder it replaces. */
+async function finish(a, img, { lossless = false, quality = 90 } = {}) {
+  const old = path.join(ROOT, a.file), app = a.type === 'app';
+  if (!app) a.file = a.file.replace(/\.(png|jpe?g|webp)$/i, '.webp');
+  const out = path.join(ROOT, a.file); fs.mkdirSync(path.dirname(out), { recursive: true });
+  if (app) await img.png({ compressionLevel: 9 }).toFile(out); else await img.webp(lossless ? { lossless: true, effort: 5 } : { quality, alphaQuality: 100, effort: 5, smartSubsample: true }).toFile(out);
+  if (old !== out && fs.existsSync(old)) fs.unlinkSync(old);
+  a.status = 'final';
+  return fs.statSync(out).size;
+}
+async function checker(buf, w, h, out) {   // a sprite on a checkerboard, to judge the cut-out by eye
+  const sq = 16, svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><pattern id="c" width="${sq * 2}" height="${sq * 2}" patternUnits="userSpaceOnUse"><rect width="${sq * 2}" height="${sq * 2}" fill="#8a8f98"/><rect width="${sq}" height="${sq}" fill="#5c6068"/><rect x="${sq}" y="${sq}" width="${sq}" height="${sq}" fill="#5c6068"/></pattern></defs><rect width="100%" height="100%" fill="url(#c)"/></svg>`;
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  await sharp(Buffer.from(svg)).composite([{ input: buf }]).jpeg({ quality: 86 }).toFile(out);
+}
 
 async function removeBackground(buf, mode, tol) {
   const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -44,27 +71,54 @@ async function removeBackground(buf, mode, tol) {
 }
 
 async function importOne(raw, id, manifest) {
-  const a = manifest.assets.find(x => x.id === id);
-  if (!a) throw new Error(`unknown asset id "${id}" (see assets/manifest.json)`);
-  let buf = fs.readFileSync(raw);
-  const out = path.join(ROOT, a.file);
+  const a = manifest.assets.find(x => x.id === id), D = DESIGN[id];
+  if (!a || !D) throw new Error(`unknown asset id "${id}" (see assets/manifest.json)`);
+  let buf = fs.readFileSync(raw), size;
   if (CUTOUT.has(a.type) && a.type !== 'icon' || (a.type === 'icon' && opt('bg', null))) {
-    buf = await removeBackground(buf, opt('bg', 'auto'), +opt('tolerance', 36));
+    const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    if (opt('bg', 'auto') === 'auto' && magentaCorners(data, info.width, info.height)) buf = await sharp(Buffer.from(matte(data, info.width, info.height).rgba.buffer), { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+    else buf = await removeBackground(buf, opt('bg', 'auto'), +opt('tolerance', 36));
     if (!args.includes('--no-trim')) buf = await sharp(buf).trim({ threshold: 1 }).png().toBuffer();
-    const pad = a.type === 'sprite' ? Math.round(a.h * (1 - (a.anchor ? a.anchor[1] : 1))) : 0;
-    buf = await sharp(buf).resize(a.w, a.h - pad, { fit: 'contain', position: 'bottom', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .extend({ bottom: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+    const pad = a.type === 'sprite' ? Math.round(D.h * (1 - (D.anchor ? D.anchor[1] : 1))) : 0;
+    buf = await sharp(buf).resize(D.w, D.h - pad, { fit: 'contain', position: 'bottom', background: CLEAR }).extend({ bottom: pad, background: CLEAR }).png().toBuffer();
+    Object.assign(a, { w: D.w, h: D.h, anchor: D.anchor, frames: 1 }); delete a.cols; delete a.tall;
+    size = await finish(a, sharp(buf));
+    if (QC) await checker(buf, D.w, D.h, path.join(QC, id + '.jpg'));
   } else {
-    buf = await sharp(buf).resize(a.w, a.h, { fit: 'cover', position: 'centre' }).png().toBuffer();
+    // a world map painted on a canvas of another shape is squeezed to fit, never cropped: the places must stay under their labels
+    const img = sharp(buf).resize(D.w, D.h, { fit: id === 'ui.worldmap' ? 'fill' : 'cover', position: 'centre' });
+    size = await finish(a, a.type === 'app' ? img : img.removeAlpha(), { quality: a.type === 'background' ? 86 : 90 });
+    buf = await sharp(buf).resize(D.w, D.h, { fit: 'cover' }).png().toBuffer();
   }
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, buf);
-  a.status = 'final';
-  console.log(`imported ${id} -> ${a.file} (${a.w}x${a.h})`);
+  console.log(`imported ${id} -> ${a.file} (${a.w}x${a.h}, ${Math.round(size / 1024)} KB)`);
   if (id === 'app.icon512') for (const [sid, s] of [['app.icon192', 192], ['app.touch', 180]]) {
     const b = manifest.assets.find(x => x.id === sid);
     await sharp(buf).resize(s, s).flatten({ background: '#16303a' }).png().toFile(path.join(ROOT, b.file)); b.status = 'final';
   }
+}
+
+// ---- pose sheets: nine poses of one character on magenta -> one 3x3 picture of equal frames, feet on one line ----
+async function importPoses(raw, id, manifest) {
+  const a = manifest.assets.find(x => x.id === id), D = DESIGN[id];
+  if (!a || !D || a.type !== 'sprite') throw new Error(`"${id}" is not a sprite in assets/manifest.json`);
+  const { data, info } = await sharp(raw).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, m = matte(data, W, H), cs = cells(m.rgba, W, H);
+  const notes = cs.notes.filter(n => !/^pose 9 is in/.test(n));       // a fallen fighter and the sword beside them are two pieces, as they should be
+  if (cs.cells.slice(0, 5).some(c => !c)) throw new Error(`${notes.join('; ') || 'no figures found'} (background ${Math.round(m.bgShare * 100)}%)`);
+  const poses = cs.cells.map(c => c ? lift(m.rgba, W, cs.label, c) : null);
+  const animal = !!D.amb && AMBIENT[D.amb].kind === 'animal', upright = D.h >= D.w * 1.1 && !animal;   // people stand on their feet; beasts and floating things are centred on their bulk
+  const pl = plan(poses, D, { upright, lying: id.startsWith('npc.') || id.startsWith('amb.') ? [] : [8] });
+  const layers = [];
+  for (let k = 0; k < 9; k++) {
+    const p = poses[k] || poses[0], at = pl.at[k] || pl.at[0];           // a pose the painter skipped falls back to standing
+    const input = await sharp(Buffer.from(p.buf.buffer), { raw: { width: p.w, height: p.h, channels: 4 } }).resize(at.w, at.h, { kernel: 'lanczos3', fit: 'fill' }).png().toBuffer();
+    layers.push({ input, left: (k % 3) * pl.fw + Math.max(0, Math.min(pl.fw - at.w, at.dx)), top: Math.floor(k / 3) * pl.fh + Math.max(0, at.dy) });
+  }
+  const sheet = await sharp({ create: { width: pl.fw * 3, height: pl.fh * 3, channels: 4, background: CLEAR } }).composite(layers).png().toBuffer();
+  Object.assign(a, { w: pl.fw, h: pl.fh, frames: 9, cols: 3, anchor: [0.5, +(pl.base / pl.fh).toFixed(4)], tall: pl.tall, scale: +((D.scale || 0.3) / pl.shrink).toFixed(4) });
+  const size = await finish(a, sharp(sheet));
+  if (QC) await checker(sheet, pl.fw * 3, pl.fh * 3, path.join(QC, id + '.jpg'));
+  console.log(`posed ${id} -> ${a.file} (9 x ${pl.fw}x${pl.fh}, scale ${pl.scale.toFixed(2)}, ${Math.round(size / 1024)} KB)${notes.length ? '  NOTE: ' + notes.join('; ') : ''}`);
 }
 
 // ---- icon sheets: nine icons a picture on flat magenta, listed in tools/art-sheets.json, cut apart here ----
@@ -79,7 +133,24 @@ function runs(profile, len, minGap, minRun) {
   }
   return out;
 }
+/** A sheet of cut-out objects (props): each cell's shapes are lifted off the magenta, like poses, then sized like a single prop. */
+async function importCutSheet(raw, sheetId, ids, manifest) {
+  const { data, info } = await sharp(raw).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, m = matte(data, W, H), cs = cells(m.rgba, W, H);
+  console.log(`sheet ${sheetId}: ${W}x${H}, ${ids.length} cut-outs`);
+  for (let k = 0; k < ids.length; k++) {
+    const a = manifest.assets.find(x => x.id === ids[k]), D = DESIGN[ids[k]], c = cs.cells[k];
+    if (!a || !D) { console.error(`  unknown asset ${ids[k]}`); continue; }
+    if (!c) { console.error(`  ${ids[k]}: empty cell, skipped`); continue; }
+    const p = lift(m.rgba, W, cs.label, c);
+    const buf = await sharp(Buffer.from(p.buf.buffer), { raw: { width: p.w, height: p.h, channels: 4 } }).resize(D.w, D.h, { fit: 'contain', position: 'bottom', background: CLEAR }).png().toBuffer();
+    Object.assign(a, { w: D.w, h: D.h }); await finish(a, sharp(buf));
+    if (QC) await checker(buf, D.w, D.h, path.join(QC, ids[k] + '.jpg'));
+    console.log(`  ${ids[k]} <- cell ${k + 1} (${p.w}x${p.h})`);
+  }
+}
 async function importSheet(raw, sheetId, ids, manifest) {
+  if (ids.every(id => (manifest.assets.find(x => x.id === id) || {}).type === 'prop')) return importCutSheet(raw, sheetId, ids, manifest);
   const { data, info } = await sharp(raw).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info, rowsWanted = Math.ceil(ids.length / 3);
   const colP = new Float32Array(W), rowP = new Float32Array(H);
@@ -108,20 +179,31 @@ async function importSheet(raw, sheetId, ids, manifest) {
       const inset = Math.round(Math.min(w, h) * 0.015) + 1;   // shave the pink fringe where paint meets the gutter
       buf = await sharp(data, { raw: { width: W, height: H, channels: 4 } }).extract({ left: bx0 + inset, top: by0 + inset, width: w - inset * 2, height: h - inset * 2 }).resize(a.w, a.h, { fit: 'cover', position: 'centre' }).removeAlpha().png().toBuffer();
     }
-    const out = path.join(ROOT, a.file); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, buf); a.status = 'final';
+    await finish(a, sharp(buf));
     console.log(`  ${ids[k]} <- cell ${k + 1} (${w}x${h})`);
   }
 }
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
-const SHEETS = fs.existsSync(path.join(ROOT, 'tools/art-sheets.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/art-sheets.json'), 'utf8')) : {};
+const readJson = f => (fs.existsSync(path.join(ROOT, f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) : {});
+const SHEETS = { ...readJson('tools/art-sheets.json'), ...readJson('tools/art-sheets-more.json') };
 if (args[0] === '--all') {
-  const dir = path.resolve(args[1] || 'art/raw');
-  for (const f of fs.readdirSync(dir).sort()) {
+  const dir = path.resolve(args[1] || 'art/raw'), names = fs.readdirSync(dir).sort(), posed = new Set(names.map(f => /^poses\.(.+)\.(png|jpe?g|webp)$/i.exec(f)).filter(Boolean).map(m => m[1]));
+  let ok = 0; const failed = [];
+  for (const f of names) {
     const m = /^(.+)\.(png|jpe?g|webp)$/i.exec(f); if (!m) continue;
-    try { if (SHEETS[m[1]]) await importSheet(path.join(dir, f), m[1], SHEETS[m[1]], manifest); else await importOne(path.join(dir, f), m[1], manifest); } catch (e) { console.error(`skip ${f}: ${e.message}`); }
+    const full = path.join(dir, f), name = m[1];
+    try {
+      if (SHEETS[name]) await importSheet(full, name, SHEETS[name], manifest);
+      else if (name.startsWith('poses.')) await importPoses(full, name.slice(6), manifest);
+      else if (posed.has(name)) { console.log(`skip ${f}: poses.${name} replaces it`); continue; }
+      else await importOne(full, name, manifest);
+      ok++;
+    } catch (e) { failed.push(f); console.error(`FAILED ${f}: ${e.message}`); }
   }
-} else if (args.length >= 2) await importOne(path.resolve(args[0]), args[1], manifest);
+  console.log(`${ok} files imported${failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : ''}`);
+} else if (args.length >= 2 && args[1].startsWith('poses.')) await importPoses(path.resolve(args[0]), args[1].slice(6), manifest);
+else if (args.length >= 2) await importOne(path.resolve(args[0]), args[1], manifest);
 else { console.log('usage: node tools/import-art.mjs <raw-file> <asset-id> [--bg auto|none|#rrggbb] [--tolerance 36] [--no-trim]\n       node tools/import-art.mjs --all art/raw'); process.exit(1); }
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1));
 console.log('manifest updated. Run: node tools/gen-sw-files.mjs  (bumps the offline cache)');

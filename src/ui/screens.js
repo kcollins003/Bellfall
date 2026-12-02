@@ -30,6 +30,7 @@ export function createScreens(root, g, ui) {
       const v = enterNode(s, id, nodeId, g.host);
       if (dlg.classList.contains('hidden') || v.choices.length > 1) arm(dlg, dlg.classList.contains('hidden') ? 320 : 240); // just opened, or a real choice: a stray second tap must not pick an answer
       clear(dlg); dlg.classList.remove('hidden');
+      if (ui.audio) { ui.audio.play('page'); let hsh = 0; for (const ch of String(v.speaker || '')) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0; ui.audio.play('voice', { pitch: 0.75 + (hsh % 70) / 100, vary: 0.03 }); } // each speaker has a pitch of their own
       const go = next => { nodeId = next ? resolveNode(s, id, next) : null; show(); };
       const choices = h('div.choices');
       if (v.choices.length) {
@@ -80,7 +81,7 @@ export function createScreens(root, g, ui) {
     const go = () => showModal([h('div.mtitle', null, c.name),
       h('div.loot', null, c.gold ? h('div.lrow', null, h('span.coin', null, '◉'), h('div', null, h('b', null, `${c.gold} marks`))) : null,
         (c.loot || []).map(id => { const it = ITEMS[id]; return h('div.lrow', null, icon('ic.it.' + id), h('div', null, h('b.t' + (it.tier || 0), null, it.name), h('div.meta', null, itemSummary(it)), h('div.lore', null, it.lore))); })),
-      h('div.row', null, h('button.act', { onclick: () => { closeModal(); onTake(); } }, 'Take all'), h('button.act.ghost', { onclick: closeModal }, 'Leave it'))]);
+      h('div.row', null, h('button.act', { onclick: () => { ui.audio && ui.audio.play('loot'); closeModal(); onTake(); } }, 'Take all'), h('button.act.ghost', { onclick: closeModal }, 'Leave it'))]);
     if (c.warn) confirm(c.warn + ' Open it anyway?', go, 'Open it', 'Leave it'); else go();
   }
 
@@ -89,10 +90,10 @@ export function createScreens(root, g, ui) {
     const s = g.state, shop = SHOPS[id], stock = shopStock(s, id);
     const render = () => {
       const buy = h('div.shopcol', null, h('div.sec', null, shop.name), stock.length ? [...new Set(stock)].map(item => { const it = ITEMS[item], n = stock.filter(x => x === item).length;
-        return h('div.lrow', null, icon('ic.it.' + item), h('div', null, h('b.t' + (it.tier || 0), null, it.name, n > 1 ? ` ×${n}` : ''), h('div.meta', null, itemSummary(it))), h('button.small', { disabled: s.gold < it.value, onclick: () => { s.gold -= it.value; addItem(s, item); stock.splice(stock.indexOf(item), 1); render(); } }, `Buy ${it.value}`)); }) : h('div.dim', null, 'Sold out.'));
+        return h('div.lrow', null, icon('ic.it.' + item), h('div', null, h('b.t' + (it.tier || 0), null, it.name, n > 1 ? ` ×${n}` : ''), h('div.meta', null, itemSummary(it))), h('button.small', { disabled: s.gold < it.value, onclick: () => { ui.audio && ui.audio.play('coin'); s.gold -= it.value; addItem(s, item); stock.splice(stock.indexOf(item), 1); render(); } }, `Buy ${it.value}`)); }) : h('div.dim', null, 'Sold out.'));
       const mine = Object.keys(s.inv).filter(i => ITEMS[i].value > 0 && ITEMS[i].type !== 'quest');
       const sell = h('div.shopcol', null, h('div.sec', null, `Your pack · ${s.gold} marks`), mine.length ? mine.map(item => { const it = ITEMS[item], v = Math.max(1, Math.floor(it.value * shop.sellRate));
-        return h('div.lrow', null, icon('ic.it.' + item), h('div', null, h('b.t' + (it.tier || 0), null, it.name, s.inv[item] > 1 ? ` ×${s.inv[item]}` : ''), h('div.meta', null, itemSummary(it))), h('button.small', { onclick: () => { removeItem(s, item); s.gold += v; stock.push(item); render(); } }, `Sell ${v}`)); }) : h('div.dim', null, 'Nothing to sell.'));
+        return h('div.lrow', null, icon('ic.it.' + item), h('div', null, h('b.t' + (it.tier || 0), null, it.name, s.inv[item] > 1 ? ` ×${s.inv[item]}` : ''), h('div.meta', null, itemSummary(it))), h('button.small', { onclick: () => { ui.audio && ui.audio.play('coin', { pitch: 0.8 }); removeItem(s, item); s.gold += v; stock.push(item); render(); } }, `Sell ${v}`)); }) : h('div.dim', null, 'Nothing to sell.'));
       showModal([h('div.shop', null, buy, sell), h('div.row', null, h('button.act', { onclick: closeModal }, 'Done'))], { wide: true });
     };
     render();
@@ -132,6 +133,7 @@ export function createScreens(root, g, ui) {
   // ---------------- ending, defeat, install ----------------
   function showSlides(kind, then) {
     const slides = kind === 'final' ? finale(g.state) : interlude(g.state, kind); let i = 0;
+    if (ui.audio) ui.audio.setMood('ending');
     const show = () => { const sl = slides[i]; showModal([h('div.mtitle.end', null, sl.title), h('div.endtext', null, sl.text), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
       i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : kind === 'final' ? [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')] : h('button.act', { onclick: () => { closeModal(); then && then(); } }, kind === 2 ? 'Begin Chapter Two ›' : 'Descend ›'))], { wide: true, dismiss: false }); };
     show();
@@ -160,6 +162,7 @@ export function createScreens(root, g, ui) {
   function toTitle() {
     if (ui.updateReady) { ui.updateReady = false; location.reload(); return; } // a new build was fetched while playing
     g.rt = null; g.state = null; ui.hud.el.classList.add('hidden');
+    if (ui.audio) ui.audio.setMood('title');
     clear(title); title.classList.remove('hidden'); title.style.backgroundImage = `url(${Assets.url('ui.title')})`;
     const last = latestSlot();
     const load = () => showModal([h('div.mtitle', null, 'Load game'), SLOTS.map(sl => { const m = readMeta(sl); return h('div.saverow', null, h('div', null, h('b', null, SLOT_NAMES[sl]), h('div.small.dim', null, m ? `${m.name}, level ${m.level} ${m.cls} · ${m.area}` : 'Empty')), m ? h('button.small', { onclick: () => { try { const st = readSave(sl); closeModal(); begin(st, true); } catch (e) { ui.toast('That save could not be loaded: ' + e.message, 'bad'); } } }, 'Load') : null); }), h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Back'))]);

@@ -3,6 +3,7 @@ export default {
   id: 'deep', name: 'The Quiet Deep', kind: 'dungeon', w: 48, h: 32,
   chunks: [{ asset: 'bg.deep.0', x: 0, y: 0 }],
   mood: { fog: '#020305', tint: 'rgba(10,10,30,0.22)' },
+  sound: 'deep',
   blurb: 'Below the Listeners. The place the Hush was only ever the edge of.',
   layout: [
     ['fill', 'void', 0, 0, 48, 32],

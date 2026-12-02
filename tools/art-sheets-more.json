@@ -1,0 +1,8 @@
+{
+ "sheet.port.1": ["port.reeve", "port.wenna", "port.hobb", "port.pell", "port.carrow", "port.ansel", "port.brin", "port.dallow", "port.oon"],
+ "sheet.port.2": ["port.gull", "port.marl", "port.corrin", "port.brand", "port.king", "port.hesk", "port.tam", "port.cantor", "port.quay"],
+ "sheet.prop.1": ["prop.gate", "prop.barricade", "prop.reeds", "prop.door", "prop.vaultdoor", "prop.chest", "prop.crate"],
+ "sheet.prop.2": ["prop.stump", "prop.midden", "prop.bowl", "prop.bellrope", "prop.hatch", "prop.reedmark", "prop.shrine"],
+ "sheet.prop.3": ["prop.sign", "prop.gibbet", "prop.lock", "prop.flue", "prop.plaque", "prop.hearth", "prop.post"],
+ "sheet.doll": ["doll.light", "doll.medium", "doll.heavy"]
+}

@@ -3,6 +3,7 @@ export default {
   id: 'brinemoor', name: 'Brinemoor', kind: 'town', w: 48, h: 32,
   chunks: [{ asset: 'bg.brinemoor.0', x: 0, y: 0 }],
   mood: { fog: '#0b0f14', tint: null },
+  sound: 'town',
   blurb: 'A salt-and-eel town at the edge of the Fenward, built around the tower of the Low Bell.',
   layout: [
     ['fill', 'grass', 0, 0, 48, 32],

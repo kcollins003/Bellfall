@@ -1,5 +1,10 @@
 # ROADMAP
 
+## Done (v0.5, sound, motion and a living world)
+Sound and music (synthesized: 45 effects, footsteps by terrain, a generated score per area with a combat layer, ambience, volume settings). Painted-pose animation (walk cycles, wind-up, strike, skill and down poses for the party and every enemy; talk, startled, busy and bow for townsfolk), with arrows and thrown notes in flight, strokes of light on a hit, and a jolt on a heavy blow. A living world: named people pace and turn to face you, seven extras walk rounds and remark on the day, a dog, hens, a cat and herons react to you, birds lift off, frogs plop, rats bolt, mist and motes drift, water glints, fires flicker, feet leave rings in the shallows, gates grind open. The art pipeline to match: nine-pose character sheets cut apart by shape, icon sheets, WebP output, a contact sheet for checking.
+
+**Final art:** generated in ChatGPT on the player's Mac (see ART_PASS.md for exactly what is painted and what is imported).
+
 ## Done (v0.4, debug pass)
 A bug hunt across the whole game. Fixed: fights that could never end (now they break off), the world map opening by itself on arrival, endings that could be chosen twice, a chapter change lost if the app closed mid-interlude, a quest left dangling when Odo was never recruited, the largest tonic being unusable from the HUD, companions stealing taps, two-tap level-up, save import on iOS, a corrupt save breaking the title screen, touch input that could stick after a lost finger-lift, updates not reaching an installed phone. Also: the world map was redrawn wide so its eight labels no longer overlap on a phone, windows that open under a tapping finger no longer take the tap, difficulty changes apply at once and a defeat offers an easier retry. Added: build number on the title screen, Menu › System › Report a problem, Escape closing panels, a dialogue/script fuzzer, and a WebKit (Safari engine) option for the playthrough bot.
 
@@ -15,16 +20,17 @@ Character creation · 3 areas · 12 simulator-tuned encounters · 4 classes with
 ## Stubbed or thin
 - **Gamepad:** buttons map to pause / cycle party / highlight / abilities and the sticks pan and zoom, but there is no cursor, so a controller cannot yet move or target by itself.
 - **Turn-based mode:** the sim is round-based and ready, but there is no turn-based UI.
-- **Audio:** none.
+- **Audio:** synthesized only; no recorded music or voices.
+- **Extras:** townsfolk and animals in Brinemoor and Stiltwick only; the wilds and dungeons have small creatures and weather, not people.
 - **Stealth:** authored Sneak routes only.
 - **Shop:** one merchant, fixed stock.
-- **Art:** all placeholders.
+- **Art:** see ART_PASS.md. Anything not yet imported still shows its placeholder; the game runs either way.
 - **Enemy variety:** 13 types; AI does not kite or flank deliberately.
 - **Hard difficulty** is steep for an unassisted AI party in the simulator (see TUNING.md); it has not been played by hand.
 
 ## Next three milestones
-1. **Final art pass (P1 and P2 of ART_PLAN.md).** Five backgrounds, the default party sprites, portraits, bosses, then the rest through `tools/import-art.mjs`. Check each background against its layout reference in game.
-2. **Feel and input.** Sound and music, a gamepad cursor with radial ability menu, a turn-based toggle on the existing round sim, hit-stop and screen shake, and a hands-on balance pass on Normal and Hard from real phone play.
+1. **Finish and tune the art.** Import whatever is still in the folder, look at every sheet in game, repaint weak ones, nudge frame anchors by eye, and position smoke and lights on the painted backgrounds.
+2. **Feel and input.** A gamepad cursor with radial ability menu, a turn-based toggle on the existing round sim, a hands-on balance pass on Normal and Hard from real phone play, and a listen-through of the score on a real phone speaker.
 3. **More choice and more places.** A third talent option per tier, building interiors, a personal quest for Veyra, and a second merchant with rotating stock.
 
 ## Later

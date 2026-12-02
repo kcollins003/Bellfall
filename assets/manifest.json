@@ -1728,6 +1728,182 @@
    "frames": 1,
    "anchor": [
     0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.fisher",
+   "type": "sprite",
+   "file": "assets/sprites/amb_fisher.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A Brinemoor eel-fisher: a wiry, weather-beaten man in a salt-stained oilskin smock and a knitted cap, a wicker eel-basket on his back."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.porter",
+   "type": "sprite",
+   "file": "assets/sprites/amb_porter.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A dock porter: a thick-armed young man in a sleeveless leather jerkin and rolled trousers, a grain sack over one shoulder."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.goodwife",
+   "type": "sprite",
+   "file": "assets/sprites/amb_goodwife.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A Brinemoor townswoman: a brisk woman in her forties in a moss-green wool dress, white coif and apron, a bundle of cut reeds under one arm."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.child",
+   "type": "sprite",
+   "file": "assets/sprites/amb_child.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.22,
+   "priority": 3,
+   "desc": "A barefoot town child of about nine in a patched undyed smock, tousled sandy hair, holding a toy boat carved from bark."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.watch",
+   "type": "sprite",
+   "file": "assets/sprites/amb_watch.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A town watchman: a stolid middle-aged man in a quilted jack and a kettle helm, a brick-red armband, carrying a lantern on a short pole."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.stilter",
+   "type": "sprite",
+   "file": "assets/sprites/amb_stilter.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A stilt-village reed-cutter: a lean woman in a blue reed-cloth wrap with a knotted hem and a wide woven hat, a sickle at her belt and a sheaf of reeds on her back."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.netter",
+   "type": "sprite",
+   "file": "assets/sprites/amb_netter.png",
+   "w": 256,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A stilt-village net-mender: an old man in a faded blue reed-cloth wrap, a fishing net draped over one arm and a bone needle in his hand."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.dog",
+   "type": "sprite",
+   "file": "assets/sprites/amb_dog.png",
+   "w": 224,
+   "h": 192,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A scruffy harbour dog: a medium-sized shaggy brown-and-grey mongrel with one torn ear."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.hen",
+   "type": "sprite",
+   "file": "assets/sprites/amb_hen.png",
+   "w": 128,
+   "h": 128,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A plump speckled brown hen with a red comb."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.cat",
+   "type": "sprite",
+   "file": "assets/sprites/amb_cat.png",
+   "w": 160,
+   "h": 128,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A lean grey tabby cat with white paws."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.94
+   ],
+   "status": "placeholder",
+   "id": "amb.heron",
+   "type": "sprite",
+   "file": "assets/sprites/amb_heron.png",
+   "w": 192,
+   "h": 256,
+   "scale": 0.3,
+   "priority": 3,
+   "desc": "A tall grey marsh heron with a dagger beak and a black crest."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
     0.9
    ],
    "status": "placeholder",

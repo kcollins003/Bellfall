@@ -3,6 +3,7 @@ export default {
   id: 'fenward', name: 'The Fenward', kind: 'wild', w: 96, h: 32,
   chunks: [{ asset: 'bg.fenward.0', x: 0, y: 0 }, { asset: 'bg.fenward.1', x: 48, y: 0 }],
   mood: { fog: '#0a1110', tint: 'rgba(40,70,60,0.10)' },
+  sound: 'fen',
   blurb: 'Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound.',
   layout: [
     ['fill', 'marsh', 0, 0, 96, 32],

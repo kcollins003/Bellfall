@@ -1,11 +1,15 @@
 // World renderer: one painted background per area chunk, y-sorted sprites, occluders re-drawn from the background,
-// fog of war, telegraphs, and all animation done in code (bob, lunge, flash, squash, fade) so art can be static.
+// fog of war and telegraphs. A sprite is either one picture, animated wholly in code (bob, lunge, flash, squash, fade),
+// or a painted sheet of nine poses (POSE below), where code picks the pose and adds the same small motion on top.
 import { Assets } from './assets.js';
 import { CELL } from '../rules/consts.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { entityVisible, isVisible, isExplored } from '../game/area.js';
+import { POSE, STRIDE } from '../data/poses.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
+/** A weapon blow (wind-up, then strike) as against a shout, chant or prayer (the skill pose). */
+export const isBlow = id => id === 'basic' || (ABILITIES[id] && ABILITIES[id].range === 'weapon');
 
 export function createRenderer(canvas) {
   const ctx = canvas.getContext('2d');
@@ -30,15 +34,23 @@ export function createRenderer(canvas) {
     const a = Assets.get(id), im = Assets.image(id);
     if (!a || !im || !im.naturalWidth) { ctx.fillStyle = '#f0f'; ctx.fillRect(x - 8, y - 24, 16, 24); return; }
     const s = (a.scale || 0.3) * (o.scale || 1), w = a.w * s, h = a.h * s, ax = a.anchor ? a.anchor[0] : 0.5, ay = a.anchor ? a.anchor[1] : 1;
+    const fr = (a.frames || 1) > 1 ? Assets.frameRect(id, o.frame || 0) : null;
     ctx.save();
     ctx.translate(x, y);
     if (o.rot) ctx.rotate(o.rot);
     ctx.scale((o.flip ? -1 : 1) * (o.sx || 1), o.sy || 1);
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
-    ctx.drawImage(im, -w * ax, -h * ay, w, h);
-    if (o.flash > 0) { const f = Assets.flashOf(id); if (f) { ctx.globalAlpha = (o.alpha ?? 1) * Math.min(1, o.flash); ctx.drawImage(f, -w * ax, -h * ay, w, h); } }
+    if (fr) ctx.drawImage(im, fr[0], fr[1], fr[2], fr[3], -w * ax, -h * ay, w, h); else ctx.drawImage(im, -w * ax, -h * ay, w, h);
+    if (o.flash > 0) { const f = Assets.flashOf(id, o.frame || 0); if (f) { ctx.globalAlpha = (o.alpha ?? 1) * Math.min(1, o.flash); ctx.drawImage(f, -w * ax, -h * ay, w, h); } }
     ctx.restore();
-    return { w, h };
+    return { w, h: (a.tall || a.h) * s };
+  }
+  /** Soft contact shadow under anything that stands on the ground: painted sprites carry none of their own. */
+  function shadow(x, y, rx, alpha = 0.26) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.42);
+    const g = ctx.createRadialGradient(0, 0, rx * 0.2, 0, 0, rx);
+    g.addColorStop(0, `rgba(0,0,0,${alpha})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   function ring(x, y, rx, color, lw = 2, dash = null) {
     ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.5, 0, 0, Math.PI * 2);
@@ -65,11 +77,13 @@ export function createRenderer(canvas) {
     const cam = g.cam, z = cam.zoom, world = rt.world, state = g.state;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = rt.def.mood.fog; ctx.fillRect(0, 0, W, H);
-    ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (W / 2 - cam.x * z), dpr * (H / 2 - cam.y * z));
+    const jolt = g.shake ? Math.max(0, 1 - (now - g.shake.t) / 260) * g.shake.amp : 0;   // a heavy blow jolts the view for a quarter of a second
+    ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (W / 2 - cam.x * z + Math.sin(now / 17) * jolt), dpr * (H / 2 - cam.y * z + Math.cos(now / 13) * jolt));
     ctx.imageSmoothingEnabled = true;
     const vx = cam.x - W / 2 / z, vy = cam.y - H / 2 / z, vw = W / z, vh = H / z;
     drawChunkSlice(rt, vx, vy, vw, vh);
-    const t = now / 1000;
+    const t = now / 1000, view = { vx, vy, vw, vh };
+    if (g.life) g.life.ground(ctx, view, now);
 
     // --- ground decals ---
     for (const ex of rt.def.exits) {
@@ -116,18 +130,26 @@ export function createRenderer(canvas) {
       if (oc.x > vx + vw || oc.x + oc.w < vx || oc.y > vy + vh || oc.y + oc.h < vy) continue;
       D.push({ y: oc.baseY, f: () => drawChunkSlice(rt, oc.x, oc.y, oc.w, oc.h) });
     }
-    for (const gt of rt.gates) if (!gt.open && isExplored(rt, gt.x, gt.y)) D.push({ y: gt.y + 16, f: () => { const cells = (gt.w || 1) * (gt.h || 1); const sc = Math.max(1, Math.sqrt(cells) * 0.75); sprite(gt.sprite, gt.x, gt.y + 14, { scale: sc }); if (g.highlight) label(gt.label, gt.x, gt.y - 50 * sc, '#f9c'); } });
-    for (const e of [...rt.npcs, ...rt.interactables, ...rt.containers]) {
+    for (const gt of rt.gates) { const going = gt.open && gt.openT ? (now - gt.openT) / 600 : gt.open ? 1 : 0; if (going < 1 && isExplored(rt, gt.x, gt.y)) D.push({ y: gt.y + 16, f: () => { const cells = (gt.w || 1) * (gt.h || 1); const sc = Math.max(1, Math.sqrt(cells) * 0.75); sprite(gt.sprite, gt.x + Math.sin(going * 40) * going * 2, gt.y + 14 + going * 10, { scale: sc, alpha: 1 - going * going, sy: 1 - going * 0.25 }); if (g.highlight && !gt.open) label(gt.label, gt.x, gt.y - 50 * sc, '#f9c'); } }); }
+    for (const e of [...rt.npcs, ...rt.interactables, ...rt.containers, ...(rt.extras || [])]) {
       if (!entityVisible(state, e) || !isExplored(rt, e.x, e.y)) continue;
+      if (e.kind === 'extra' && !isVisible(rt, e.x, e.y)) continue;
       const opened = e.kind === 'container' && state.opened[e.id];
-      D.push({ y: e.y, f: () => {
-        const bob = e.kind === 'npc' ? Math.sin(t * 2 + e.x) * 1.2 : 0;
-        if (g.highlight && !opened) ring(e.x, e.y, 20, '#ffe9a0', 2, [5, 4]);
-        sprite(e.sprite, e.x, e.y + 6 - bob, { alpha: opened ? 0.45 : 1, sy: 1 + (e.kind === 'npc' ? Math.sin(t * 2 + e.x) * 0.012 : 0) });
-        if (g.highlight || e.kind === 'npc') label(e.name, e.x, e.y - (e.kind === 'npc' ? 96 : 50), e.kind === 'npc' ? '#ffe9a0' : '#fff', 11);
-        if (g.marker && g.marker.ref === e.id) questPin(e.x, e.y - (e.kind === 'npc' ? 112 : 66), t);
+      const ex = e.px == null ? e.x : lerp(e.px, e.x, alpha), ey = e.py == null ? e.y : lerp(e.py, e.y, alpha);   // walkers move once a tick; draw them in between
+      D.push({ y: ey, f: () => {
+        const person = e.kind === 'npc' || e.kind === 'extra', posed = Assets.frames(e.sprite) >= 9;
+        const walking = person && e.moving, ph = t * 2 + (e.cx || 0) * 1.7 + (e.id ? e.id.length : 0);
+        const bob = !person ? 0 : walking ? Math.abs(Math.sin((e.walk || 0) * Math.PI / 2)) * (posed ? 1.2 : 2.4) : Math.sin(ph) * (posed ? 0.5 : 1.2);
+        const shake = e.shakeT && now - e.shakeT < 320 ? Math.sin((now - e.shakeT) / 22) * (1 - (now - e.shakeT) / 320) : 0;   // a chest rattles as it opens, a rope swings
+        if (g.highlight && !opened && e.kind !== 'extra') ring(ex, ey, 20, '#ffe9a0', 2, [5, 4]);
+        if (posed) { const A = Assets.get(e.sprite); shadow(ex, ey + 4, (A.tall || A.h) * (A.scale || 0.3) * 0.2 * (e.scale || 1)); }
+        sprite(e.sprite, ex + shake * 2.5, ey + 6 - bob, { alpha: opened ? 0.45 : 1, flip: e.face < 0, frame: posed ? e.pose || 0 : 0, rot: shake * 0.05, scale: e.scale || 1,
+          sy: 1 + (person && !walking ? Math.sin(ph) * 0.012 : 0) });
+        if (e.kind !== 'extra' && (g.highlight || e.kind === 'npc')) label(e.name, ex, ey - (e.kind === 'npc' ? 96 : 50), e.kind === 'npc' ? '#ffe9a0' : '#fff', 11);
+        if (g.marker && g.marker.ref === e.id) questPin(ex, ey - (e.kind === 'npc' ? 112 : 66), t);
       } });
     }
+    if (g.life) g.life.sorted(D, ctx, view, now);
     for (const a of world.actors) {
       if (a.removed) continue;
       const an = g.anims[a.id] || (g.anims[a.id] = { flash: 0, lungeT: 0, lx: 0, ly: 0, dieT: 0, seed: (a.x * 7 + a.y * 13) % 6.28, squash: 0 });
@@ -153,6 +175,27 @@ export function createRenderer(canvas) {
       const k = (now - rg.t) / rg.life; if (k < 0 || k > 1) continue;
       ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r * (0.3 + 0.7 * k), 0, Math.PI * 2); ctx.strokeStyle = rg.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = 5 * (1 - k) + 1; ctx.stroke(); ctx.globalAlpha = 1;
     }
+    // things in flight: arrows, thrown light, sung notes
+    for (const sh of g.shots || []) {
+      const k = (now - sh.t) / sh.life; if (k < 0 || k > 1) continue;
+      const e = k * k * (3 - 2 * k), hx = lerp(sh.x0, sh.x1, e), hy = lerp(sh.y0, sh.y1, e) - Math.sin(k * Math.PI) * (sh.arc || 0);
+      const k2 = Math.max(0, k - 0.12), e2 = k2 * k2 * (3 - 2 * k2), tx = lerp(sh.x0, sh.x1, e2), ty = lerp(sh.y0, sh.y1, e2) - Math.sin(k2 * Math.PI) * (sh.arc || 0);
+      ctx.save(); ctx.lineCap = 'round';
+      if (sh.kind === 'arrow') { ctx.strokeStyle = 'rgba(40,30,20,0.9)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke(); ctx.strokeStyle = 'rgba(235,235,225,0.9)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lerp(tx, hx, 0.7), lerp(ty, hy, 0.7)); ctx.lineTo(hx, hy); ctx.stroke(); }
+      else {
+        const gr = ctx.createRadialGradient(hx, hy, 0, hx, hy, sh.r || 9); gr.addColorStop(0, sh.color); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = sh.color; ctx.globalAlpha = 0.5; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(hx, hy, sh.r || 9, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    // quick strokes of light where a blow lands
+    for (const sl of g.slashes || []) {
+      const k = (now - sl.t) / sl.life; if (k < 0 || k > 1) continue;
+      ctx.save(); ctx.translate(sl.x, sl.y); ctx.rotate(sl.rot); ctx.globalAlpha = (1 - k) * 0.9; ctx.strokeStyle = sl.color; ctx.lineCap = 'round'; ctx.lineWidth = 4 * (1 - k) + 1;
+      ctx.beginPath(); ctx.arc(0, 0, sl.r, -0.9 + k * 0.5, 0.2 + k * 1.3); ctx.stroke(); ctx.restore();
+    }
+    if (g.life) g.life.air(ctx, view, now);
     // fog
     updateFog(rt);
     ctx.imageSmoothingEnabled = true;
@@ -163,6 +206,7 @@ export function createRenderer(canvas) {
       const a = world.byId[g.bubble.who];
       if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 104, z);
     }
+    for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 100 * (e.scale ? 0.8 : 1), z);
   }
 
   function questPin(x, y, t) {
@@ -187,14 +231,28 @@ export function createRenderer(canvas) {
 
   function drawActor(g, a, an, x, y, now, t) {
     const dead = !a.alive, k = dead ? Math.min(1, (now - an.dieT) / 700) : 0;
+    const posed = Assets.frames(a.sprite) >= 9;
     const lunge = Math.max(0, 1 - (now - an.lungeT) / 180), lx = an.lx * lunge * 10, ly = an.ly * lunge * 10;
-    const walk = a.moving ? Math.sin(t * 14 + an.seed) : 0;
-    const bob = a.moving ? Math.abs(walk) * 3 : Math.sin(t * 2.2 + an.seed) * 0.8;
+    // the walk cycle advances with ground covered, so feet keep pace at any game speed and stop when the walker does
+    const step = Math.hypot(x - (an.wx ?? x), y - (an.wy ?? y)); an.wx = x; an.wy = y; if (step < 40) an.walk = (an.walk || 0) + step / STRIDE;
+    const walk = a.moving ? Math.sin(posed ? an.walk * Math.PI / 2 : t * 14 + an.seed) : 0;
+    const bob = a.moving ? Math.abs(walk) * (posed ? 1.4 : 3) : Math.sin(t * 2.2 + an.seed) * 0.8;
     const hit = Math.max(0, 1 - (now - an.flash) / 220);
     const casting = a.cast && a.cast.ability !== 'basic' ? 1 : 0;
-    const o = { flip: a.facing < 0, rot: a.downed ? Math.PI / 2 : dead ? k * 1.2 : walk * 0.05, alpha: dead ? 1 - k : a.downed ? 0.6 : 1, flash: hit, sx: 1 + hit * 0.12 - casting * 0.03 * Math.sin(t * 20), sy: 1 - hit * 0.12 + (a.moving ? 0 : Math.sin(t * 2.2 + an.seed) * 0.012) + casting * 0.04 * Math.sin(t * 20) };
+    let frame = POSE.idle;
+    if (posed) {
+      if (dead || a.downed) frame = POSE.down;
+      else if (now - (an.strikeT || 0) < 260) frame = POSE.strike;
+      else if (a.cast) frame = isBlow(a.cast.ability) ? POSE.windup : POSE.skill;
+      else if (now - (an.skillT || 0) < 420) frame = POSE.skill;
+      else if (a.moving) frame = POSE.walk + (Math.floor(an.walk) & 3);
+    }
+    const lying = !posed && a.downed;
+    const o = { frame, flip: a.facing < 0, rot: lying ? Math.PI / 2 : dead && !posed ? k * 1.2 : walk * (posed ? 0.02 : 0.05), alpha: dead ? 1 - k : a.downed ? (posed ? 0.85 : 0.6) : 1, flash: hit,
+      sx: 1 + hit * 0.12 - casting * 0.03 * Math.sin(t * 20), sy: 1 - hit * 0.12 + (a.moving ? 0 : Math.sin(t * 2.2 + an.seed) * 0.012) + casting * 0.04 * Math.sin(t * 20) };
     for (const s of a.statuses) if (STATUSES[s.id].untargetable) o.alpha = 0.4;
-    const dim = sprite(a.sprite, x + lx, (a.downed ? y - 8 : y - bob) + ly + (a.downed ? 0 : 4), o) || { h: 90 };
+    if (posed && !dead) shadow(x, y + 3, a.r * (a.downed ? 2.1 : 1.5), o.alpha * 0.28);
+    const dim = sprite(a.sprite, x + lx, (lying ? y - 8 : y - bob) + ly + (lying ? 0 : 4), o) || { h: 90 };
     if (dead || a.downed) { if (a.downed) label('down', x, y - 30, '#bbb', 10); return; }
     const top = y - dim.h * 0.92;
     const showBar = a.team === 'party' ? g.rt.world.inCombat || a.hp < a.maxHp : a.active || a.hp < a.maxHp;

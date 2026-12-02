@@ -4,18 +4,18 @@ import { CELL } from '../rules/consts.js';
 
 export const TERRAIN = {
   void:     { walk: 0, opaque: 1, color: '#0b0c11' },
-  grass:    { walk: 1, color: '#55703f' },
-  marsh:    { walk: 1, color: '#47583c' },
-  mud:      { walk: 1, color: '#5e4d38' },
-  dirt:     { walk: 1, color: '#8f7853' },
-  stone:    { walk: 1, color: '#84868d' },
-  floor:    { walk: 1, color: '#585b68' },
-  wood:     { walk: 1, color: '#8e6c45' },
+  grass:    { walk: 1, color: '#55703f', step: 'dirt' },
+  marsh:    { walk: 1, color: '#47583c', step: 'mud' },
+  mud:      { walk: 1, color: '#5e4d38', step: 'mud' },
+  dirt:     { walk: 1, color: '#8f7853', step: 'dirt' },
+  stone:    { walk: 1, color: '#84868d', step: 'stone' },
+  floor:    { walk: 1, color: '#585b68', step: 'stone' },
+  wood:     { walk: 1, color: '#8e6c45', step: 'wood' },
   water:    { walk: 0, color: '#2c5870' },
-  shallows: { walk: 1, color: '#4b8396' },
-  reeds:    { walk: 1, color: '#73803e' },
+  shallows: { walk: 1, color: '#4b8396', step: 'splash' },
+  reeds:    { walk: 1, color: '#73803e', step: 'mud' },
   wall:     { walk: 0, opaque: 1, color: '#33343e' },
-  brass:    { walk: 1, color: '#8c7440' },
+  brass:    { walk: 1, color: '#8c7440', step: 'stone' },
 };
 export const TERRAIN_IDS = Object.keys(TERRAIN);
 

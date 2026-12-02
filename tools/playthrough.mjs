@@ -107,11 +107,11 @@ async function untilQuiet(max = 240000) {
 }
 /** Walk the party to a cell, handling anything that happens on the way. */
 async function goTo(cx, cy, { radius = 56, max = 90000, until = null } = {}) {
-  const tx = cx * 32 + 16, ty = cy * 32 + 16, t0 = Date.now(); let lastTap = 0, area = (await S()).area, taps = 0, lastD = 1e9;
+  const tx = cx * 32 + 16, ty = cy * 32 + 16; let t0 = Date.now(), lastTap = 0, area = (await S()).area, taps = 0, lastD = 1e9;
   for (;;) {
     if (Date.now() - t0 > max) throw new Error(`goTo(${cx},${cy}) timed out at ${JSON.stringify(await S().then(s => [Math.round(s.hx / 32), Math.round(s.hy / 32), s.area]))}`);
-    const r = await settle();
-    if (r) { lastTap = 0; await sleep(r === 'combat' ? 200 : 100); continue; }
+    const t1 = Date.now(), r = await settle();
+    if (r) { lastTap = 0; await sleep(r === 'combat' ? 200 : 100); if (r === 'combat' || r === 'defeat') t0 += Date.now() - t1; continue; }   // a fight on the way (or two lost ones) is not time spent walking
     const s = await S();
     if (s.area !== area) return 'area';
     if (until && s.flags[until]) return 'until';
@@ -261,9 +261,11 @@ try {
   await report('after cantor');
   // ---------- the choice, and on to Chapter Two ----------
   prefs = ['Carry the Tongue yourself', 'Break the bell'];
-  { const p = await entityPos('the_bell'); await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); for (let i = 0; i < 60 && !(await vis('#dlg:not(.hidden)')); i++) await sleep(150); }
+  // the victory lines can still be on screen here, and a tap on the bell behind them does nothing: clear them first, and tap again if nothing opened
+  const ringBell = async () => { await untilQuiet(); const p = await entityPos('the_bell'); if (!p) return; await page.locator('#all').tap().catch(() => {}); await tapWorld(p.x, p.y); for (let i = 0; i < 60 && !(await vis('#dlg:not(.hidden)')); i++) await sleep(150); };
+  await ringBell();
   await shot('final-choice');
-  for (let i = 0; i < 400 && (await S()).area !== 'reedmere'; i++) { await settle(); await sleep(120); }
+  for (let i = 0, idle = 0; i < 400 && (await S()).area !== 'reedmere'; i++) { const did = await settle(); idle = did ? 0 : idle + 1; if (idle > 25 && !(await S()).flags.ch2) { idle = 0; await ringBell(); } await sleep(120); }
   const c1 = await S(); log('CHAPTER ONE DONE', c1.quests.bell, 'ticks', c1.ticks);
 
   // ---------- Chapter Two: Stiltwick ----------

@@ -47,4 +47,10 @@ Targets and measured win rates are in TUNING.md.
 - Area files define layout ops, props, entries, exits, gates, NPCs, interactables, containers, triggers and encounters. Adding a chapter means adding area, dialogue, quest and item data, plus manifest entries.
 
 ## Asset pipeline
-`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk (the world map is 1536x640); sprites 256x320 drawn at 0.3 scale, anchored at the feet; portraits 256; icons 128. See ART_PLAN.md.
+`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk (the world map is 1536x640); portraits 256; icons 128. A sprite is either one picture (256x320, moved about in code) or a 3x3 sheet of nine poses (`frames: 9`; frame size, anchor and `tall` are set by the importer), always drawn at the same scale and anchored at the feet. Pose order is in `src/data/poses.js`. Final art is WebP. See ART_PLAN.md and `tools/import-art.mjs`.
+
+## Sound
+`src/engine/audio.js` synthesizes everything: effects by name, a per-mood score composed bar by bar (`src/engine/compose.js`, moods in `src/data/music.js`), ambience, three buses with player volumes. `src/game/soundmap.js` says which sound a combat event makes; the game layer only adds where on screen it came from. Each area names its mood with `sound:`.
+
+## Life
+`src/game/life.js` moves everything that has no rules: named people (`roam`, `busy`), extras with routes and one-line barks, animals with manners (`as: 'dog' | 'hen' | 'cat' | 'heron'`), code-drawn birds, frogs and rats, and the air of each mood (mist, motes, drizzle, glints, glows). `src/data/life.js` holds all of it. It reads the sim, never writes to it, and is not saved.

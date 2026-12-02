@@ -3,3 +3,5 @@ art/raw/
 shots/
 *.log
 tools/scratch/
+shots-*/
+art/qc/

@@ -47,13 +47,13 @@ export function createPanels(root, g, ui) {
 
   function open(tab, charId) {
     if (!g.rt) return;
-    if (!isOpen) { isOpen = true; g.blocked++; }
+    if (!isOpen) { isOpen = true; g.blocked++; ui.audio && ui.audio.play('open'); }
     if (charId) who = charId;
     if (!g.state.party.includes(who)) who = 'hero';
     cur = tab || cur || 'inventory'; selItem = null; selSlot = null;
     shell.classList.remove('hidden'); render();
   }
-  function close() { if (!isOpen) return; isOpen = false; g.blocked--; shell.classList.add('hidden'); g.refreshParty(); ui.hudDirty(); }
+  function close() { if (!isOpen) return; isOpen = false; g.blocked--; ui.audio && ui.audio.play('close'); shell.classList.add('hidden'); g.refreshParty(); ui.hudDirty(); }
   function render() {
     clear(tabs);
     for (const [id, name] of TABS) tabs.append(h('button.ptab', { class: id === cur ? 'on' : '', onclick: () => { cur = id; selItem = null; selSlot = null; render(); } }, name));
@@ -163,6 +163,10 @@ export function createPanels(root, g, ui) {
       h('div.col', null, h('div.sec', null, 'Difficulty'),
         h('div.chips', null, Object.entries(DIFFICULTY).map(([k, dd]) => h('button.chip', { class: set.difficulty === k ? 'on' : '', onclick: () => { if (inCombat) return ui.toast('Change difficulty between fights.'); if (set.difficulty === k) return; set.difficulty = k; g.reloadArea(); g.autosave(); ui.toast(`Difficulty: ${dd.name}.`); render(); } }, dd.name))),
         h('div.small.dim', null, DIFFICULTY[set.difficulty].desc),
+        h('div.sec', null, 'Sound'),
+        ui.audio ? h('div.sound', null,
+          ...[['sfx', 'Effects'], ['music', 'Music and ambience']].map(([k, label]) => h('label.vol', null, h('span', null, label), h('input', { type: 'range', min: 0, max: 100, value: Math.round(ui.audio.prefs[k] * 100), oninput: e => ui.audio.setPref(k, e.target.value / 100), onchange: () => ui.audio.play(k === 'sfx' ? 'coin' : 'quest') }))),
+          h('button.chip', { class: ui.audio.prefs.mute ? 'on' : '', onclick: () => { ui.audio.setPref('mute', !ui.audio.prefs.mute); render(); } }, ui.audio.prefs.mute ? 'Muted' : 'Mute')) : null,
         h('div.sec', null, 'Auto-pause when…'),
         chk(set.autopause, 'combat', 'a fight starts'), chk(set.autopause, 'telegraph', 'an enemy starts a big area attack'), chk(set.autopause, 'down', 'a companion goes down'), chk(set.autopause, 'low', 'your hero is badly hurt'),
         h('div.sec', null, 'Your hero'),

@@ -8,6 +8,7 @@ import { equip } from './game/state.js';
 import { pendingChoices, canEquip } from './rules/rules.js';
 import { ITEMS } from './data/items.js';
 import { BUILD, VERSION } from './build.js';
+import { createAudio } from './engine/audio.js';
 
 const canvas = document.getElementById('view'), root = document.getElementById('ui'), loading = document.getElementById('loading');
 const renderer = createRenderer(canvas);
@@ -43,6 +44,10 @@ ui.problemReport = () => {
   return lines.join('\n');
 };
 ui.build = { BUILD, VERSION };
+// Sound: synthesized, starts on the first touch. Every button gets a click without each screen having to ask.
+const audio = createAudio(); game.audio = audio; ui.audio = audio;
+game.isPainted = def => def.chunks.every(c => (Assets.get(c.asset) || {}).status === 'final');   // smoke and window light are placed on the finished painting, not the placeholder
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) audio.play('tap'); }, true);
 
 async function boot() {
   renderer.resize();
