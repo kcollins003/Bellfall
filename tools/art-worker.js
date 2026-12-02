@@ -19,7 +19,9 @@
     btn: re => [...document.querySelectorAll('button[aria-label]')].find(b => re.test(b.getAttribute('aria-label')) && vis(b)),
     imgs: () => [...document.querySelectorAll('[data-testid="generated-image-gallery"] img')].filter(vis),
     busy: () => !!F.btn(/^stop/i),
-    attached: () => [...document.querySelectorAll('button[aria-label^="Remove "]')].filter(vis).length,   // "Remove <file name>" on each composer attachment
+    attached: () => [...document.querySelectorAll('button[aria-label^="Remove "]')].filter(vis).length - F.failedUploads().length,   // "Remove <file name>" on each composer attachment that did upload
+    // An upload that failed (the network dropped for a moment) leaves a chip saying so, and Send stays off until it is gone.
+    failedUploads: () => [...document.querySelectorAll('button[aria-label^="Remove "]')].filter(vis).filter(b => { let p = b; for (let i = 0; i < 6 && p.parentElement; i++) { p = p.parentElement; if (p.querySelectorAll('button[aria-label^="Remove "]').length > 1) return false; if (/upload failed/i.test(p.innerText || '')) return true; } return false; }),
     newChat: () => [...document.querySelectorAll('button,a')].find(b => /^\s*new chat\s*$/i.test(b.innerText || '') && vis(b)),
     pending: () => /\b\d{1,3}%|setting the scene|sketching it out|polishing details|creating image|getting started|adding details|finishing touches/i.test(F.mainText().slice(-260)),   // a picture is on its way
     mainText: () => ([...document.querySelectorAll('main')].filter(vis).at(-1)?.innerText || '').replace(/\s+/g, ' '),   // the open conversation, not a hidden earlier one
@@ -73,6 +75,7 @@
         const want = (job.attach || []).length + (job.attachSaved || []).length;
         if (!want) { B.st = 'type'; B.t = now(); break; }
         if (!ed() || busy()) { if (age > 60000) halt('composer not ready'); break; }
+        if (attached() >= want) { B.st = 'attached'; B.t = now(); break; }   // already there (a retry after one of two uploads failed)
         B.st = 'attaching'; B.t = now();
         B.attach(job).then(() => { B.st = 'attached'; B.t = now(); }).catch(e => { B.st = 'idle'; halt('attach failed for ' + safe(job.id) + ': ' + e.message); });
         break;
@@ -80,6 +83,12 @@
       case 'attaching': if (age > 60000) halt('attach stuck for ' + safe(job.id)); break;
       case 'attached': {
         const want = (job.attach || []).length + (job.attachSaved || []).length;
+        const lost = F.failedUploads();
+        if (lost.length && age > 1500) {                                    // take the failed chip away and attach again, a few times at most
+          lost.forEach(b => b.click()); job._reup = (job._reup || 0) + 1;
+          if (job._reup > 3) halt('uploads keep failing for ' + safe(job.id)); else { L('REUPLOAD ' + safe(job.id)); B.st = 'attach'; B.t = now(); }
+          break;
+        }
         if (attached() >= want && age > 2500) { B.st = 'type'; B.t = now(); } else if (age > 60000) halt('attachments did not appear for ' + safe(job.id) + ' (' + attached() + '/' + want + ')');
         break;
       }
@@ -91,7 +100,9 @@
       case 'send': {
         if (age < 800) break;
         const s = btn(/^send/i);
-        if (s && !s.disabled) { s.click(); B.st = 'wait'; B.t = now(); B.quietT = 0; } else if (age > 120000) halt('send button not available for ' + safe(job.id));
+        if (s && !s.disabled) { s.click(); B.st = 'wait'; B.t = now(); B.quietT = 0; }
+        else if (age > 6000 && F.failedUploads().length && (job._reup || 0) < 3) { F.failedUploads().forEach(b => b.click()); job._reup = (job._reup || 0) + 1; L('REUPLOAD ' + safe(job.id)); B.st = 'attach'; B.t = now(); }   // an upload failed after the prompt was typed
+        else if (age > 120000) halt('send button not available for ' + safe(job.id));
         break;
       }
       case 'wait': {
