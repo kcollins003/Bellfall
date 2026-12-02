@@ -60,7 +60,7 @@ export function buildScene(rt) {
 }
 
 export function createLife(g) {
-  let rt = null, S = null, air = {}, lastBark = -999, clock = 0, tex = {}, lite = false, ema = 0, slowFor = 0;
+  let rt = null, S = null, air = {}, lastBark = -999, clock = 0, tex = {}, lite = false, ema = 0, slowFor = 0, mistCv = null;
   const L = { scene: () => S };
   const party = () => rt.world.actors.filter(a => a.team === 'party' && !a.downed);
   const nearest = (x, y) => { let best = null, bd = 1e9; for (const a of party()) { const d = Math.hypot(a.x - x, a.y - y); if (d < bd) { bd = d; best = a; } } return { a: best, d: bd }; };
@@ -203,11 +203,16 @@ export function createLife(g) {
     ctx.save();
     if (air.glint) {
       const x0 = Math.max(0, Math.floor(v.vx / CELL)), x1 = Math.min(gw - 1, Math.floor((v.vx + v.vw) / CELL)), y0 = Math.max(0, Math.floor(v.vy / CELL)), y1 = Math.min(rt.grid.h - 1, Math.floor((v.vy + v.vh) / CELL));
-      ctx.lineCap = 'round';
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#dff1f6'; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.09; ctx.beginPath();   // every ripple line in one stroke
+      for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
+        const i = cy * gw + cx; if (i % 3 || !S.water[i] || !rt.explored[i]) continue;
+        const h1 = hash(i), h2 = hash(i + 7919), x = cx * CELL + h1 * CELL, y = cy * CELL + h2 * CELL, k = Math.sin(t * 0.7 + h1 * 40), len = (7 + h2 * 9) * (0.6 + 0.4 * (k * 0.5 + 0.5));
+        ctx.moveTo(x - len + k * 5, y); ctx.quadraticCurveTo(x + k * 5, y - 2.2, x + len + k * 5, y);
+      }
+      ctx.stroke();
       for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
         const i = cy * gw + cx, w = S.water[i]; if (!w || !rt.explored[i]) continue;
         const h1 = hash(i), h2 = hash(i + 7919), x = cx * CELL + h1 * CELL, y = cy * CELL + h2 * CELL;
-        if (i % 3 === 0) { const k = Math.sin(t * 0.7 + h1 * 40), len = 7 + h2 * 9; ctx.globalAlpha = 0.05 + 0.07 * (k * 0.5 + 0.5); ctx.strokeStyle = '#dff1f6'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x - len + k * 5, y); ctx.quadraticCurveTo(x + k * 5, y - 2.2, x + len + k * 5, y); ctx.stroke(); }
         const tw = Math.sin(t * (1 + h2) + h1 * 60);
         if (tw > 0.94) { const s = (tw - 0.94) / 0.06, r = 0.8 + s * (w === 2 ? 1.8 : 1.2); blob(ctx, '255,255,255', x, y + 6, 3 + s * 3, 0.5 * s); ctx.globalAlpha = 0.8 * s; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x - r, y + 6); ctx.lineTo(x + r, y + 6); ctx.moveTo(x, y + 6 - r); ctx.lineTo(x, y + 6 + r); ctx.stroke(); }
       }
@@ -335,10 +340,19 @@ export function createLife(g) {
       }
     }
     ctx.globalCompositeOperation = 'source-over';
-    if (air.mist) for (const m of S.mist) {
-      const TW = v.vw + m.r * 2, TH = v.vh + m.r * 2;
-      const x = v.vx - m.r + mod(m.bx * TW + t * m.sp - v.vx, TW), y = v.vy - m.r + mod(m.by * TH + Math.sin(t * 0.05 + m.ph) * 30 - v.vy, TH);
-      ctx.save(); ctx.translate(x, y); ctx.scale(1.5, 0.75); blob(ctx, air.mistColor, 0, 0, m.r, air.mist * (0.55 + 0.45 * Math.sin(t * 0.13 + m.ph))); ctx.restore();
+    if (air.mist) {
+      // Mist is big and soft, so it is painted on a canvas an eighth the size and stretched over the view once: seven
+      // screen-sized blends a frame were the most expensive thing in the game.
+      const q = 8, mw = Math.ceil(v.vw / q) + 2, mh = Math.ceil(v.vh / q) + 2;
+      if (!mistCv) mistCv = document.createElement('canvas');
+      if (mistCv.width !== mw || mistCv.height !== mh) { mistCv.width = mw; mistCv.height = mh; }
+      const mx = mistCv.getContext('2d'); mx.clearRect(0, 0, mw, mh);
+      for (const m of S.mist) {
+        const TW = v.vw + m.r * 2, TH = v.vh + m.r * 2;
+        const x = -m.r + mod(m.bx * TW + t * m.sp - v.vx, TW), y = -m.r + mod(m.by * TH + Math.sin(t * 0.05 + m.ph) * 30 - v.vy, TH);
+        mx.save(); mx.translate(x / q, y / q); mx.scale(1.5, 0.75); blob(mx, air.mistColor, 0, 0, m.r / q, air.mist * (0.55 + 0.45 * Math.sin(t * 0.13 + m.ph))); mx.restore();
+      }
+      ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.drawImage(mistCv, v.vx, v.vy, mw * q, mh * q);
     }
     if (air.drizzle) {
       const wet = Math.max(0, Math.sin(t / 37 + 1.3)) * air.drizzle;        // showers come and go

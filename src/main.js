@@ -89,6 +89,6 @@ async function boot() {
     document.addEventListener('visibilitychange', () => { if (reg && !document.hidden && Date.now() - checked > 5 * 60000) { checked = Date.now(); reg.update().catch(() => {}); } });
   }
   // Debug / automation hook (used by tools/playthrough.mjs). Harmless in normal play.
-  window.__bellfall = { game, ui, Assets, api: { equip, pendingChoices, canEquip, ITEMS } };
+  window.__bellfall = { game, ui, Assets, renderer, api: { equip, pendingChoices, canEquip, ITEMS } };
 }
 boot();
