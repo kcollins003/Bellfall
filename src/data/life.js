@@ -59,6 +59,8 @@ export const PLACES = {
       { id: 'x_heron2', sprite: 'amb.heron', as: 'heron', at: [43, 5] },
     ],
   },
+  fenward: { extras: [{ id: 'x_heron3', sprite: 'amb.heron', as: 'heron', at: [30, 2] }, { id: 'x_heron4', sprite: 'amb.heron', as: 'heron', at: [6, 3] }, { id: 'x_heron5', sprite: 'amb.heron', as: 'heron', at: [50, 23] }] },
+  orchard: { extras: [{ id: 'x_heron6', sprite: 'amb.heron', as: 'heron', at: [26, 13] }, { id: 'x_heron7', sprite: 'amb.heron', as: 'heron', at: [8, 23] }] },
   foundry: { glow: { the_bell: '255,236,170' } },
   deep: { glow: { the_quiet: '200,215,255' } },
 };
