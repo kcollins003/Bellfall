@@ -8,7 +8,7 @@ import { findPath, walkable } from '../rules/path.js';
 import { makeRng, hashSeed } from '../engine/rng.js';
 import { TERRAIN, TERRAIN_IDS } from './areabuild.js';
 import { AIR, PLACES, BARKS } from '../data/life.js';
-import { POSE, AMBLE, PATTER, poseKind } from '../data/poses.js';
+import { POSE, AMBLE, PATTER, poseKind, talkPose } from '../data/poses.js';
 import { entityVisible, isVisible } from './area.js';
 
 const TAU = Math.PI * 2;
@@ -60,7 +60,7 @@ export function buildScene(rt) {
 }
 
 export function createLife(g) {
-  let rt = null, S = null, air = {}, lastBark = -999, clock = 0, tex = {};
+  let rt = null, S = null, air = {}, lastBark = -999, clock = 0, tex = {}, lite = false, ema = 0, slowFor = 0;
   const L = { scene: () => S };
   const party = () => rt.world.actors.filter(a => a.team === 'party' && !a.downed);
   const nearest = (x, y) => { let best = null, bd = 1e9; for (const a of party()) { const d = Math.hypot(a.x - x, a.y - y); if (d < bd) { bd = d; best = a; } } return { a: best, d: bd }; };
@@ -71,7 +71,8 @@ export function createLife(g) {
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;   // the phone asks for less motion: keep people and water, drop drifting specks, rain and passing birds
   L.calm = calm;
   L.enter = () => { rt = g.rt; S = buildScene(rt); if (!(g.isPainted && g.isPainted(rt.def))) { S.smoke = []; S.lamps = []; }   // chimneys and windows exist only in the finished painting
-    air = calm ? { ...S.air, motes: null, drizzle: 0, flocks: 0 } : S.air; clock = 0; lastBark = -999; };
+    air = calm ? { ...S.air, motes: null, drizzle: 0, flocks: 0 } : lite ? { ...S.air, mist: 0, motes: null, drizzle: 0 } : S.air; clock = 0; lastBark = -999; };
+  L.lite = () => lite;
   /** The extra under a point, if any, and what happens when the player presses on one. */
   L.at = (x, y) => (rt && rt.extras || []).find(e => entityVisible(g.state, e) && isVisible(rt, e.x, e.y) && Math.hypot(e.x - x, e.y - 26 - y) < 32) || null;
   L.poke = e => { const tick = rt.world.tick; if (e.as) { e.poked = tick; if (e.as !== 'heron') sfx('flutter', e, { vol: 0.3, pitch: e.as === 'hen' ? 1.3 : 0.9 }); else e.startAt = tick; } else { e.barkAt = -9999; lastBark = -999; bark(e, tick); } };
@@ -169,9 +170,10 @@ export function createLife(g) {
   };
   /** Whoever the player is talking to turns to them and talks with their hands. Runs on the frame clock: the sim stands still during dialogue. */
   L.talk = now => {
-    const e = g.talkRef; if (!e || !e.kind || !rt || (e.kind !== 'npc' && e.kind !== 'extra')) return;
+    const e = g.talkRef; if (!e || !rt) return;
+    if (e.kind !== 'npc' && e.kind !== 'extra') { const an = e.sprite && g.anims[e.id]; if (an && talkPose(e.sprite) === POSE.skill) an.skillT = Math.floor(now / 480) % 3 === 2 ? 0 : now; return; }   // a leader you parley with before a fight gestures too
     const h = rt.world.byId.hero; if (h && Math.abs(h.x - e.x) > 6) e.face = h.x >= e.x ? 1 : -1;
-    e.moving = false; e.pose = e.folk ? (Math.floor(now / 480) % 3 === 2 ? POSE.idle : POSE.talk) : POSE.idle;
+    e.moving = false; e.pose = Math.floor(now / 480) % 3 === 2 ? POSE.idle : talkPose(e.sprite);
   };
 
   // ---------- small reactions the game layer reports ----------
@@ -230,6 +232,9 @@ export function createLife(g) {
   /** Small creatures on the ground, sorted in with everything else by how far down the screen they stand. */
   L.sorted = (D, ctx, v, now) => {
     if (!S) return; const t = now / 1000, dt = Math.min(0.1, (now - (S.t0 || now)) / 1000); S.t0 = now; clock += dt;
+    // A phone that cannot keep up gets a plainer sky: if frames run slower than about 30 a second for four seconds, the
+    // drifting mist, specks and rain are dropped for the rest of the session. People, animals and water stay.
+    if (!lite && dt > 0) { ema = ema ? ema * 0.94 + dt * 0.06 : dt; slowFor = ema > 0.034 ? slowFor + dt : 0; if (slowFor > 4) { lite = true; air = { ...air, mist: 0, motes: null, drizzle: 0 }; } }
     const col = BIRD[rt.def.sound] || BIRD.fen, inFight = rt.world.inCombat;
     for (const f of S.flocks) {
       if (f.state === 'ground') {

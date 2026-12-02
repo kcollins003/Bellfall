@@ -64,6 +64,7 @@ for (const p of [1, 2, 3, 4, 5]) {
     const derived = a.id === 'app.icon192' || a.id === 'app.touch';
     out += `#### \`${a.id}\`: ${a.type}, ${a.w}x${a.h}${a.anchor ? `, anchor ${a.anchor.join(',')}` : ''}, ${a.status}\n- File: \`${a.file}\`${a.type === 'background' && a.id.startsWith('bg.') ? ` · layout reference: \`art/layout/${a.id}.layout.png\`` : ''}\n`;
     if (derived) out += `- Made automatically when \`app.icon512\` is imported.\n\n`;
+    else if (a.status === 'drawn') out += `- Drawn by \`tools/gen-placeholders.mjs\` on purpose and kept: not painted.\n\n`;
     else if (a.type === 'icon') out += `- Shows: ${BRIEF[a.id]}\n- Made as part of \`${sheetOf[a.id]}\` (see "Icon sheets" below).\n\n`;
     else if (a.type === 'sprite') out += `- Painted as nine poses in one picture, saved as \`poses.${a.id}.png\`:\n\n> ${posesFor(a)}\n\n`;
     else out += `- Prompt:\n\n> ${promptFor(a)}\n\n`;

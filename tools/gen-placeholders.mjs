@@ -244,7 +244,7 @@ if (process.argv[1] && process.argv[1].endsWith('gen-placeholders.mjs')) {
   let made = 0, kept = 0;
   for (const a of req) {
     const old = prevById[a.id];
-    if (old && old.status === 'final') { Object.assign(a, { status: 'final', file: old.file }); for (const k of ['frames', 'cols', 'w', 'h', 'tall', 'anchor', 'anim']) if (old.frames > 1 && old[k] != null) a[k] = old[k]; kept++; continue; }
+    if (old && old.status === 'final' && a.status !== 'drawn') { Object.assign(a, { status: 'final', file: old.file }); for (const k of ['frames', 'cols', 'w', 'h', 'tall', 'anchor', 'anim']) if (old.frames > 1 && old[k] != null) a[k] = old[k]; kept++; continue; }
     const out = path.join(ROOT, a.file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     if (!force && fs.existsSync(out) && old && !['background'].includes(a.type)) continue;

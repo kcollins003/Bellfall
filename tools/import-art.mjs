@@ -20,6 +20,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { requiredAssets, AMBIENT } from './assetlist.mjs';
 import { matte, cells, lift, plan } from './pose-cut.mjs';
+import { poseKind } from '../src/data/poses.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const MANIFEST = path.join(ROOT, 'assets/manifest.json');
@@ -107,7 +108,7 @@ async function importPoses(raw, id, manifest) {
   if (cs.cells.slice(0, 5).some(c => !c)) throw new Error(`${notes.join('; ') || 'no figures found'} (background ${Math.round(m.bgShare * 100)}%)`);
   const poses = cs.cells.map(c => c ? lift(m.rgba, W, cs.label, c) : null);
   const animal = !!D.amb && AMBIENT[D.amb].kind === 'animal', upright = D.h >= D.w * 1.1 && !animal;   // people stand on their feet; beasts and floating things are centred on their bulk
-  const pl = plan(poses, D, { upright, lying: id.startsWith('npc.') || id.startsWith('amb.') ? [] : [8] });
+  const pl = plan(poses, D, { upright, lying: poseKind(id) === 'fighter' ? [8] : [] });
   const layers = [];
   for (let k = 0; k < 9; k++) {
     const p = poses[k] || poses[0], at = pl.at[k] || pl.at[0];           // a pose the painter skipped falls back to standing

@@ -9,5 +9,10 @@ export const POSE = {
 // World pixels covered per pose of the four-pose walk. The party jogs (11 px a tick), so a full cycle is two long strides;
 // townsfolk stroll and animals patter, so theirs are shorter. Tied to ground covered, never to a clock: feet keep pace.
 export const STRIDE = 20, AMBLE = 13, PATTER = 8;
+// People you can talk to and may also end up fighting. Their sheets are painted in the fighters' order, with talking in
+// place of the skill pose, so they can swing, fall and still gesture while they speak.
+export const FIGHTING_FOLK = ['npc.king', 'npc.corrin', 'npc.brand'];
 /** Which set of last-four poses a sprite id has. */
-export const poseKind = id => (id.startsWith('npc.') ? 'folk' : id.startsWith('amb.') ? 'amb' : 'fighter');
+export const poseKind = id => (FIGHTING_FOLK.includes(id) ? 'fighter' : id.startsWith('npc.') ? 'folk' : id.startsWith('amb.') ? 'amb' : 'fighter');
+/** The pose someone holds, on and off, while speaking: townsfolk have one painted, fighting folk gesture, the rest just stand. */
+export const talkPose = id => (FIGHTING_FOLK.includes(id) ? POSE.skill : poseKind(id) === 'folk' ? POSE.talk : POSE.idle);

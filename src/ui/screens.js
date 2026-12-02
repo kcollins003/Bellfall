@@ -16,6 +16,8 @@ import { test } from '../game/script.js';
 import { Assets } from '../engine/assets.js';
 import { latestSlot, readSave, readMeta, SLOTS, SLOT_NAMES, importSave, requestPersistence } from '../engine/save.js';
 
+/** How much of the game is painted yet: nothing said once it all is. */
+const artNote = () => { const all = Object.values(Assets.byId).filter(a => a.status !== 'drawn'), done = all.filter(a => a.status === 'final').length; return !done ? ' · placeholder art' : done < all.length ? ` · ${done} of ${all.length} pictures painted` : ''; };   // 'drawn' = made by code on purpose
 export function createScreens(root, g, ui) {
   const dlg = h('div#dlg.hidden'), modal = h('div#modal.hidden'), title = h('div#title.hidden');
   root.append(dlg, modal, title);
@@ -172,7 +174,7 @@ export function createScreens(root, g, ui) {
       last ? h('button.act.ghost', { onclick: load }, 'Load game') : null,
       h('button.act.ghost', { onclick: async () => { try { begin(await importSave(), true); } catch (e) { ui.toast(e.message); } } }, 'Import a save file'),
       h('button.act.ghost', { onclick: showInstall }, 'How to install'),
-      h('div.small.dim', null, `v${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)} · placeholder art`)));
+      h('div.small.dim', null, `v${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)}${artNote()}`)));
   }
   function begin(state, usePos) { title.classList.add('hidden'); ui.hud.el.classList.remove('hidden'); requestPersistence(); g.start(state, usePos); }
 

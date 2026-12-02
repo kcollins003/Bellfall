@@ -11,6 +11,7 @@ export const SAME_GEAR = 'Same character as the earlier images in this conversat
 /** The last four poses of a sheet, by who it is. The first five are always: standing, then a four-pose walk. Order matters: src/data/poses.js reads frames by number. */
 export const POSES = {
   fighter: ['attack wind-up: weapon drawn back, weight on the back foot', 'attack: weapon at full reach in front of the body, lunging forward', 'using a skill: free hand thrust up, head raised, mouth open in a shout', 'knocked down: lying on the ground on one side, weapon beside them'],
+  parley: ['attack wind-up: weapon drawn back, weight on the back foot', 'attack: weapon at full reach in front of the body, lunging forward', 'talking, one hand open in a gesture', 'knocked down: lying on the ground on one side, weapon beside them'],   // townsfolk who may also be fought (src/data/poses.js FIGHTING_FOLK)
   folk: ['talking, one hand open in a gesture', 'startled, leaning back with both hands raised', 'busy with their work, looking down at their hands', 'a small bow of greeting'],
   creature: ['about to strike: drawn back, coiled', 'striking: lunging forward at full reach', 'its special attack: reared up, at its most threatening', 'defeated: collapsed on the ground'],
   animal: ['sitting', 'lying curled up asleep', 'startled, leaping back', 'head down, eating from the ground'],
@@ -67,7 +68,7 @@ export function request(a) {
   return kind ? { kind, d: a.type === 'prop' ? d.replace(/\.$/, '').replace(/^([A-Z])/, c => c.toLowerCase()) : d, chat: chatFor(a) } : null;
 }
 /** Which last-four poses a sprite's sheet has. */
-export const sheetKind = a => (a.id.startsWith('pc.') ? 'fighter' : a.id.startsWith('en.') ? 'creature' : /^amb\.(dog|hen|cat|heron)$/.test(a.id) ? 'animal' : 'folk');
+export const sheetKind = a => (a.id.startsWith('pc.') ? 'fighter' : a.id.startsWith('en.') ? 'creature' : /^amb\.(dog|hen|cat|heron)$/.test(a.id) ? 'animal' : /^npc\.(king|corrin|brand)$/.test(a.id) ? 'parley' : 'folk');
 /** The request for a sprite's nine-pose sheet (saved as poses.<id>.png). Later sheets in a character's conversation start with SAME or SAME_GEAR. */
 export const posesFor = a => 'Generate an image. ' + T.poses(clean(a.desc), sheetKind(a)).replace(/\s+/g, ' ').trim();
 /** The full prompt for one asset as it is sent (first picture in its conversation). */

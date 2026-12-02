@@ -206,6 +206,7 @@ export function createRenderer(canvas) {
       const a = world.byId[g.bubble.who];
       if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 104, z);
     }
+    if (g.fadeT && now - g.fadeT < 480) { const k = (now - g.fadeT) / 480; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1 - k * k; ctx.fillStyle = rt.def.mood.fog; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; return; }   // a new place fades up out of its own dark
     for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 100 * (e.scale ? 0.8 : 1), z);
   }
 

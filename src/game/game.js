@@ -86,7 +86,7 @@ export function createGame(ui) {
     g.sel = g.state.party.slice();
     g.refreshParty();
     const h = W().byId.hero; g.cam.x = h.x; g.cam.y = h.y; g.cam.follow = true; clampCam();
-    g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true;
+    g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true; g.fadeT = now();
     if (g.audio) { g.audio.setMood(g.rt.def.sound || 'town'); g.audio.setCombat(false); }
     g.addLog(`— ${g.rt.def.name} —`, 'head');
     if (first) g.toast(g.rt.def.name, 'area');
@@ -424,7 +424,7 @@ export function createGame(ui) {
       s.dead[id] = 1;
       for (const a of w.actors) if (a.encId === id && a.team === 'enemy' && !a.summoned) { xp += a.xp || 0; gold += Math.round((a.xp || 0) / 4); }
     }
-    for (const a of partyActors()) a._lowWarned = false;
+    for (const a of partyActors()) { a._lowWarned = false; if (!a.downed && g.anims[a.id]) g.anims[a.id].skillT = now() + 150 + Math.random() * 350; }   // an arm goes up, each in their own moment
     g.addLog(`Victory in ${Math.ceil(e.ticks / ROUND_TICKS)} rounds.`, 'head');
     g.paused = false; g.targeting = null; g.sel = s.party.slice();
     if (gold) { s.gold += gold; g.addLog(`Found ${gold} marks.`, 'loot'); }
