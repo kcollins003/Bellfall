@@ -1,5 +1,5 @@
 // Dialogue sheet, modals (loot, shop, level-up, world map, ending, defeat), title screen and character creation.
-import { h, clear, icon, signed } from './dom.js';
+import { h, clear, icon, signed, rich } from './dom.js';
 import { abilityTip } from './hud.js';
 import { itemSummary } from './panels.js';
 import { startNode, resolveNode, enterNode, choose } from '../game/dialogue.js';
@@ -41,7 +41,7 @@ export function createScreens(root, g, ui) {
           choices.append(h('button.choice', { disabled: c.disabled, onclick: () => { nodeId = choose(s, id, nodeId, c.i, g.host); show(); } }, h('span.n', null, n + 1 + '.'), tag, c.text));
         });
       } else choices.append(h('button.choice.cont', { onclick: () => go(v.next) }, v.end ? 'End ›' : 'Continue ›'));
-      dlg.append(h('div.dbox', null, v.port ? icon(v.port, 'dport') : null, h('div.dtext', null, v.speaker ? h('div.dname', null, v.speaker) : null, h('div.dline', { class: v.speaker ? '' : 'narr' }, v.text), choices)));
+      dlg.append(h('div.dbox', null, v.port ? icon(v.port, 'dport') : null, h('div.dtext', null, v.speaker ? h('div.dname', null, v.speaker) : null, h('div.dline', { class: v.speaker ? '' : 'narr' }, rich(v.text)), choices)));
     };
     show();
   }

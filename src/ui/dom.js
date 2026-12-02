@@ -32,3 +32,10 @@ export function pressable(el, onTap, onLong) {
   return el;
 }
 export const signed = n => (n > 0 ? '+' : '') + n;
+
+/** A line of dialogue as nodes: text between *asterisks* is what someone does while they speak, set apart from what they say. */
+export function rich(text) {
+  const out = [], parts = String(text).split(/\*([^*]+)\*/);
+  parts.forEach((p, i) => { if (!p) return; out.push(i % 2 ? h('span.beat', null, p) : document.createTextNode(p)); });
+  return out;
+}

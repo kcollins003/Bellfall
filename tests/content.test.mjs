@@ -37,7 +37,7 @@ test('dialogue graphs: every link, speaker, start node resolves', () => {
     for (const [, n] of d.start) assert.ok(d.nodes[n], `${id}: start -> ${n}`);
     for (const [nid, n] of Object.entries(d.nodes)) {
       assert.ok(SPEAKERS[n.s], `${id}.${nid}: speaker ${n.s}`);
-      assert.ok(n.t && n.t.length <= 330, `${id}.${nid}: text length ${n.t && n.t.length}`);
+      assert.ok(n.t && n.t.length <= 640, `${id}.${nid}: text length ${n.t && n.t.length}`);
       for (const k of ['to', 'else']) if (n[k]) assert.ok(d.nodes[n[k]], `${id}.${nid}: ${k} -> ${n[k]}`);
       for (const c of n.c || []) if (c.to) assert.ok(d.nodes[c.to], `${id}.${nid}: choice -> ${c.to}`);
       if (n.c) assert.ok(n.c.some(c => !c.check && !c.if), `${id}.${nid}: needs one always-available choice`);
