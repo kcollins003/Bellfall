@@ -47,7 +47,7 @@ Targets and measured win rates are in TUNING.md.
 - Area files define layout ops, props, entries, exits, gates, NPCs, interactables, containers, triggers and encounters. Adding a chapter means adding area, dialogue, quest and item data, plus manifest entries.
 
 ## Asset pipeline
-`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk (the world map is 1536x640); portraits 256; icons 128. A sprite is either one picture (256x320, moved about in code) or a 3x3 sheet of nine poses (`frames: 9`; frame size, anchor and `tall` are set by the importer), always drawn at the same scale and anchored at the feet. Pose order is in `src/data/poses.js`. Final art is WebP. See ART_PLAN.md and `tools/import-art.mjs`.
+`assets/manifest.json` → `Assets.get(id)`. Backgrounds 1536x1024 per chunk (the world map is 1536x640); portraits 256; icons 128. A sprite is either one picture (256x320, moved about in code), a 3x3 sheet of nine poses (`frames: 9`), or for the party a 6x3 sheet of eighteen (`frames: 18, cols: 6`: the nine, then standing and walking seen from behind, flinch, drink, kneel, guard); frame size, anchor and `tall` are set by the importer, and every pose is drawn at the same scale and anchored at the feet. Pose order is in `src/data/poses.js`; the renderer only uses poses 9-17 when a sprite has them. Final art is WebP. See ART_PLAN.md and `tools/import-art.mjs`.
 
 ## Sound
 `src/engine/audio.js` synthesizes everything: effects by name, a per-mood score composed bar by bar (`src/engine/compose.js`, moods in `src/data/music.js`), ambience, three buses with player volumes. `src/game/soundmap.js` says which sound a combat event makes; the game layer only adds where on screen it came from. Each area names its mood with `sound:`.

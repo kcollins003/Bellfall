@@ -5,7 +5,7 @@ import { Assets } from './assets.js';
 import { CELL } from '../rules/consts.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { entityVisible, isVisible, isExplored } from '../game/area.js';
-import { POSE, STRIDE } from '../data/poses.js';
+import { POSE, STRIDE, FULL } from '../data/poses.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 /** A weapon blow (wind-up, then strike) as against a shout, chant or prayer (the skill pose). */
@@ -143,7 +143,9 @@ export function createRenderer(canvas) {
         const shake = e.shakeT && now - e.shakeT < 320 ? Math.sin((now - e.shakeT) / 22) * (1 - (now - e.shakeT) / 320) : 0;   // a chest rattles as it opens, a rope swings
         if (g.highlight && !opened && e.kind !== 'extra') ring(ex, ey, 20, '#ffe9a0', 2, [5, 4]);
         if (posed) { const A = Assets.get(e.sprite); shadow(ex, ey + 4, (A.tall || A.h) * (A.scale || 0.3) * 0.2 * (e.scale || 1)); }
-        sprite(e.sprite, ex + shake * 2.5, ey + 6 - bob, { alpha: opened ? 0.45 : 1, flip: e.face < 0, frame: posed ? e.pose || 0 : 0, rot: shake * 0.05, scale: e.scale || 1,
+        let frame = posed ? e.pose || 0 : 0;
+        if (walking && frame >= POSE.walk && frame < POSE.walk + 4 && e.py != null && Assets.frames(e.sprite) >= FULL && e.y - e.py < -Math.abs(e.x - e.px) * 0.7) frame += POSE.backWalk - POSE.walk;   // someone painted from behind too walks away from us showing their back
+        sprite(e.sprite, ex + shake * 2.5, ey + 6 - bob, { alpha: opened ? 0.45 : 1, flip: e.face < 0, frame, rot: shake * 0.05, scale: e.scale || 1,
           sy: 1 + (person && !walking ? Math.sin(ph) * 0.012 : 0) });
         if (e.kind !== 'extra' && (g.highlight || e.kind === 'npc')) label(e.name, ex, ey - (e.kind === 'npc' ? 96 : 50), e.kind === 'npc' ? '#ffe9a0' : '#fff', 11);
         if (g.marker && g.marker.ref === e.id) questPin(ex, ey - (e.kind === 'npc' ? 112 : 66), t);
@@ -230,23 +232,35 @@ export function createRenderer(canvas) {
     lines.forEach((l, i) => ctx.fillText(l, bx + 8, by + 8 + s + i * (s + 3) - 2));
   }
 
+  /** A status that means "on guard": it helps, and it raises Guard or soaks damage. */
+  const braced = st => { const d = STATUSES[st.id]; return !!d && !d.bad && (!!d.absorb || !!(d.mods && d.mods.guard > 0)); };
   function drawActor(g, a, an, x, y, now, t) {
     const dead = !a.alive, k = dead ? Math.min(1, (now - an.dieT) / 700) : 0;
     const posed = Assets.frames(a.sprite) >= 9;
     const lunge = Math.max(0, 1 - (now - an.lungeT) / 180), lx = an.lx * lunge * 10, ly = an.ly * lunge * 10;
     // the walk cycle advances with ground covered, so feet keep pace at any game speed and stop when the walker does
-    const step = Math.hypot(x - (an.wx ?? x), y - (an.wy ?? y)); an.wx = x; an.wy = y; if (step < 40) an.walk = (an.walk || 0) + step / STRIDE;
+    const px0 = an.wx ?? x, py0 = an.wy ?? y, step = Math.hypot(x - px0, y - py0); an.wx = x; an.wy = y; if (step < 40) an.walk = (an.walk || 0) + step / STRIDE;
     const walk = a.moving ? Math.sin(posed ? an.walk * Math.PI / 2 : t * 14 + an.seed) : 0;
     const bob = a.moving ? Math.abs(walk) * (posed ? 1.4 : 3) : Math.sin(t * 2.2 + an.seed) * 0.8;
     const hit = Math.max(0, 1 - (now - an.flash) / 220);
     const casting = a.cast && a.cast.ability !== 'basic' ? 1 : 0;
+    // With a second sheet a walker heading up the screen shows their back, and keeps it turned until they next act.
+    const full = Assets.frames(a.sprite) >= FULL;
+    if (full && a.moving) { const mx = a.x - a.px, my = a.y - a.py; if (Math.abs(mx) + Math.abs(my) > 0.5) an.back = my < -Math.abs(mx) * (an.back ? 0.4 : 0.7); }   // read from the sim's own step, so the first frame is already right; the two slopes stop a walker on the borderline from turning round and round
     let frame = POSE.idle;
     if (posed) {
+      const acting = now - (an.strikeT || 0) < 260 || !!a.cast || now - (an.skillT || 0) < 420;
+      if (acting || dead || a.downed) an.back = false;
       if (dead || a.downed) frame = POSE.down;
       else if (now - (an.strikeT || 0) < 260) frame = POSE.strike;
       else if (a.cast) frame = isBlow(a.cast.ability) ? POSE.windup : POSE.skill;
       else if (now - (an.skillT || 0) < 420) frame = POSE.skill;
-      else if (a.moving) frame = POSE.walk + (Math.floor(an.walk) & 3);
+      else if (full && now - (an.drinkT || 0) < 750) { frame = POSE.drink; an.back = false; }
+      else if (full && now - (an.kneelT || 0) < 650) { frame = POSE.kneel; an.back = false; }
+      else if (full && now - an.flash < 320) { frame = POSE.flinch; an.back = false; }   // held a little longer than the white flash, long enough to read
+      else if (a.moving) frame = (an.back ? POSE.backWalk : POSE.walk) + (Math.floor(an.walk) & 3);
+      else if (full && an.back) frame = POSE.back;
+      else if (full && g.rt.world.inCombat && a.statuses.some(braced)) frame = POSE.guard;
     }
     const lying = !posed && a.downed;
     const o = { frame, flip: a.facing < 0, rot: lying ? Math.PI / 2 : dead && !posed ? k * 1.2 : walk * (posed ? 0.02 : 0.05), alpha: dead ? 1 - k : a.downed ? (posed ? 0.85 : 0.6) : 1, flash: hit,

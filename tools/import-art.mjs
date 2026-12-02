@@ -7,6 +7,7 @@
 // --all takes every picture in the folder by its file name:
 //   <asset-id>.png            one picture for one asset (a background, a portrait, a prop, a single sprite)
 //   poses.<sprite-id>.png     nine poses of one character in a 3x3 grid on magenta -> an animated sprite (tools/pose-cut.mjs)
+//   poses2.<sprite-id>.png    nine more of the same character (seen from behind, and four more actions): folded into the same sprite
 //   sheet.<name>.png          up to nine icons, portraits, props or paper dolls in a grid on magenta, listed in
 //                             tools/art-sheets.json (icons, generated) and tools/art-sheets-more.json (the rest)
 // A pose sheet wins over a single picture of the same sprite.
@@ -19,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { requiredAssets, AMBIENT } from './assetlist.mjs';
-import { matte, cells, lift, plan } from './pose-cut.mjs';
+import { matte, cells, lift, plan, join, sized } from './pose-cut.mjs';
 import { poseKind } from '../src/data/poses.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -98,28 +99,39 @@ async function importOne(raw, id, manifest) {
   }
 }
 
-// ---- pose sheets: nine poses of one character on magenta -> one 3x3 picture of equal frames, feet on one line ----
-async function importPoses(raw, id, manifest) {
-  const a = manifest.assets.find(x => x.id === id), D = DESIGN[id];
-  if (!a || !D || a.type !== 'sprite') throw new Error(`"${id}" is not a sprite in assets/manifest.json`);
+// ---- pose sheets: nine poses of one character on magenta -> one picture of equal frames, feet on one line ----
+// A sprite may have a second sheet, poses2.<id> (the party does): the same person from behind and four more actions.
+// Both are cut the same way, brought to one scale (join), and laid out as eighteen frames, six to a row.
+async function cut(raw) {
   const { data, info } = await sharp(raw).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const W = info.width, H = info.height, m = matte(data, W, H), cs = cells(m.rgba, W, H);
-  const notes = cs.notes.filter(n => !/^pose 9 is in/.test(n));       // a fallen fighter and the sword beside them are two pieces, as they should be
-  if (cs.cells.slice(0, 5).some(c => !c)) throw new Error(`${notes.join('; ') || 'no figures found'} (background ${Math.round(m.bgShare * 100)}%)`);
-  const poses = cs.cells.map(c => c ? lift(m.rgba, W, cs.label, c) : null);
-  const animal = !!D.amb && AMBIENT[D.amb].kind === 'animal', upright = D.h >= D.w * 1.1 && !animal;   // people stand on their feet; beasts and floating things are centred on their bulk
-  const pl = plan(poses, D, { upright, lying: poseKind(id) === 'fighter' ? [8] : [] });
-  const layers = [];
-  for (let k = 0; k < 9; k++) {
-    const p = poses[k] || poses[0], at = pl.at[k] || pl.at[0];           // a pose the painter skipped falls back to standing
-    const input = await sharp(Buffer.from(p.buf.buffer), { raw: { width: p.w, height: p.h, channels: 4 } }).resize(at.w, at.h, { kernel: 'lanczos3', fit: 'fill' }).png().toBuffer();
-    layers.push({ input, left: (k % 3) * pl.fw + Math.max(0, Math.min(pl.fw - at.w, at.dx)), top: Math.floor(k / 3) * pl.fh + Math.max(0, at.dy) });
+  return { poses: cs.cells.map(c => (c ? lift(m.rgba, W, cs.label, c) : null)), notes: cs.notes, bg: m.bgShare };
+}
+async function importPoses(raw, id, manifest, raw2 = null) {
+  const a = manifest.assets.find(x => x.id === id), D = DESIGN[id];
+  if (!a || !D || a.type !== 'sprite') throw new Error(`"${id}" is not a sprite in assets/manifest.json`);
+  const one = await cut(raw), notes = one.notes.filter(n => !/^pose 9 is in/.test(n));   // a fallen fighter and the sword beside them are two pieces, as they should be
+  if (one.poses.slice(0, 5).some(p => !p)) throw new Error(`${one.notes.join('; ') || 'no figures found'} (background ${Math.round(one.bg * 100)}%)`);
+  let poses = one.poses.map(p => p || one.poses[0]);                     // a pose the painter skipped falls back to standing
+  if (raw2) {
+    const two = await cut(raw2), j = join(one.poses, two.poses);
+    poses = j.poses;
+    if (j.note) notes.push(j.note); else notes.push(...two.notes.map(n => 'second sheet: ' + n));
   }
-  const sheet = await sharp({ create: { width: pl.fw * 3, height: pl.fh * 3, channels: 4, background: CLEAR } }).composite(layers).png().toBuffer();
-  Object.assign(a, { w: pl.fw, h: pl.fh, frames: 9, cols: 3, anchor: [0.5, +(pl.base / pl.fh).toFixed(4)], tall: pl.tall, scale: +((D.scale || 0.3) / pl.shrink).toFixed(4) });
+  const n = poses.length, cols = n > 9 ? 6 : 3;
+  const animal = !!D.amb && AMBIENT[D.amb].kind === 'animal', upright = D.h >= D.w * 1.1 && !animal;   // people stand on their feet; beasts and floating things are centred on their bulk
+  const pl = plan(poses.map(sized), D, { upright, lying: poseKind(id) === 'fighter' ? [8] : [] });
+  const layers = [];
+  for (let k = 0; k < n; k++) {
+    const p = poses[k], at = pl.at[k];
+    const input = await sharp(Buffer.from(p.buf.buffer, p.buf.byteOffset, p.buf.byteLength), { raw: { width: p.w, height: p.h, channels: 4 } }).resize(at.w, at.h, { kernel: 'lanczos3', fit: 'fill' }).png().toBuffer();
+    layers.push({ input, left: (k % cols) * pl.fw + Math.max(0, Math.min(pl.fw - at.w, at.dx)), top: Math.floor(k / cols) * pl.fh + Math.max(0, at.dy) });
+  }
+  const sheet = await sharp({ create: { width: pl.fw * cols, height: pl.fh * Math.ceil(n / cols), channels: 4, background: CLEAR } }).composite(layers).png().toBuffer();
+  Object.assign(a, { w: pl.fw, h: pl.fh, frames: n, cols, anchor: [0.5, +(pl.base / pl.fh).toFixed(4)], tall: pl.tall, scale: +((D.scale || 0.3) / pl.shrink).toFixed(4) });
   const size = await finish(a, sharp(sheet));
-  if (QC) await checker(sheet, pl.fw * 3, pl.fh * 3, path.join(QC, id + '.jpg'));
-  console.log(`posed ${id} -> ${a.file} (9 x ${pl.fw}x${pl.fh}, scale ${pl.scale.toFixed(2)}, ${Math.round(size / 1024)} KB)${notes.length ? '  NOTE: ' + notes.join('; ') : ''}`);
+  if (QC) await checker(sheet, pl.fw * cols, pl.fh * Math.ceil(n / cols), path.join(QC, id + '.jpg'));
+  console.log(`posed ${id} -> ${a.file} (${n} x ${pl.fw}x${pl.fh}, scale ${pl.scale.toFixed(2)}, ${Math.round(size / 1024)} KB)${notes.length ? '  NOTE: ' + notes.join('; ') : ''}`);
 }
 
 // ---- icon sheets: nine icons a picture on flat magenta, listed in tools/art-sheets.json, cut apart here ----
@@ -196,7 +208,8 @@ if (args[0] === '--all') {
     const full = path.join(dir, f), name = m[1];
     try {
       if (SHEETS[name]) await importSheet(full, name, SHEETS[name], manifest);
-      else if (name.startsWith('poses.')) await importPoses(full, name.slice(6), manifest);
+      else if (name.startsWith('poses2.')) continue;                               // taken together with its first sheet
+      else if (name.startsWith('poses.')) { const second = names.find(x => x.startsWith('poses2.' + name.slice(6) + '.') && /\.(png|jpe?g|webp)$/i.test(x)); await importPoses(full, name.slice(6), manifest, second ? path.join(dir, second) : null); }
       else if (posed.has(name)) { console.log(`skip ${f}: poses.${name} replaces it`); continue; }
       else await importOne(full, name, manifest);
       ok++;

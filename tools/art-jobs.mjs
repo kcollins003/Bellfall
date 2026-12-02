@@ -4,6 +4,7 @@
 //   node tools/art-jobs.mjs --page                 the prompt builder (templates from tools/art-style.mjs), once per tab
 //   node tools/art-jobs.mjs <id|prefix*> [...]     window.__bf.addSpecs([...]) for those assets, skipping finished ones
 //   node tools/art-jobs.mjs --sheets               window.__bf.addSheets([...]) for every icon sheet (tools/art-icons.mjs)
+//   node tools/art-jobs.mjs --poses2 [prefix*]     window.__bf.add([...]): the party's second pose sheets, each with its first sheet attached
 import fs from 'node:fs';
 import path from 'node:path';
 import * as S from './art-style.mjs';
@@ -35,6 +36,12 @@ if (args[0] === '--page') {
   B.addSheets = (list, FAM) => { for (const [id, fam, briefs] of list) B.q.push({ id, chat: null, prompt: 'Generate an image. ' + squash(T.sheet(briefs, FAM[fam])) }); return B.q.length; };
   return 'prompts ready';
 })()`);
+} else if (args[0] === '--poses2') {
+  // One conversation each, with the first sheet attached from the art folder (it must already be there as poses.<id>.png).
+  const pat = args[1] || 'pc.*', hit = a => (pat.endsWith('*') ? a.id.startsWith(pat.slice(0, -1)) : a.id === pat);
+  const jobs = manifest.filter(a => S.hasSecond(a) && hit(a) && (a.frames || 1) < 18).map(a => ({ id: 'poses2.' + a.id, chat: null, attachSaved: ['poses.' + a.id], prompt: S.poses2For(a) }));
+  console.log('window.__bf.add(' + JSON.stringify(jobs) + ')');
+  console.error(jobs.length + ' second sheets');
 } else if (args[0] === '--sheets') {
   const { sheets, BRIEF, FAMILY } = await import('./art-icons.mjs');
   const done = id => manifest.find(a => a.id === id)?.status === 'final';

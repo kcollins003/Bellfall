@@ -246,6 +246,7 @@ export function createGame(ui) {
     if (a.downed) { g.toast('Tonics cannot rouse the fallen.'); return false; }
     if (a.hp >= a.maxHp) { g.toast(`${a.name} is not hurt.`); return false; }
     removeItem(g.state, itemId);
+    if (g.anims[a.id]) g.anims[a.id].drinkT = now();
     const n = healActor(W(), a, a, rollDice(W().rng, it.heal));
     g.addLog(`${a.name} drinks ${it.name}: +${n} health.`, 'good');
     if (W().inCombat) a.readyAt = Math.max(a.readyAt, W().tick + Math.round(ROUND_TICKS * 0.6));
@@ -292,6 +293,7 @@ export function createGame(ui) {
     g.pending = null;
     if (d > 110) return;
     for (const a of partyActors()) if (a.intent && a.intent.type === 'move') { a.intent = null; a.path = null; a.manual = false; }
+    if (p.kind === 'container' && g.anims[lead.id]) { g.anims[lead.id].kneelT = now(); lead.facing = p.target.x >= lead.x ? 1 : -1; }   // down on one knee to it
     if (p.kind === 'talk' || p.kind === 'npc' || p.kind === 'interactable') { g.talkRef = p.target; if (p.kind === 'interactable') p.target.shakeT = now(); g.talk(p.dialogue || p.ref.dialogue); }
     else if (p.kind === 'container') g.openContainer(p.ref);
   }

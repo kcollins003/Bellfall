@@ -1,7 +1,8 @@
 // Cutting painted pose sheets apart (tools/pose-cut.mjs). Pure pixel work: no image library needed. Run with: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matte, cells, lift, plan, isBg } from '../tools/pose-cut.mjs';
+import { matte, cells, lift, plan, isBg, join, sized, SECOND_FALLBACK } from '../tools/pose-cut.mjs';
+import { POSE, FULL } from '../src/data/poses.js';
 
 /** A 3x3 sheet on magenta: in each cell a dark-rimmed coloured figure, soft-edged the way a painter leaves it. */
 function sheet(W, H, draw) {
@@ -80,4 +81,35 @@ test('one scale, one frame size, feet on one line', () => {
 test('a pose the painter left out is reported, not guessed at', () => {
   const cs = (m => cells(m.rgba, W, H))(matte(sheet(W, H, box => { for (let k = 0; k < 8; k++) box((k % 3) * C + 70, Math.floor(k / 3) * C + 30, 60, 150, [90, 120, 80]); }), W, H));
   assert.equal(cs.cells[8], null); assert.ok(cs.notes.some(n => /pose 9 is missing/.test(n)));
+});
+
+test('a second sheet painted at another size joins the first: eighteen poses, one scale, one baseline', () => {
+  const liftAll = (w, h, draw) => { const m = matte(sheet(w, h, draw), w, h), cs = cells(m.rgba, w, h); return cs.cells.map(c => (c ? lift(m.rgba, w, cs.label, c) : null)); };
+  const first = liftAll(W, H, figures);
+  // the second sheet: a bigger picture, figures a quarter taller, the kneeling pose (8th) short and wide, the drinking pose (7th) left out
+  const W2 = 750, C2 = 250, second = liftAll(W2, W2, box => {
+    for (let k = 0; k < 9; k++) {
+      const cx = (k % 3) * C2 + C2 / 2, by = Math.floor(k / 3) * C2 + C2 - 25;
+      if (k === 6) continue;
+      if (k === 7) box(cx - 50, by - 110, 100, 110, [200, 160, 60]); else box(cx - 36, by - 188, 72, 188, [200, 160, 60]);
+    }
+  });
+  const j = join(first, second);
+  assert.equal(j.poses.length, FULL, j.note);
+  assert.ok(Math.abs(j.k - 0.8) < 0.02, 'the second sheet is brought down to the first: ' + j.k);
+  assert.equal(j.poses[POSE.drink], j.poses[SECOND_FALLBACK[POSE.drink - 9]], 'a pose left out is stood in for by a first-sheet pose');
+  const D = { w: 96, h: 128 }, pl = plan(j.poses.map(sized), D, { lying: [8] });
+  const tall = k => pl.at[k].h, feet = k => pl.at[k].dy + pl.at[k].h;
+  for (const k of [POSE.back, POSE.backWalk, POSE.backWalk + 3, POSE.flinch, POSE.guard]) {
+    assert.ok(Math.abs(tall(k) - tall(POSE.idle)) <= 2, `pose ${k} stands ${tall(k)} tall, the first sheet's ${tall(POSE.idle)}`);
+    assert.equal(feet(k), pl.base, `pose ${k} stands on the baseline`);
+  }
+  assert.ok(tall(POSE.kneel) < tall(POSE.idle) * 0.7 && feet(POSE.kneel) === pl.base, 'kneeling is lower, on the same ground');
+  for (const a of pl.at) assert.ok(a.dx >= 0 && a.dx + a.w <= pl.fw && a.dy >= 0, 'every pose fits its frame');
+  // a second sheet with nothing usable in it leaves the sprite as it was
+  const none = join(first, new Array(9).fill(null));
+  assert.equal(none.poses.length, 9); assert.ok(none.note);
+  // and one painted at a wildly different size is refused, not squeezed
+  const tiny = liftAll(W, H, box => { for (let k = 0; k < 9; k++) box((k % 3) * C + 80, Math.floor(k / 3) * C + 110, 20, 50, [200, 160, 60]); });
+  assert.equal(join(first, tiny).poses.length, 9);
 });

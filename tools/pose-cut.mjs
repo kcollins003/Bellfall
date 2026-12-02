@@ -5,6 +5,7 @@
 //   matte()  magenta -> transparent, with the pink fringe taken out of the edge pixels
 //   cells()  which pixels belong to which of the nine poses (connected shapes, not a ruler: swords cross the gutters)
 //   plan()   one common scale and one frame size for the nine, feet on one baseline, bodies centred
+//   join()   a second sheet of the same character (seen from behind, and more actions) brought to the first one's size
 // Everything is plain arrays in, plain arrays out.
 
 /** Flat magenta itself. Anything only partly magenta (a soft edge, mist, a shadow painted on the sheet) is paint seen through it, and is un-mixed by matte(). */
@@ -140,3 +141,22 @@ export function plan(poses, design, o = {}) {
   const at = poses.map((p, k) => { if (!p) return null; const w = Math.max(1, Math.round(p.w * scale)), h = Math.max(1, Math.round(p.h * scale)), ax = (lying.has(k) || !upright ? p.midX : p.feetX) * scale; return { dx: Math.round(fw / 2 - ax), dy: Math.min(fh - h, base - h + (lying.has(k) ? Math.round(pad * shrink * 0.5) : 0)), w, h }; });
   return { scale, shrink, fw, fh, base, tall: Math.round(refH * scale / 0.9), at };
 }
+
+/** If the painter left a pose out of the second sheet, the first-sheet pose that stands in for it: back views fall back to front views, flinch and kneel to standing, drinking to the skill pose, guarding to the wind-up. */
+export const SECOND_FALLBACK = [0, 1, 2, 3, 4, 0, 7, 0, 5];
+/**
+ * Eighteen poses from two sheets of nine. Two sheets are rarely painted at quite the same size, so the second is
+ * measured against the first by standing height (poses 1-5 of each) and every one of its poses carries that factor as `k`.
+ *   first, second: nine lifted poses each (null where the painter left one out)
+ * Returns { poses, k, note }: eighteen poses, or the first nine and a note if the second sheet cannot be used.
+ */
+export function join(first, second) {
+  const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  const front = first.map(p => p || first[0]), backs = second.slice(0, 5).filter(Boolean);
+  if (backs.length < 3) return { poses: front, k: 1, note: 'second sheet has no usable back views: nine poses kept' };
+  const k = med(first.slice(0, 5).filter(Boolean).map(p => p.h)) / med(backs.map(p => p.h));
+  if (!(k > 0.6 && k < 1.7)) return { poses: front, k, note: `second sheet is painted at ${k.toFixed(2)}x the size of the first: nine poses kept` };
+  return { poses: front.concat(second.map((p, i) => (p ? { ...p, k } : front[SECOND_FALLBACK[i]]))), k, note: '' };
+}
+/** A lifted pose as plan() should see it: at its own sheet's scale factor. */
+export const sized = p => (p ? { w: p.w * (p.k || 1), h: p.h * (p.k || 1), midX: p.midX * (p.k || 1), feetX: p.feetX * (p.k || 1) } : null);

@@ -16,6 +16,9 @@ export const POSES = {
   creature: ['about to strike: drawn back, coiled', 'striking: lunging forward at full reach', 'its special attack: reared up, at its most threatening', 'defeated: collapsed on the ground'],
   animal: ['sitting', 'lying curled up asleep', 'startled, leaping back', 'head down, eating from the ground'],
 };
+/** A second sheet, for the party only: the same person from behind, then four more things a fighter does. Frames 9-17 in src/data/poses.js. */
+export const POSES2 = ['standing, seen from behind: back to the viewer, turned slightly to the right', 'walking away from the viewer, seen from behind, left foot forward', 'walking away, seen from behind, feet passing under the body', 'walking away, seen from behind, right foot forward', 'walking away, seen from behind, feet passing again',
+  'seen from the front: flinching from a blow, shoulders hunched, head turned aside', 'seen from the front: drinking from a small glass flask, head tilted back', 'seen from the front: kneeling on one knee, reaching down to the ground with one hand', 'seen from the front: braced on guard, weapon and free arm raised to block'];
 const WALK = { person: ['standing idle', 'walking, left foot forward', 'walking, feet passing under the body', 'walking, right foot forward', 'walking, feet passing again'], beast: ['standing', 'walking, first step', 'walking, legs passing under the body', 'walking, second step', 'walking, legs passing again'] };
 const few = n => (n < 9 ? ` There are only ${n}: fill the first ${n} cells in reading order and leave the remaining ${9 - n === 1 ? 'cell' : 9 - n + ' cells'} as empty magenta.` : '');
 const numbered = a => a.map((b, i) => `(${i + 1}) ${b}`).join('; ');
@@ -25,6 +28,8 @@ export const T = {
     const beast = kind === 'animal' || kind === 'creature', list = [...(beast ? WALK.beast : WALK.person), ...POSES[kind]];
     return `${d} ${BASE}${CAM}. A sprite sheet for a game: nine poses of this one ${kind === 'animal' ? 'animal' : kind === 'creature' ? 'creature' : 'person'} in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, ${kind === 'animal' ? 'seen from the side and slightly from above, facing right' : 'facing the viewer and turned slightly to the right'}, with the same lighting, the same ${kind === 'animal' ? 'markings' : 'clothes and gear'}, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: ${list.map((p, i) => `(${i + 1}) ${p}`).join('; ')}. No ground, no cast shadows, no text, no numbers, no labels.`;
   },
+  // the second sheet of a party member: sent with the first sheet attached, so the painter matches it instead of inventing the person again
+  poses2: d => `The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. ${d} ${BASE}${CAM}. A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: ${numbered(POSES2)}. No ground, no cast shadows, no text, no numbers, no labels.`,
   sprite: (d, w, h) => `${d} ${BASE}${CAM}${END} One full-body figure, facing the viewer and turned slightly to the right, standing, feet near the bottom edge, whole figure in frame with a little margin. Thin dark rim around the silhouette so it reads on any ground. ${ALPHA} No ground, no cast shadow. Square image; it will be trimmed and scaled to ${w}x${h}.`,
   portrait: d => `${d} ${BASE}${END} Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.`,
   prop: (d, w, h) => `Game prop: ${d}. ${BASE}${CAM}${END} A single object seen from that three-quarter top-down angle, centred, whole object in frame with a little margin, thin dark rim around the silhouette. ${ALPHA} No ground, no cast shadow. Square image; it will be trimmed and scaled to ${w}x${h}.`,
@@ -71,5 +76,9 @@ export function request(a) {
 export const sheetKind = a => (a.id.startsWith('pc.') ? 'fighter' : a.id.startsWith('en.') ? 'creature' : /^amb\.(dog|hen|cat|heron)$/.test(a.id) ? 'animal' : /^npc\.(king|corrin|brand)$/.test(a.id) ? 'parley' : 'folk');
 /** The request for a sprite's nine-pose sheet (saved as poses.<id>.png). Later sheets in a character's conversation start with SAME or SAME_GEAR. */
 export const posesFor = a => 'Generate an image. ' + T.poses(clean(a.desc), sheetKind(a)).replace(/\s+/g, ' ').trim();
+/** Who gets a second sheet (back views, flinch, drink, kneel, guard): the party, who are on screen the whole game. */
+export const hasSecond = a => a.type === 'sprite' && a.id.startsWith('pc.');
+/** The request for a party sprite's second sheet (saved as poses2.<id>.png), sent in a fresh conversation with poses.<id>.png attached. */
+export const poses2For = a => 'Generate an image. ' + T.poses2(clean(a.desc)).replace(/\s+/g, ' ').trim();
 /** The full prompt for one asset as it is sent (first picture in its conversation). */
 export const promptFor = a => { const r = request(a); return r ? 'Generate an image. ' + T[r.kind](r.d, a.w, a.h, r.seam).replace(/\s+/g, ' ').trim() : null; };
