@@ -1,5 +1,13 @@
 # ROADMAP
 
+## Done (v0.6, after the first real playthrough)
+All final art imported (332 paintings; the party with 18 poses). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
+
+## Next
+- 32 back-view sheets still to paint (ChatGPT's allowance), the hound's to repaint.
+- Brinemoor's palisade is in the walk grid but not in the painting: paint it in or open the edges.
+- A wider audit of feel: pacing of the first hour, loot and level-up feedback, the journal, sound mix on a phone speaker.
+
 ## Done (v0.5, sound, motion and a living world)
 Sound and music (synthesized: 45 effects, footsteps by terrain, a generated score per area with a combat layer, ambience, volume settings). Painted-pose animation (walk cycles, wind-up, strike, skill and down poses for the party and every enemy; talk, startled, busy and bow for townsfolk; the party have nine more poses: they turn their backs walking up the screen, flinch, drink, kneel at a chest and stand on guard), with arrows and thrown notes in flight, strokes of light on a hit, and a jolt on a heavy blow. A living world: named people pace and turn to face you, seven extras walk rounds and remark on the day, a dog, hens, a cat and herons react to you, birds lift off, frogs plop, rats bolt, mist and motes drift, water glints, fires flicker, feet leave rings in the shallows, gates grind open. The art pipeline to match: nine-pose character sheets cut apart by shape, icon sheets, WebP output, a contact sheet for checking.
 
