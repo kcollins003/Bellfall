@@ -8,6 +8,7 @@ export const POSE = {
   // A second sheet, for sprites that have one (the party): the same person seen from behind, and four more things to do.
   back: 9, backWalk: 10,                   // 9 standing with their back to us, 10-13 walking away
   flinch: 14, drink: 15, kneel: 16, guard: 17,
+  threat: 15, stagger: 16,                 // what a creature's second sheet holds where the party's has drinking and kneeling
 };
 /** A sprite with both sheets has this many poses; with one, nine. */
 export const FULL = 18;

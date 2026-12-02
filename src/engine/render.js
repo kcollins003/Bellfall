@@ -252,8 +252,9 @@ export function createRenderer(canvas) {
       const acting = now - (an.strikeT || 0) < 260 || !!a.cast || now - (an.skillT || 0) < 420;
       if (acting || dead || a.downed) an.back = false;
       if (dead || a.downed) frame = POSE.down;
+      else if (full && a.statuses.some(st => STATUSES[st.id] && STATUSES[st.id].noAct)) { frame = POSE.kneel; an.back = false; }   // stunned or lulled: down on one knee (a creature's sixteenth pose is its stagger)
       else if (now - (an.strikeT || 0) < 260) frame = POSE.strike;
-      else if (a.cast) frame = isBlow(a.cast.ability) ? POSE.windup : POSE.skill;
+      else if (a.cast) frame = isBlow(a.cast.ability) ? POSE.windup : full && a.team === 'enemy' && ABILITIES[a.cast.ability] && ABILITIES[a.cast.ability].telegraph ? POSE.threat : POSE.skill;   // a creature's fifteenth pose is its threat, shown while it gathers a telegraphed attack
       else if (now - (an.skillT || 0) < 420) frame = POSE.skill;
       else if (full && now - (an.drinkT || 0) < 750) { frame = POSE.drink; an.back = false; }
       else if (full && now - (an.kneelT || 0) < 650) { frame = POSE.kneel; an.back = false; }

@@ -24,6 +24,18 @@ Read this first if you pick the art pass up in a new session. Delete it when the
   from the browser tab into this workspace that does not go through him (checked: artifact pages cannot receive from
   another site's tab, and image data cannot come back through tool results).
 
+## State at 05:20 PT, 2 Dec
+
+- **Imported and live.** The folder was linked at 04:26 (the app refused "Add folder" while a scheduled task was pending on
+  the chat). All 332 paintings are in the game; originals are staged from the Mac with `device_stage_files` into
+  `/mnt/user-data/uploads/Bellfall-art/` and copied to `art/raw2/` (ignored by git).
+- **Second sheets:** all 30 party sprites, plus 8 others imported (deserter, goodwife, reeve, wenna, hobb, pell, carrow,
+  ansel). `poses2.en.hound` is in the folder but NOT imported: its fur is paler than the first sheet. Repaint it.
+- **ChatGPT's image allowance ran out at 04:27** ("try again at 11:14 PM"). 32 second sheets are still to paint: dallow, oon
+  and the 30 left in `window.__bf.q` (the worker is paused; `window.__bf.resume()` after 23:14, or rebuild the list with
+  `node tools/art-jobs.mjs --poses2`). Then stage `poses.<id>.png` + `poses2.<id>.png` for those ids into a fresh folder and
+  import; nothing else needs doing.
+
 ## What was asked for (user, verbatim intent)
 
 1. Real downloads into a folder, never screenshots.

@@ -813,7 +813,7 @@
    "desc": "Portrait of Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9435
@@ -827,7 +827,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Reeve Aldith: a stern silver-haired town reeve in a dark red wool coat with a chain of office.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -846,7 +846,7 @@
    "desc": "Portrait of Reeve Aldith: a stern silver-haired town reeve in a dark red wool coat with a chain of office."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -860,7 +860,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -879,21 +879,21 @@
    "desc": "Portrait of Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9406
+    0.9414
    ],
    "status": "final",
    "id": "npc.hobb",
    "type": "sprite",
    "file": "assets/sprites/npc_hobb.webp",
    "w": 296,
-   "h": 320,
+   "h": 324,
    "scale": 0.3,
    "priority": 2,
    "desc": "Hobb: a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -912,7 +912,7 @@
    "desc": "Portrait of Hobb: a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9428
@@ -926,7 +926,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Dunmore Pell: a flour-dusted miller with a thin moustache and a too-ready smile.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -945,7 +945,7 @@
    "desc": "Portrait of Dunmore Pell: a flour-dusted miller with a thin moustache and a too-ready smile."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -959,7 +959,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Widow Carrow: a sharp-eyed widow in black, basket on her arm.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -978,7 +978,7 @@
    "desc": "Portrait of Widow Carrow: a sharp-eyed widow in black, basket on her arm."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9421
@@ -992,7 +992,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Old Ansel: a ruined old ferryman in an oilskin, staring at the water.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1419,7 +1419,7 @@
    "tall": 155
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9454
@@ -1433,7 +1433,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a deserter gate-guard in rusted ring-mail and a torn brick-red tabard, notched sword and a weighted net",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1905,7 +1905,7 @@
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1919,7 +1919,7 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A Brinemoor townswoman: a brisk woman in her forties in a moss-green wool dress, white coif and apron, a bundle of cut reeds under one arm.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {

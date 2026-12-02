@@ -116,7 +116,8 @@ async function importPoses(raw, id, manifest, raw2 = null) {
   if (raw2) {
     const two = await cut(raw2), j = join(one.poses, two.poses);
     poses = j.poses;
-    if (j.note) notes.push(j.note); else notes.push(...two.notes.map(n => 'second sheet: ' + n));
+    const backsOnly = poseKind(id) !== 'fighter' && two.poses.slice(0, 5).every(Boolean) && !two.poses.slice(5).some(Boolean);   // townsfolk are painted from behind and nothing more
+    if (j.note) notes.push(j.note); else if (!backsOnly) notes.push(...two.notes.map(n => 'second sheet: ' + n));
   }
   const n = poses.length, cols = n > 9 ? 6 : 3;
   const animal = !!D.amb && AMBIENT[D.amb].kind === 'animal', upright = D.h >= D.w * 1.1 && !animal;   // people stand on their feet; beasts and floating things are centred on their bulk
