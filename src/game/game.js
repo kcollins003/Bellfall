@@ -402,7 +402,14 @@ export function createGame(ui) {
         case 'heal': if (e.amount > 0) { float(a, '+' + e.amount, '#7dff8a'); burst(a.x, a.y, '#7dff8a', 5); g.addLog(`${src.name} heals ${a.name} for ${e.amount}.`, 'good'); } break;
         case 'status': g.addLog(`  ${a.name} is ${STATUSES[e.status].name}.`, STATUSES[e.status].bad === (a.team === 'party') ? 'bad' : 'good'); float(a, STATUSES[e.status].name, STATUSES[e.status].bad ? '#ffb38a' : '#a8e6ff', 11); break;
         case 'interrupt': g.addLog(`${a.name}'s ${abilityOf(e.ability).name} is broken!`, 'good'); float(a, 'Interrupted!', '#ffe14d', 14); break;
-        case 'ability': { const an = g.anims[e.src]; if (an) an[isBlow(e.ability) ? 'strikeT' : 'skillT'] = now(); g.addLog(`${src.name} uses ${abilityOf(e.ability).name}.`, src.team === 'party' ? 'hit' : 'warn'); break; }
+        case 'ability': { const an = g.anims[e.src]; if (an) an[isBlow(e.ability) ? 'strikeT' : 'skillT'] = now();
+          if (src && isVisible(g.rt, src.x, src.y)) {                       // each kind of skill leaves its own mark where it was used
+            const kind = abilitySound(e.ability), t0 = now();
+            if (kind === 'bell') for (let i = 0; i < 2; i++) g.rings.push({ x: src.x, y: src.y - 34, r: 46 + i * 22, color: '#ffd98a', t: t0 + i * 130, life: 520 });
+            else if (kind === 'light' || kind === 'heal') for (let i = 0; i < 9; i++) g.particles.push({ x: src.x + (Math.random() - 0.5) * 26, y: src.y + 14, vx: (Math.random() - 0.5) * 10, vy: -50 - Math.random() * 40, r: 2 + Math.random() * 2, color: '#fff3c4', t: t0 + i * 25, life: 620 });
+            else if (kind === 'heavy') g.life.puff(src.x, src.y + 4, '190,170,130', 7);
+            else if (kind === 'hush') g.rings.push({ x: src.x, y: src.y - 30, r: 54, color: '#b09cff', t: t0, life: 480 });
+          } g.addLog(`${src.name} uses ${abilityOf(e.ability).name}.`, src.team === 'party' ? 'hit' : 'warn'); break; }
         case 'area': g.rings.push({ x: e.x, y: e.y, r: e.r, color: e.side === 'allies' ? '#7dff8a' : src.team === 'enemy' ? '#ff5a3c' : '#9fd0ff', t: now(), life: 450 }); break;
         case 'death': g.addLog(`${a.name} is destroyed.`, 'good'); burst(a.x, a.y, '#888', 12); break;
         case 'down': g.addLog(`${a.name} is down!`, 'bad'); g.toast(`${a.name} is down!`, 'bad'); if (ap.down) g.togglePause(true); if (g.sel.includes(a.id)) { g.sel = g.sel.filter(id => id !== a.id); if (!g.sel.length) g.sel = g.state.party.filter(id => !w.byId[id].downed).slice(0, 1); } ui.hudDirty(); break;

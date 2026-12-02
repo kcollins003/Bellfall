@@ -303,6 +303,12 @@ export function createLife(g) {
       const f = 0.75 + 0.14 * Math.sin(t * 6.3 + l.ph) + 0.11 * Math.sin(t * 17.1 + l.ph * 2.3);
       blob(ctx, '255,190,110', l.x, l.y, l.r * (0.95 + f * 0.1), 0.26 * f);
     }
+    for (const c of rt.containers) {                                       // something unopened catches the light now and then
+      if (g.state.opened[c.id] || !entityVisible(g.state, c) || !onScreen(c.x, c.y, v) || !isVisible(rt, c.x, c.y)) continue;
+      const k = mod(t * 0.42 + hash(hashSeed(c.id)), 1); if (k > 0.16) continue;
+      const q = Math.sin(k / 0.16 * Math.PI), x = c.x + 7, y = c.y - 20, r = 2 + q * 6;
+      blob(ctx, '255,244,200', x, y, 4 + q * 5, 0.6 * q); ctx.globalAlpha = 0.9 * q; ctx.strokeStyle = '#fff8e0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - r, y); ctx.lineTo(x + r, y); ctx.moveTo(x, y - r); ctx.lineTo(x, y + r); ctx.stroke();
+    }
     ctx.globalCompositeOperation = 'source-over';
     for (const c of S.smoke) {                                             // chimney smoke, leaning with the wind
       if (!onScreen(c.x, c.y, v, 120)) continue;

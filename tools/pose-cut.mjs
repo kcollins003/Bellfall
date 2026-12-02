@@ -7,47 +7,59 @@
 //   plan()   one common scale and one frame size for the nine, feet on one baseline, bodies centred
 // Everything is plain arrays in, plain arrays out.
 
-/** Flat magenta, or its darker shade where the painter put a shadow under a foot. */
-export const isBg = (d, i) => {
-  const r = d[i], g = d[i + 1], b = d[i + 2];
-  return (r > 150 && b > 150 && g < 110 && Math.abs(r - b) < 80) || (r > 100 && b > 100 && g < 0.3 * Math.min(r, b) && Math.abs(r - b) < 50);
-};
+/** Flat magenta itself. Anything only partly magenta (a soft edge, mist, a shadow painted on the sheet) is paint seen through it, and is un-mixed by matte(). */
+export const isBg = (d, i) => d[i] > 200 && d[i + 2] > 200 && d[i + 1] < 80 && Math.abs(d[i] - d[i + 2]) < 60;
 
-/** Returns a new RGBA buffer: background alpha 0, and edge pixels un-mixed from the magenta they were blended with. */
+/**
+ * Returns a new RGBA buffer: background alpha 0, and paint un-mixed from the magenta it was blended with.
+ * Two things are taken out. At the very edge (two pixels), each pixel is compared with the paint just inside it, which
+ * handles any colour of clothing. Further in (fifteen pixels), anything that still reads as strongly pink is treated as
+ * something neutral seen through magenta, which is what smoke, mist, torn cloth and ghosts are on a magenta sheet: the
+ * pink comes out and the pixel becomes as see-through as it was painted. Purples the painter meant (a violet scarf) are
+ * far weaker than that and are left alone.
+ */
 export function matte(src, W, H) {
-  const N = W * H, out = new Uint8ClampedArray(src.length), bg = new Uint8Array(N);
+  const N = W * H, out = new Uint8ClampedArray(src.length), bg = new Uint8Array(N), D = new Uint16Array(N);
   let nbg = 0;
-  for (let i = 0; i < N; i++) if (isBg(src, i * 4)) { bg[i] = 1; nbg++; }
-  // near[i] = 1 or 2 if a background pixel lies within that many pixels
-  const near = new Uint8Array(N);
-  for (let pass = 1; pass <= 2; pass++) {
-    const from = pass === 1 ? bg : near, mark = [];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const i = y * W + x; if (bg[i] || near[i]) continue;
-      let hit = false;
-      for (let dy = -1; dy <= 1 && !hit; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (pass === 1 ? bg[j] : near[j] === 1) { hit = true; break; } }
-      if (hit) mark.push(i);
-    }
-    for (const i of mark) near[i] = pass;
-    void from;
+  for (let i = 0; i < N; i++) if (isBg(src, i * 4)) { bg[i] = 1; nbg++; } else D[i] = 60000;
+  // distance to the nearest background pixel in thirds of a pixel (3-4 chamfer, two sweeps)
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    let d = D[i]; if (!d) continue;
+    if (x > 0) d = Math.min(d, D[i - 1] + 3);
+    if (y > 0) { d = Math.min(d, D[i - W] + 3); if (x > 0) d = Math.min(d, D[i - W - 1] + 4); if (x < W - 1) d = Math.min(d, D[i - W + 1] + 4); }
+    D[i] = d;
   }
-  const M = [255, 0, 255];
+  for (let y = H - 1, i = N - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--, i--) {
+    let d = D[i]; if (!d) continue;
+    if (x < W - 1) d = Math.min(d, D[i + 1] + 3);
+    if (y < H - 1) { d = Math.min(d, D[i + W] + 3); if (x < W - 1) d = Math.min(d, D[i + W + 1] + 4); if (x > 0) d = Math.min(d, D[i + W - 1] + 4); }
+    D[i] = d;
+  }
+  const EDGE = 6, ZONE = 45, M = [255, 0, 255];                 // two pixels, fifteen pixels
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, o = i * 4;
     if (bg[i]) continue;                                        // stays 0,0,0,0
-    let r = src[o], g = src[o + 1], b = src[o + 2], a = 255;
-    if (near[i]) {
+    let r = src[o], g = src[o + 1], b = src[o + 2], a = 1;
+    if (D[i] <= EDGE) {
       // the colour just inside the edge, to tell paint from pink
       let fr = 0, fg = 0, fb = 0, n = 0;
-      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (bg[j] || near[j]) continue; fr += src[j * 4]; fg += src[j * 4 + 1]; fb += src[j * 4 + 2]; n++; }
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (D[j] <= EDGE) continue; fr += src[j * 4]; fg += src[j * 4 + 1]; fb += src[j * 4 + 2]; n++; }
       if (n >= 3) { fr /= n; fg /= n; fb /= n; } else { fr = 45; fg = 38; fb = 40; }   // a thin thing (a blade tip, a bowstring): assume the dark rim
       const vr = M[0] - fr, vg = M[1] - fg, vb = M[2] - fb, vv = vr * vr + vg * vg + vb * vb || 1;
       let t = ((r - fr) * vr + (g - fg) * vg + (b - fb) * vb) / vv;
       t = Math.max(0, Math.min(1, t)); if (t < 0.06) t = 0;
-      if (t > 0.92) { continue; }
-      if (t > 0) { const k = 1 - t; r = (r - t * M[0]) / k; g = (g - t * M[1]) / k; b = (b - t * M[2]) / k; a = Math.round(255 * k); }
+      if (t > 0.92) continue;
+      if (t > 0) { const k = 1 - t; r = (r - t * M[0]) / k; g = (g - t * M[1]) / k; b = (b - t * M[2]) / k; a = k; }
     }
-    out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = a;
+    if (D[i] <= ZONE) {
+      const pink = Math.min(r, b) - g;                          // how much magenta a neutral colour would have had to take on to look like this
+      if (pink > 30) {
+        const w = Math.min(1, (pink - 30) / 40), fade = D[i] <= 24 ? 1 : 1 - (D[i] - 24) / (ZONE - 24), t = Math.min(0.97, pink / 255 * w * w * (3 - 2 * w) * fade);
+        if (t > 0.02) { const k = 1 - t; r = (r - t * 255) / k; g = g / k; b = (b - t * 255) / k; a *= k; }
+      }
+    }
+    if (a < 0.05) continue;
+    out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = Math.round(255 * a);
   }
   return { rgba: out, bgShare: nbg / N };
 }

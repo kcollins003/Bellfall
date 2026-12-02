@@ -31,8 +31,28 @@ test('magenta goes, paint stays, and the pink fringe is taken out of the edge', 
     const o = (y * W + x) * 4; if (m.rgba[o + 3] < 30) continue;
     assert.ok(!(m.rgba[o] > 120 && m.rgba[o + 2] > 120 && m.rgba[o + 1] < 60), `pink left at ${x},${y}: ${[...m.rgba.slice(o, o + 4)]}`);
   }
-  assert.ok(isBg([170, 0, 170, 255], 0), 'a shadow painted on the magenta is still background');
+  assert.ok(isBg([250, 8, 246, 255], 0), 'magenta with a little noise in it is background');
   assert.ok(!isBg([122, 94, 168, 255], 0), 'a violet scarf is not');
+});
+
+test('smoke and torn cloth painted over magenta come out see-through, not pink', () => {
+  // a dark figure with a wide soft skirt of mist: each ring further out is more magenta showing through neutral grey
+  const src = sheet(W, H, box => box(70, 40, 60, 120, [70, 68, 72]));
+  const mix = (x, y, t) => { const o = (y * W + x) * 4; src[o] = 70 * (1 - t) + 255 * t; src[o + 1] = 68 * (1 - t); src[o + 2] = 72 * (1 - t) + 255 * t; };
+  for (let y = 60; y < 140; y++) for (let k = 1; k <= 8; k++) mix(130 + k, y, k / 12);          // t from 0.08 to 0.67, eight pixels wide
+  const m = matte(src, W, H);
+  for (const k of [3, 5, 7]) {
+    const o = (100 * W + 130 + k) * 4, [r, g, b, a] = m.rgba.slice(o, o + 4), t = k / 12;
+    assert.ok(Math.abs(a / 255 - (1 - t)) < 0.2, `mist ${k} px out should be about ${Math.round((1 - t) * 100)}% solid, is ${Math.round(a / 2.55)}%`);
+    assert.ok(Math.min(r, b) - g < 28, `mist ${k} px out still reads pink: ${[r, g, b, a]}`);
+  }
+  // a shadow the painter put on the sheet (darker magenta) comes out as a faint dark stain, not a pink one
+  const sh = sheet(W, H, box => box(70, 40, 60, 120, [70, 68, 72])); for (let y = 162; y < 170; y++) for (let x = 80; x < 120; x++) { const o = (y * W + x) * 4; sh[o] = 170; sh[o + 1] = 0; sh[o + 2] = 170; }
+  const ms = matte(sh, W, H), so = (165 * W + 100) * 4;
+  assert.ok(ms.rgba[so + 3] < 110 && ms.rgba[so] < 40 && ms.rgba[so + 2] < 40, `a painted shadow should be dark and mostly clear: ${[...ms.rgba.slice(so, so + 4)]}`);
+  // a violet scarf at the very edge of a figure keeps its colour
+  const v = sheet(W, H, box => box(70, 40, 60, 120, [122, 94, 168])), mv = matte(v, W, H), o = (100 * W + 76) * 4;
+  assert.ok(mv.rgba[o + 3] > 215 && mv.rgba[o + 2] - mv.rgba[o + 1] > 50, `violet near an edge was washed out: ${[...mv.rgba.slice(o, o + 4)]}`);
 });
 
 test('nine poses are found by shape, each keeps its loose pieces, and a neighbour\'s blade stays out', () => {
