@@ -155,5 +155,30 @@
   B.unsheet = () => document.getElementById('__bf_sheet')?.remove();
 
   clearInterval(B.iv); B.iv = setInterval(() => { try { B.tick(); } catch (e) { halt('tick error ' + e.message); } }, 1500);
+  // Keep the clock running when nobody is looking. Once the screen sleeps or the window is covered, Chrome wakes a
+  // hidden page's timers only once a minute, and every picture then takes four minutes instead of one (it cost this
+  // queue two hours before the saves were seen landing on the minute). Two things stop that: an open WebRTC data
+  // channel, which exempts the page (a loopback pair inside the page, no server, nothing leaves the machine), and a
+  // worker's clock, which is not throttled, ticking the queue as well.
+  B.keepAwake = async () => {
+    const out = [];
+    try {
+      if (!B.rtc) {
+        const a = new RTCPeerConnection(), b = new RTCPeerConnection();
+        a.onicecandidate = e => e.candidate && b.addIceCandidate(e.candidate).catch(() => {}); b.onicecandidate = e => e.candidate && a.addIceCandidate(e.candidate).catch(() => {});
+        const dc = a.createDataChannel('keep'); b.ondatachannel = e => { B.rtcIn = e.channel; };
+        const offer = await a.createOffer(); await a.setLocalDescription(offer); await b.setRemoteDescription(offer);
+        const ans = await b.createAnswer(); await b.setLocalDescription(ans); await a.setRemoteDescription(ans);
+        B.rtc = { a, b, dc }; await new Promise(r => { dc.onopen = r; setTimeout(r, 4000); });
+      }
+      out.push('data channel ' + B.rtc.dc.readyState);
+    } catch (e) { out.push('data channel failed: ' + e.message); }
+    try {
+      if (!B.wk) { B.wk = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)'], { type: 'text/javascript' }))); B.wk.onmessage = () => { try { B.tick(); } catch (e) { /* the page's own interval reports tick errors */ } }; }
+      out.push('worker clock on');
+    } catch (e) { out.push('worker clock failed: ' + e.message); }
+    return out.join(', ');
+  };
+  B.keepAwake();
   return 'worker ready: q=' + B.q.length + ' done=' + B.done.length + ' dir=' + (B.dir ? B.dir.name : 'NOT SET');
 })()

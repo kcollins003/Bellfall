@@ -127,3 +127,10 @@ test('every ending combination produces an epilogue', () => {
     for (const fin of ['compact', 'rite', 'seat']) { s.finale = fin; run(s, 'join:veyra'); const f = finale(s); assert.ok(f.length >= 6, fin); for (const sl of f) assert.ok(sl.text.trim().length > 40, fin + ':' + sl.title); }
   }
 });
+
+test('every picture a story slide names exists', () => {
+  const src = fs.readFileSync(new URL('../src/data/endings.js', import.meta.url), 'utf8'), ids = new Set(JSON.parse(fs.readFileSync(new URL('../assets/manifest.json', import.meta.url))).assets.map(a => a.id));
+  const named = [...src.matchAll(/art: '([^']+)'/g)].map(m => m[1]);
+  assert.ok(named.length >= 12, 'slides should name their pictures');
+  for (const id of named) assert.ok(ids.has(id), `a slide names the picture "${id}", which is not in the manifest`);
+});

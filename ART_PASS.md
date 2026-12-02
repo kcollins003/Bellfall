@@ -38,7 +38,11 @@ Read this first if you pick the art pass up in a new session. Delete it when the
   the same bytes twice (a re-mounted old picture has a new blob address).
 - ChatGPT often ends its turn and delivers the picture up to a few minutes later. Wait; retry once; then move on.
 - A pose sheet takes 60-120 s, sometimes 300 s. No hard image cap was hit in the first 35 pictures.
-- The tab must stay visible in its window or Chrome throttles its timers. Do not open other tabs over it.
+- **The big one: a hidden tab's timers.** Once the Mac's screen slept, Chrome woke the page's timers once a minute, so
+  each picture took about four minutes instead of one; the tell was saves landing on the same second of every minute.
+  Holding a Web Lock did nothing. An open loopback WebRTC data channel inside the page plus a worker-driven tick fixed it
+  at once (ten pictures in the next seven minutes). `B.keepAwake()` in `tools/art-worker.js` now does both on start.
+  Still do not open other tabs over the ChatGPT tab.
 
 - When ChatGPT slowed to 3-5 minutes a picture (about 40 pictures in), the queue was cut from 131 to 91 by painting several
   of a kind in one picture: 18 talk-only portraits as two sheets of nine, 21 props as three sheets of seven, the three

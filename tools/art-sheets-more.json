@@ -4,5 +4,7 @@
  "sheet.prop.1": ["prop.gate", "prop.barricade", "prop.reeds", "prop.door", "prop.vaultdoor", "prop.chest", "prop.crate"],
  "sheet.prop.2": ["prop.stump", "prop.midden", "prop.bowl", "prop.bellrope", "prop.hatch", "prop.reedmark", "prop.shrine"],
  "sheet.prop.3": ["prop.sign", "prop.gibbet", "prop.lock", "prop.flue", "prop.plaque", "prop.hearth", "prop.post"],
+ "sheet.prop.4": ["prop.firering", "prop.skeps", "prop.boat", "prop.tuningstone"],
+ "sheet.slide.1": ["slide.ring", "slide.break", "slide.take", "slide.ch2", "slide.ch3", "slide.compact", "slide.rite", "slide.seat", "slide.end"],
  "sheet.doll": ["doll.light", "doll.medium", "doll.heavy"]
 }

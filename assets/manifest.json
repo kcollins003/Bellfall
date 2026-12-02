@@ -2256,6 +2256,205 @@
    "frames": 1,
    "anchor": [
     0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.firering",
+   "type": "prop",
+   "file": "assets/props/firering.png",
+   "w": 128,
+   "h": 128,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "a ring of blackened stones around cold grey ash, with a few charred sticks"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.skeps",
+   "type": "prop",
+   "file": "assets/props/skeps.png",
+   "w": 160,
+   "h": 128,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "a row of three old straw bee-skeps on a mossy wooden plank"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.boat",
+   "type": "prop",
+   "file": "assets/props/boat.png",
+   "w": 224,
+   "h": 128,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "a small flat-bottomed reed boat pulled up on a bank and chained to a post"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "status": "placeholder",
+   "id": "prop.tuningstone",
+   "type": "prop",
+   "file": "assets/props/tuningstone.png",
+   "w": 128,
+   "h": 192,
+   "scale": 0.4,
+   "priority": 3,
+   "desc": "a waist-high standing stone carved with concentric rings, a small bronze chime hanging from an iron hook on it"
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.ring",
+   "type": "slide",
+   "file": "assets/ui/slide_ring.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A great bronze bell swinging in the open belfry of a marsh-town tower at dusk, birds wheeling around it, warm light in the windows below."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.break",
+   "type": "slide",
+   "file": "assets/ui/slide_break.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A great bronze bell lying broken in two on a flooded stone floor, mist rolling in through an open archway."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.take",
+   "type": "slide",
+   "file": "assets/ui/slide_take.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A lone cloaked traveller on a fen causeway at night carrying a glowing bronze bell-clapper like a lantern, the fog held back in a circle around them."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.ch2",
+   "type": "slide",
+   "file": "assets/ui/slide_ch2.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A village on stilts over black water at night, every doorway lit, seen from the prow of a ferry approaching."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.ch3",
+   "type": "slide",
+   "file": "assets/ui/slide_ch3.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A wide stone stair going down into darkness under a vaulted hall, one small pale light far below."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.compact",
+   "type": "slide",
+   "file": "assets/ui/slide_compact.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A new bronze bell being hauled up on ropes in a town square in daylight, scaffolding around it, a crowd of townsfolk watching."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.rite",
+   "type": "slide",
+   "file": "assets/ui/slide_rite.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A ring of villagers holding candles on a wooden pier at night, mouths open as they speak, the flames reflected in black water."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.seat",
+   "type": "slide",
+   "file": "assets/ui/slide_seat.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "An empty stone seat in a vast dark cavern with a thin pale rim of light around it, a worn travelling cloak laid across it."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "slide.end",
+   "type": "slide",
+   "file": "assets/ui/slide_end.png",
+   "w": 384,
+   "h": 384,
+   "priority": 3,
+   "desc": "A cracked bronze bell half-sunk among marsh reeds at dawn, a grey heron standing beside it, soft gold light."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
     0.5
    ],
    "status": "placeholder",

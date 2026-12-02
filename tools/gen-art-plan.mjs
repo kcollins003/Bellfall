@@ -7,6 +7,7 @@ import { sheets, BRIEF, FAMILY } from './art-icons.mjs';
 import { T } from './art-style.mjs';
 const STYLE = BASE + CAM + END;
 const SHEETS = sheets(), sheetOf = {}; for (const [sid, v] of Object.entries(SHEETS)) for (const id of v.ids) sheetOf[id] = sid;
+const MORE = JSON.parse(fs.readFileSync(new URL('./art-sheets-more.json', import.meta.url))); for (const [sid, ids] of Object.entries(MORE)) for (const id of ids) sheetOf[id] = sid;
 const PRI = { 1: 'P1: do first (seen constantly)', 2: 'P2: named characters, enemies, map', 3: 'P3: gear variants and props', 4: 'P4: icons', 5: 'P5: small UI glyphs' };
 let out = `# ART_PLAN: replacing Bellfall's placeholders with final art
 
@@ -66,6 +67,7 @@ for (const p of [1, 2, 3, 4, 5]) {
     if (derived) out += `- Made automatically when \`app.icon512\` is imported.\n\n`;
     else if (a.status === 'drawn') out += `- Drawn by \`tools/gen-placeholders.mjs\` on purpose and kept: not painted.\n\n`;
     else if (a.type === 'icon') out += `- Shows: ${BRIEF[a.id]}\n- Made as part of \`${sheetOf[a.id]}\` (see "Icon sheets" below).\n\n`;
+    else if (sheetOf[a.id]) out += `- Shows: ${a.desc}\n- Painted as one cell of \`${sheetOf[a.id]}\` (\`tools/art-sheets-more.json\`; templates in \`tools/art-style.mjs\`).\n\n`;
     else if (a.type === 'sprite') out += `- Painted as nine poses in one picture, saved as \`poses.${a.id}.png\`:\n\n> ${posesFor(a)}\n\n`;
     else out += `- Prompt:\n\n> ${promptFor(a)}\n\n`;
   }

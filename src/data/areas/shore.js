@@ -28,7 +28,7 @@ export default {
   gates: [],
   npcs: [{ id: 'king', name: 'A crowned shade', sprite: 'npc.king', x: 11, y: 16, dialogue: 'king', hideIf: 'flag:king_done|flag:king_refused' }],
   interactables: [
-    { id: 'last_fire', name: 'A cold fire-ring', sprite: 'prop.hearth', x: 24, y: 8, dialogue: 'last_fire' },
+    { id: 'last_fire', name: 'A cold fire-ring', sprite: 'prop.firering', x: 24, y: 8, dialogue: 'last_fire' },
   ],
   containers: [
     { id: 'sh_wrack', name: 'Tide-wrack', sprite: 'prop.midden', x: 31, y: 18, gold: 180, loot: ['grand_tonic', 'grand_tonic'] },

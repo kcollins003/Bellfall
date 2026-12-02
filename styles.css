@@ -179,3 +179,7 @@ input.name { width: 100%; min-height: 46px; font: inherit; font-size: 18px; padd
 }
 @media (max-width: 720px) { .inv-left { flex-basis: 270px; } .col.narrow { flex-basis: 180px; } #pause { width: 120px; } }
 @media (min-width: 1100px) and (min-height: 700px) { html, body { font-size: 15px; } .dline { font-size: 18px; } #logbox { max-height: 64px; font-size: 12px; } }
+
+/* a small painting beside the words when a chapter turns or the story ends */
+.slide { display: flex; gap: 14px; align-items: flex-start; } .slide .endtext { flex: 1; min-width: 0; } .slideart { width: 132px; height: 132px; flex: none; object-fit: cover; border-radius: 12px; border: 2px solid #5a4a22; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+@media (max-height: 360px) { .slideart { width: 104px; height: 104px; } }

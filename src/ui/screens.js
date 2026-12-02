@@ -136,7 +136,7 @@ export function createScreens(root, g, ui) {
   function showSlides(kind, then) {
     const slides = kind === 'final' ? finale(g.state) : interlude(g.state, kind); let i = 0;
     if (ui.audio) ui.audio.setMood('ending');
-    const show = () => { const sl = slides[i]; showModal([h('div.mtitle.end', null, sl.title), h('div.endtext', null, sl.text), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
+    const show = () => { const sl = slides[i]; showModal([h('div.mtitle.end', null, sl.title), h('div.slide', null, sl.art && Assets.get(sl.art) ? icon(sl.art, 'slideart') : null, h('div.endtext', null, sl.text)), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
       i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : kind === 'final' ? [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')] : h('button.act', { onclick: () => { closeModal(); then && then(); } }, kind === 2 ? 'Begin Chapter Two ›' : 'Descend ›'))], { wide: true, dismiss: false }); };
     show();
   }

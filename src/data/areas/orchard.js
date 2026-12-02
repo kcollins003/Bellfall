@@ -27,9 +27,9 @@ export default {
   gates: [],
   npcs: [],
   interactables: [
-    { id: 'tuning_stone', name: 'Chimewright tuning-stone', sprite: 'prop.shrine', x: 39, y: 8, dialogue: 'tuning_stone' },
-    { id: 'old_hives', name: 'Old bee-skeps', sprite: 'prop.stump', x: 23, y: 6, dialogue: 'old_hives' },
-    { id: 'reed_runner', name: 'An impounded reed-runner', sprite: 'prop.crate', x: 31, y: 24, dialogue: 'reed_runner', showIf: 'started:share' },
+    { id: 'tuning_stone', name: 'Chimewright tuning-stone', sprite: 'prop.tuningstone', x: 39, y: 8, dialogue: 'tuning_stone' },
+    { id: 'old_hives', name: 'Old bee-skeps', sprite: 'prop.skeps', x: 23, y: 6, dialogue: 'old_hives' },
+    { id: 'reed_runner', name: 'An impounded reed-runner', sprite: 'prop.boat', x: 31, y: 24, dialogue: 'reed_runner', showIf: 'started:share' },
   ],
   containers: [
     { id: 'or_camp', name: 'Muster chest', sprite: 'prop.chest', x: 16, y: 7, gold: 120, loot: ['grand_tonic', 'grand_tonic'], lockedIf: '!flag:muster_done', lockedMsg: 'Corrin\'s men are watching it.' },

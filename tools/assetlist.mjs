@@ -99,6 +99,22 @@ const PROP_ART = {
   hearth: [128, 128, 'an iron brazier of glowing coals on a plank deck'],
   post: [128, 160, 'a row of three rotten mooring posts with children\'s carvings'],
   bellglow: [160, 160, 'a faint ring of pale light on the floor in front of a great bell'],
+  firering: [128, 128, 'a ring of blackened stones around cold grey ash, with a few charred sticks'],
+  skeps: [160, 128, 'a row of three old straw bee-skeps on a mossy wooden plank'],
+  boat: [224, 128, 'a small flat-bottomed reed boat pulled up on a bank and chained to a post'],
+  tuningstone: [128, 192, 'a waist-high standing stone carved with concentric rings, a small bronze chime hanging from an iron hook on it'],
+};
+// Small square paintings shown beside the words when a chapter turns or the story ends (src/data/endings.js names them).
+export const SLIDE_ART = {
+  ring: 'A great bronze bell swinging in the open belfry of a marsh-town tower at dusk, birds wheeling around it, warm light in the windows below.',
+  break: 'A great bronze bell lying broken in two on a flooded stone floor, mist rolling in through an open archway.',
+  take: 'A lone cloaked traveller on a fen causeway at night carrying a glowing bronze bell-clapper like a lantern, the fog held back in a circle around them.',
+  ch2: 'A village on stilts over black water at night, every doorway lit, seen from the prow of a ferry approaching.',
+  ch3: 'A wide stone stair going down into darkness under a vaulted hall, one small pale light far below.',
+  compact: 'A new bronze bell being hauled up on ropes in a town square in daylight, scaffolding around it, a crowd of townsfolk watching.',
+  rite: 'A ring of villagers holding candles on a wooden pier at night, mouths open as they speak, the flames reflected in black water.',
+  seat: 'An empty stone seat in a vast dark cavern with a thin pale rim of light around it, a worn travelling cloak laid across it.',
+  end: 'A cracked bronze bell half-sunk among marsh reeds at dawn, a grey heron standing beside it, soft gold light.',
 };
 const UI_ICONS = { pause: 'II', play: '▶', speed: '»', highlight: '◎', journal: '☰', inventory: '▣', map: '✦', menu: '⚙', all: '◈', log: '≡', sheet: '☺', close: '✕' };
 const CLASS_COLOR = { vanguard: '#b5533c', shade: '#7a5ea8', chanter: '#c9a227', mender: '#4d8fcf' };
@@ -131,6 +147,7 @@ export function requiredAssets() {
   for (const [id, A] of Object.entries(AMBIENT)) add({ id: `amb.${id}`, type: 'sprite', file: `assets/sprites/amb_${id}.png`, w: A.size[0], h: A.size[1], anchor: [0.5, 0.94], scale: A.scale || 0.3, priority: 3, amb: id, desc: A.desc + '.' });
   // the glow ring is drawn, not painted: light cannot be keyed off a magenta background, and the game adds its own flicker
   for (const [id, [w, h, desc]] of Object.entries(PROP_ART)) add({ id: `prop.${id}`, type: 'prop', file: `assets/props/${id}.png`, w, h, anchor: [0.5, 0.9], scale: 0.4, priority: 3, prop: id, desc, ...(id === 'bellglow' ? { status: 'drawn' } : {}) });
+  for (const [id, desc] of Object.entries(SLIDE_ART)) add({ id: `slide.${id}`, type: 'slide', file: `assets/ui/slide_${id}.png`, w: 384, h: 384, priority: 3, desc });
   for (const w of ['light', 'medium', 'heavy']) add({ id: `doll.${w}`, type: 'doll', file: `assets/ui/doll_${w}.png`, w: 512, h: 768, priority: 3, weight: w, desc: `Inventory paper-doll figure, front view, neutral standing pose, wearing ${WEIGHT_DESC[w]}. Muted, slightly desaturated so item icons read on top.` });
   for (const ab of Object.values(ABILITIES)) add({ id: `ic.ab.${ab.id}`, type: 'icon', file: `assets/icons/ab_${ab.id}.png`, w: 128, h: 128, priority: 4, label: ab.name, color: CLASS_COLOR[ab.cls] || '#8a3030', desc: `Ability icon for "${ab.name}": ${ab.desc}` });
   for (const it of Object.values(ITEMS)) add({ id: `ic.it.${it.id}`, type: 'icon', file: `assets/icons/it_${it.id}.png`, w: 128, h: 128, priority: 4, item: it.id, label: it.name, desc: `Item icon for "${it.name}": ${it.lore}` });

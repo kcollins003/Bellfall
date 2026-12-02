@@ -130,6 +130,11 @@ function propSvg(a) {
     post: () => [28, 64, 100].map((x, i) => `<rect x="${x - 9}" y="${40 + i * 14}" width="18" height="${110 - i * 14}" rx="5" fill="#5a4630" ${st}/>`).join(''),
     bellglow: () => `<ellipse cx="80" cy="100" rx="70" ry="34" fill="none" stroke="#e8fbff" stroke-width="6" opacity=".8"/><ellipse cx="80" cy="100" rx="46" ry="22" fill="#e8fbff" opacity=".25"/>`,
   };
+  // props added later get plain stand-ins: a ring of stones, three domes, a hull, a standing stone
+  D.firering = () => `<ellipse cx="${w / 2}" cy="${h * 0.66}" rx="${w * 0.38}" ry="${h * 0.2}" fill="#3a3b45" ${st}/><ellipse cx="${w / 2}" cy="${h * 0.66}" rx="${w * 0.24}" ry="${h * 0.11}" fill="#8a8d92"/>`;
+  D.skeps = () => [0.2, 0.5, 0.8].map(f => `<path d="M${w * f - 20} ${h * 0.82} Q${w * f - 22} ${h * 0.3} ${w * f} ${h * 0.28} Q${w * f + 22} ${h * 0.3} ${w * f + 20} ${h * 0.82} Z" fill="#c9a04a" ${st}/>`).join('') + `<rect x="8" y="${h * 0.8}" width="${w - 16}" height="10" fill="#5a4a3a" ${st}/>`;
+  D.boat = () => `<path d="M12 ${h * 0.5} Q${w / 2} ${h * 0.95} ${w - 12} ${h * 0.5} Q${w / 2} ${h * 0.62} 12 ${h * 0.5} Z" fill="#7a5a3a" ${st}/><path d="M${w * 0.84} ${h * 0.5} V${h * 0.16}" stroke="#4a3a2a" stroke-width="9" stroke-linecap="round"/>`;
+  D.tuningstone = () => `<ellipse cx="${w / 2}" cy="${h - 14}" rx="${w * 0.38}" ry="10" fill="#000" opacity=".28"/><path d="M${w * 0.28} ${h - 16} L${w * 0.34} ${h * 0.14} Q${w / 2} ${h * 0.06} ${w * 0.66} ${h * 0.14} L${w * 0.72} ${h - 16} Z" fill="#84868d" ${st}/><circle cx="${w / 2}" cy="${h * 0.42}" r="${w * 0.14}" fill="none" stroke="#d2a84e" stroke-width="5"/>`;
   return svg(w, h, D[id]());
 }
 function dollSvg(a) {
@@ -232,6 +237,7 @@ function draw(a) {
   if (a.type === 'icon') return iconSvg(a);
   if (a.type === 'prop') return propSvg(a);
   if (a.type === 'doll') return dollSvg(a);
+  if (a.type === 'slide') return svg(a.w, a.h, `<rect width="${a.w}" height="${a.h}" fill="#141a20"/><circle cx="${a.w / 2}" cy="${a.h / 2}" r="${a.w * 0.3}" fill="none" stroke="#5a4a22" stroke-width="10"/><path d="M${a.w * 0.4} ${a.h * 0.62} Q${a.w * 0.38} ${a.h * 0.36} ${a.w / 2} ${a.h * 0.32} Q${a.w * 0.62} ${a.h * 0.36} ${a.w * 0.6} ${a.h * 0.62} Z" fill="#b8903e" stroke="${INK}" stroke-width="6"/>`);
   if (a.type === 'app') return appIconSvg();
   throw new Error('no placeholder drawer for ' + a.id);
 }
