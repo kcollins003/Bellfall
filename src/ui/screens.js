@@ -212,11 +212,49 @@ export function createScreens(root, g, ui) {
   }
 
   /** Everything needed to chase a bug from a phone: build, device, where the player is, and any recorded errors. */
+  // ---- how to play: shown once when it first matters (state.seen), and from the "?" by the ability bar at any time ----
+  function movesList(a) {
+    const rows = [h('div.move', null, h('span.mi.plain', null, '⚔'), h('div', null, h('b', null, 'Weapon attack'), h('div.small', null, 'Tap any enemy. Your fighter keeps at it until it falls or you give another order.')))];
+    for (const id of a.abilities) {
+      const ab = ABILITIES[id], t = abilityTip(ab, a);
+      rows.push(h('div.move', null, h('span.mi', null, icon('ic.ab.' + id)), h('div', null, h('b', null, t.title), t.meta ? h('span.small.dim', null, '  ' + t.meta) : null, ...t.lines.map(l => h('div.small', null, l)))));
+    }
+    return rows;
+  }
+  function showGuide(kind, then) {
+    const a = g.focus && g.focus(), who = a ? a.name : 'your fighter';
+    const pages = {
+      explore: [['Finding your way', [
+        h('div.mtext', null, h('b', null, 'Tap the ground'), ' to walk there. ', h('b', null, 'Tap a person, a door or a chest'), ' to go to it and use it.'),
+        h('div.mtext', null, h('b', null, 'Press and hold'), ' on anyone or anything to look at it first.'),
+        h('div.mtext', null, 'The ', h('b', null, 'eye'), ' button lights up everything nearby you can use. The line at the top of the screen is your current task; tap it for the journal.'),
+      ]]],
+      combat: [['Steel is drawn', [
+        h('div.mtext', null, 'The world has ', h('b', null, 'stopped'), ' so you can think. Nothing moves until you press ', h('b', null, 'Resume'), ', and you can stop it again whenever you like.'),
+        h('div.mtext', null, 'A fight runs in rounds of a few seconds. Each fighter does one thing a round: strike, use a skill, or drink a tonic.'),
+      ]], ['Giving orders', [
+        h('div.mtext', null, h('b', null, 'Tap an enemy'), ' to attack it with your weapon. ', h('b', null, 'Tap the ground'), ' to move.'),
+        h('div.mtext', null, h('b', null, 'Tap a skill'), ' along the bottom, then tap its target. A skill that is greyed out is recovering; the number on it counts the rounds.'),
+        h('div.mtext', null, h('b', null, 'Tap a portrait'), ' to give orders to someone else. Companions fight sensibly on their own until you do.'),
+      ]], [`What ${who} can do`, [...(a ? movesList(a) : []), h('div.small.dim', null, 'Hold any skill to read it again, or tap the ? beside them.')]]],
+      moves: [[`What ${who} can do`, a ? movesList(a) : []]],
+    }[kind];
+    if (!pages) { then && then(); return; }
+    let i = 0;
+    const show = () => {
+      const [title, body] = pages[i], last = i === pages.length - 1;
+      showModal([h('div.mtitle', null, title), h('div.guide', null, body), h('div.row', null, pages.length > 1 ? h('span.small.dim', null, `${i + 1} of ${pages.length}`) : null,
+        h('button.act', { onclick: () => { if (last) { closeModal(); then && then(); } else { i++; show(); } } }, last ? (kind === 'combat' ? 'To the fight' : 'Close') : 'Next ›'))], { dismiss: kind === 'moves' });
+    };
+    show();
+  }
+  /** Show a guide the first time its moment comes in this save. */
+  function teach(kind, then) { const s = g.state; if (!s || (s.seen && s.seen[kind]) || (s.settings && s.settings.guides === false)) { then && then(); return false; } (s.seen = s.seen || {})[kind] = 1; showGuide(kind, then); return true; }
   function showReport() {
     const text = ui.problemReport(), ta = h('div.report', null, text);
     const copy = async () => { try { await navigator.clipboard.writeText(text); ui.toast('Copied. Paste it into your message.', 'good'); } catch (e) { const r = document.createRange(); r.selectNodeContents(ta); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); ui.toast('Selected. Tap Copy in the bubble above the text.'); } };
     showModal([h('div.mtitle', null, 'Report a problem'), h('div.small.dim', null, 'Copy this and send it along with what you were doing. It holds no personal information: just the build, your device, where you are in the game, and any errors the game recorded.'), ta,
       h('div.row', null, h('button.act', { onclick: copy }, 'Copy'), h('button.act.ghost', { onclick: closeModal }, 'Close'))], { wide: true });
   }
-  return { showReport, openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showSlides, openParty, showDefeat, showInstall, confirm, toTitle, closeModal, dismiss };
+  return { showGuide, teach, showReport, openDialogue, openLoot, openShop, openLevelUp, openWorldMap, showSlides, openParty, showDefeat, showInstall, confirm, toTitle, closeModal, dismiss };
 }

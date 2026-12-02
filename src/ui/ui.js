@@ -17,6 +17,7 @@ export function createUI(root, renderer, getGame) {
       openDialogue: id => ui.screens.openDialogue(id), openLoot: (c, f) => ui.screens.openLoot(c, f), openShop: id => ui.screens.openShop(id),
       openLevelUp: (id, after) => ui.screens.openLevelUp(id, after), openWorldMap: p => ui.screens.openWorldMap(p), showSlides: (k, f) => ui.screens.showSlides(k, f), openParty: () => ui.screens.openParty(),
       dismiss: () => ui.screens.dismiss() || ui.panels.close(), showReport: () => ui.screens.showReport(), showDefeat: () => ui.screens.showDefeat(), showInstall: () => ui.screens.showInstall(), confirm: (t, y, a, b) => ui.screens.confirm(t, y, a, b), toTitle: () => ui.screens.toTitle(),
+      showGuide: (k, f) => ui.screens.showGuide(k, f), teach: (k, f) => ui.screens.teach(k, f),
     });
   };
   return ui;

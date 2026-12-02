@@ -177,6 +177,7 @@ try {
   await tap('text=Next ›'); await sleep(150);
   await page.fill('input.name', 'Kestrel'); await shot('create-name');
   await tap('text=Begin'); await page.waitForFunction(() => window.__bellfall.game.rt, null, { timeout: 10000 });
+  await page.evaluate(() => { window.__bellfall.game.state.settings.guides = false; });   // the bot has read the manual
   await sleep(500); await shot('intro');
   await setSpeed();
   await untilQuiet(); await shot('town-start');

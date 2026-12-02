@@ -87,6 +87,7 @@ export function createHud(root, g, ui) {
         pressable(b, () => g.useAbility(f.id, id), () => showTip(abilityTip(ab, f), b));
         abil.append(b); abilEls.push({ id, b, cd });
       }
+      const q = h('button.abil.help', { 'aria-label': 'What can I do?' }, h('span.qm', null, '?'), h('span.an', null, 'Moves')); q.addEventListener('click', () => ui.showGuide('moves')); abil.prepend(q);
       const tonic = g.pickTonic(f);
       if (tonic) { const b = h('button.abil.item', { 'aria-label': 'Drink a tonic' }, icon('ic.it.' + tonic), h('span.cnt', null, '×' + g.tonicCount()), h('span.an', null, 'Tonic'));
         pressable(b, () => { const t = g.pickTonic(g.focus()); if (t) g.useItem(t, g.focus().id); }, () => { const t = ITEMS[g.pickTonic(g.focus()) || tonic]; showTip({ title: t.name, meta: `Heals ${t.heal}`, lines: [t.lore, 'Uses the smallest tonic that will do the job. In a fight, drinking costs part of a round.'] }, b); }); abil.append(b); }

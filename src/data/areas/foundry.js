@@ -31,6 +31,9 @@ export default {
     ['fill', 'brass', 17, 1, 14, 10],
     ['fill', 'void', 17, 1, 2, 2], ['fill', 'void', 29, 1, 2, 2], ['fill', 'void', 17, 9, 2, 2], ['fill', 'void', 29, 9, 2, 2],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[17, 24, 13, 2], [17, 6, 1, 2], [29, 6, 2, 3], [28, 9, 1, 1], [38, 16, 3, 2], [34, 16, 3, 1], [16, 21, 3, 1], [8, 24, 3, 2], [37, 21, 3, 2], [33, 26, 2, 2]],
+  open: [[30, 21, 5, 2], [12, 26, 5, 2]],
   props: [
     { type: 'pillar', x: 15, y: 35 }, { type: 'pillar', x: 32, y: 35 }, { type: 'pillar', x: 15, y: 41 }, { type: 'pillar', x: 32, y: 41 },
     { type: 'pillar', x: 17, y: 52 }, { type: 'pillar', x: 30, y: 52 },
@@ -78,7 +81,7 @@ export default {
     { id: 'fd_tam', aggro: 0, talk: 'tam', enemies: [{ def: 'tam', x: 43, y: 36 }],
       partyStart: [40, 38], onWin: 'flag:tam_done flag:tam_slain give:tams_badge dialogue:tam_after',
       sim: { level: 4, tier: 1 }, target: [0.85, 0.96], note: 'Odo\'s brother. Can be laid to rest without a fight.' },
-    { id: 'fd_gallery', aggro: 7, enemies: [{ def: 'wisp', x: 13, y: 23 }, { def: 'wisp', x: 36, y: 24 }, { def: 'thrall', x: 20, y: 24 }, { def: 'thrall', x: 28, y: 24 }, { def: 'thrall', x: 24, y: 22 }],
+    { id: 'fd_gallery', aggro: 7, enemies: [{ def: 'wisp', x: 13, y: 23 }, { def: 'wisp', x: 36, y: 24 }, { def: 'thrall', x: 20, y: 23 }, { def: 'thrall', x: 28, y: 23 }, { def: 'thrall', x: 24, y: 22 }],
       partyStart: [24, 27], sim: { level: 4, tier: 2 }, target: [0.75, 0.9], note: 'Biggest pack. Can be bypassed through the flue.' },
     { id: 'fd_gatewarden', aggro: 4, enemies: [{ def: 'gatewarden', x: 24, y: 16 }],
       partyStart: [24, 20], onWin: 'flag:vault_open give:vault_key give:brass_plate xp:200',

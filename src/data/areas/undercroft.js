@@ -18,6 +18,8 @@ export default {
     ['fill', 'brass', 12, 1, 25, 9],
     ['fill', 'void', 12, 1, 2, 2], ['fill', 'void', 35, 1, 2, 2], ['fill', 'void', 12, 8, 2, 2], ['fill', 'void', 35, 8, 2, 2],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[12, 24, 8, 2], [29, 21, 8, 2], [3, 23, 1, 2]],
   props: [
     { type: 'pillar', x: 12, y: 21 }, { type: 'pillar', x: 20, y: 21 }, { type: 'pillar', x: 28, y: 25 }, { type: 'pillar', x: 36, y: 25 },
     { type: 'pillar', x: 16, y: 12 }, { type: 'pillar', x: 32, y: 12 }, { type: 'pillar', x: 16, y: 16 }, { type: 'pillar', x: 32, y: 16 },

@@ -23,6 +23,8 @@ export default {
     ['fill', 'wall', 0, 0, 1, 13], ['fill', 'wall', 0, 18, 1, 8],
     ['fill', 'wall', 45, 0, 3, 13], ['fill', 'wall', 45, 18, 3, 8],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[10, 10, 3, 2], [20, 4, 1, 2], [19, 5, 1, 1], [32, 10, 2, 1], [37, 10, 1, 1], [38, 10, 2, 1], [41, 9, 1, 2], [40, 10, 1, 1], [3, 23, 2, 1], [8, 23, 1, 1], [16, 23, 1, 1], [30, 20, 1, 1], [35, 20, 1, 1], [39, 20, 1, 1]],
   props: [
     { type: 'tower', x: 21, y: 2, w: 5, h: 4, label: 'Bell Tower' },
     { type: 'house', x: 4, y: 5, w: 9, h: 5, label: "Reeve's Hall", roof: '#6d3f36' },

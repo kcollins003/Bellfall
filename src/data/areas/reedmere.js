@@ -20,6 +20,8 @@ export default {
     ['circle', 'grass', 41, 7, 2.2],
     ['fill', 'wall', 45, 0, 3, 13], ['fill', 'wall', 45, 18, 3, 14],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[4, 12, 1, 2], [9, 13, 2, 1], [15, 10, 1, 4], [14, 10, 1, 1], [10, 17, 1, 1], [9, 19, 2, 1], [17, 18, 1, 2]],
   props: [
     { type: 'house', x: 5, y: 11, w: 5, h: 3, label: 'Speaker\'s hall', roof: '#3f5a6d' },
     { type: 'house', x: 16, y: 11, w: 5, h: 3, label: 'Oon house', roof: '#5a4a3a' },

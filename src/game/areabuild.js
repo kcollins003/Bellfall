@@ -66,6 +66,11 @@ export function buildArea(def) {
       occluders.push({ x: (p.x - wide) * CELL, y: (p.y - d.tall) * CELL, w: (pw + wide * 2) * CELL, h: (d.tall + (d.opaque ? 0 : ph - 0.1)) * CELL, baseY: (p.y + (d.opaque ? 0 : ph - 0.1)) * CELL });
     }
   }
+  // Things the painter put in the picture that the plan never had (a drying rack, barrels, a pool moved across the room):
+  // closed to walking, open to sight, drawn by nobody. [x, y, w, h] in cells. `open` is the reverse: ground the painting
+  // shows as plain floor where the plan had water.
+  for (const [x, y, ww, hh] of def.open || []) for (let j = y; j < y + hh; j++) for (let i = x; i < x + ww; i++) if (i >= 0 && j >= 0 && i < w && j < h) { walk[j * w + i] = 1; opaque[j * w + i] = 0; terrain[j * w + i] = T(def.openAs || 'floor'); }
+  for (const [x, y, ww, hh] of def.clutter || []) for (let j = y; j < y + hh; j++) for (let i = x; i < x + ww; i++) if (i >= 0 && j >= 0 && i < w && j < h) walk[j * w + i] = 0;
   return { w, h, terrain, grid: { w, h, walk, opaque }, occluders, props };
 }
 

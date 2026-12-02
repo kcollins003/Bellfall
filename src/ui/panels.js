@@ -173,7 +173,7 @@ export function createPanels(root, g, ui) {
         chk(s.chars.hero.ai, 'auto', 'Hero uses abilities automatically'), chk(s.chars.hero.ai, 'dodge', 'Hero steps out of telegraphed attacks automatically'),
         h('div.sec', null, 'Controls'),
         h('div.small.dim', null, 'Touch: tap to move or target, long-press to inspect, drag to pan, pinch to zoom. Keyboard: Space pause, 1–4 select, ` all, Q W E R T abilities, Tab highlight, F speed, I/C/J/M panels, arrows pan, +/− zoom. A controller can pause, cycle the party, pan and zoom.'),
-        h('div.row', null, h('button.act.ghost', { onclick: () => ui.confirm('Return to the title screen? Unsaved progress is lost.', () => { close(); ui.toTitle(); }) }, 'Quit to title'), h('button.act.ghost', { onclick: () => ui.showInstall() }, 'How to install'), h('button.act.ghost', { onclick: () => ui.showReport() }, 'Report a problem')),
+        h('div.row', null, h('button.act.ghost', { onclick: () => ui.confirm('Return to the title screen? Unsaved progress is lost.', () => { close(); ui.toTitle(); }) }, 'Quit to title'), h('button.act.ghost', { onclick: () => ui.showInstall() }, 'How to install'), h('button.act.ghost', { onclick: () => { close(); ui.showGuide('combat'); } }, 'How to play'), h('button.act.ghost', { onclick: () => ui.showReport() }, 'Report a problem')),
         h('div.small.dim', null, `Bellfall ${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)}`)));
   }
   return { open, close, get isOpen() { return isOpen; }, render: () => isOpen && render() };

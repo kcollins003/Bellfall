@@ -18,6 +18,8 @@ export default {
     ['fill', 'brass', 9, 23, 31, 8],
     ['fill', 'void', 9, 23, 2, 2], ['fill', 'void', 38, 23, 2, 2], ['fill', 'void', 9, 29, 2, 2], ['fill', 'void', 38, 29, 2, 2],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[16, 7, 6, 4], [27, 6, 6, 2]],
   props: [
     { type: 'pillar', x: 14, y: 6 }, { type: 'pillar', x: 34, y: 6 }, { type: 'pillar', x: 14, y: 11 }, { type: 'pillar', x: 34, y: 11 },
     { type: 'pillar', x: 18, y: 16 }, { type: 'pillar', x: 30, y: 16 }, { type: 'pillar', x: 18, y: 19 }, { type: 'pillar', x: 30, y: 19 },
@@ -41,7 +43,7 @@ export default {
     { id: 'dp_still', x: 11, y: 23, w: 27, h: 2, once: true, fx: 'dialogue:still' },
   ],
   encounters: [
-    { id: 'd_quietlings', aggro: 7, enemies: [{ def: 'quietling', x: 18, y: 7 }, { def: 'quietling', x: 30, y: 9 }, { def: 'quietling', x: 24, y: 10 }, { def: 'quietling', x: 20, y: 11 }, { def: 'quietling', x: 28, y: 6 }],
+    { id: 'd_quietlings', aggro: 7, enemies: [{ def: 'quietling', x: 14, y: 8 }, { def: 'quietling', x: 30, y: 9 }, { def: 'quietling', x: 24, y: 10 }, { def: 'quietling', x: 20, y: 11 }, { def: 'quietling', x: 34, y: 7 }],
       partyStart: [24, 4], sim: { level: 8, tier: 3 }, target: [0.85, 0.96], note: 'The Deep\'s welcome.' },
     { id: 'd_unsung', aggro: 6, enemies: [{ def: 'unsung', x: 21, y: 18 }, { def: 'unsung', x: 27, y: 18 }, { def: 'deepwisp', x: 19, y: 20 }, { def: 'deepwisp', x: 29, y: 20 }],
       partyStart: [24, 14], sim: { level: 8, tier: 4 }, target: [0.72, 0.88], note: 'The honour guard of a forgotten king.' },

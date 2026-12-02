@@ -65,7 +65,7 @@ export function createGame(ui) {
   };
   g.host = host;
   function defer(fn) { if (g.dialogueOpen) g.afterDialogue.push(fn); else fn(); }
-  g.dialogueClosed = () => { g.dialogueOpen = false; g.talkRef = null; const q = g.afterDialogue.splice(0); for (const fn of q) fn(); g.sync(); };
+  g.dialogueClosed = () => { g.dialogueOpen = false; g.talkRef = null; const q = g.afterDialogue.splice(0); for (const fn of q) fn(); g.sync(); if (g.rt && !W().inCombat && ui.teach) ui.teach('explore'); };
   g.talk = id => { if (!DIALOGUES[id]) return; g.dialogueOpen = true; ui.openDialogue(id); };
   g.runFx = fx => run(g.state, fx, host);
 
@@ -383,7 +383,7 @@ export function createGame(ui) {
       for (const [name, who, o] of soundsFor(e, w)) g.sfx(name, who != null ? w.byId[who] : null, o);
       const a = w.byId[e.id], src = w.byId[e.src];
       switch (e.type) {
-        case 'combat_start': g.audio && g.audio.setCombat(true); g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; g.pending = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; break;
+        case 'combat_start': g.audio && g.audio.setCombat(true); g.autosave(true); g.addLog('Combat begins.', 'head'); g.targeting = null; g.pending = null; if (ap.combat) g.togglePause(true); g.sel = ['hero']; ui.hudDirty(); g.toast('Combat!', 'bad'); g.cam.follow = false; if (ui.teach && ui.teach('combat')) g.togglePause(true); break;
         case 'cast': { const ab = abilityOf(e.ability); if (a.team === 'enemy' && ab.telegraph) { g.addLog(`${a.name} begins ${ab.name}!`, 'warn'); if (ap.telegraph && ab.telegraph === 'area') { g.togglePause(true); g.toast(`${a.name}: ${ab.name}. Move out of the ring!`, 'bad'); } } break; }
         case 'attack': {
           const ab = abilityOf(e.ability); const an = g.anims[e.src], blow = isBlow(e.ability);

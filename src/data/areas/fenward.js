@@ -31,6 +31,8 @@ export default {
     ['circle', 'mud', 84, 7, 4.6],
     ['path', 'mud', [[84, 15], [84, 11]], 2],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[21, 24, 5, 1]],
   props: [
     { type: 'wreck', x: 21, y: 24, w: 7, h: 3, label: "Ansel's ferry (wreck)" },
     { type: 'deadtree', x: 5, y: 11 }, { type: 'deadtree', x: 16, y: 7 }, { type: 'deadtree', x: 26, y: 8 }, { type: 'deadtree', x: 27, y: 17 },

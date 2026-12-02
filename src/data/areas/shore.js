@@ -15,6 +15,8 @@ export default {
     ['circle', 'stone', 24, 8, 3.2], ['circle', 'stone', 11, 15, 3.4],
     ['fill', 'floor', 36, 22, 9, 8], ['fill', 'floor', 39, 30, 4, 2],
   ],
+  // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
+  clutter: [[14, 20, 3, 3], [17, 18, 2, 1]],
   props: [
     { type: 'rock', x: 15, y: 6 }, { type: 'rock', x: 33, y: 7 }, { type: 'rock', x: 19, y: 14 }, { type: 'rock', x: 30, y: 15 }, { type: 'rock', x: 27, y: 19 },
     { type: 'pillar', x: 9, y: 13 }, { type: 'pillar', x: 13, y: 13 }, { type: 'pillar', x: 37, y: 23 }, { type: 'pillar', x: 43, y: 23 },
