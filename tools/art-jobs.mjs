@@ -4,7 +4,7 @@
 //   node tools/art-jobs.mjs --page                 the prompt builder (templates from tools/art-style.mjs), once per tab
 //   node tools/art-jobs.mjs <id|prefix*> [...]     window.__bf.addSpecs([...]) for those assets, skipping finished ones
 //   node tools/art-jobs.mjs --sheets               window.__bf.addSheets([...]) for every icon sheet (tools/art-icons.mjs)
-//   node tools/art-jobs.mjs --poses2 [prefix*]     window.__bf.add([...]): the party's second pose sheets, each with its first sheet attached
+//   node tools/art-jobs.mjs --poses2 [id|prefix*]  window.__bf.add([...]): second pose sheets (back views and more), each with its first sheet attached
 import fs from 'node:fs';
 import path from 'node:path';
 import * as S from './art-style.mjs';
@@ -38,7 +38,7 @@ if (args[0] === '--page') {
 })()`);
 } else if (args[0] === '--poses2') {
   // One conversation each, with the first sheet attached from the art folder (it must already be there as poses.<id>.png).
-  const pat = args[1] || 'pc.*', hit = a => (pat.endsWith('*') ? a.id.startsWith(pat.slice(0, -1)) : a.id === pat);
+  const pats = args.slice(1).length ? args.slice(1) : ['*'], hit = a => pats.some(pat => (pat.endsWith('*') ? a.id.startsWith(pat.slice(0, -1)) : a.id === pat));
   const jobs = manifest.filter(a => S.hasSecond(a) && hit(a) && (a.frames || 1) < 18).map(a => ({ id: 'poses2.' + a.id, chat: null, attachSaved: ['poses.' + a.id], prompt: S.poses2For(a) }));
   console.log('window.__bf.add(' + JSON.stringify(jobs) + ')');
   console.error(jobs.length + ' second sheets');
