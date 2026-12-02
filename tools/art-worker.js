@@ -6,7 +6,8 @@
 (() => {
   const B = window.__bf = window.__bf || {};
   B.q = B.q || []; B.done = B.done || []; B.fail = B.fail || []; B.log = B.log || []; B.chats = B.chats || {};
-  B.st = 'idle'; B.t = 0; B.paused = false; B.why = ''; B.noimg = 0;
+  B.st = B.st || 'idle'; B.t = B.t || 0; B.paused = !!B.paused; B.why = B.why || ''; B.noimg = B.noimg || 0;   // pasting a newer copy mid-job keeps the job
+  B.cfg = Object.assign({ minAge: 45000, quietMs: 75000, pendingMs: 240000 }, B.cfg);
   const now = () => Date.now();
   const safe = s => String(s).replaceAll('.', '_');                         // dotted names trip the driver's output filter
   // Page lookups live on B.fn so a changed ChatGPT layout can be patched from the driver without reloading the worker.
@@ -20,6 +21,8 @@
     busy: () => !!F.btn(/^stop/i),
     attached: () => [...document.querySelectorAll('button[aria-label^="Remove "]')].filter(vis).length,   // "Remove <file name>" on each composer attachment
     newChat: () => [...document.querySelectorAll('button,a')].find(b => /^\s*new chat\s*$/i.test(b.innerText || '') && vis(b)),
+    pending: () => /\b\d{1,3}%|setting the scene|sketching it out|polishing details|creating image|getting started|adding details|finishing touches/i.test(F.mainText().slice(-260)),   // a picture is on its way
+    mainText: () => ([...document.querySelectorAll('main')].filter(vis).at(-1)?.innerText || '').replace(/\s+/g, ' '),   // the open conversation, not a hidden earlier one
   };
   const ed = () => F.ed(), btn = re => F.btn(re), imgs = () => F.imgs(), busy = () => F.busy(), attached = () => F.attached();
   const persist = () => { try { for (const k of ['log', 'done', 'chats', 'fail']) localStorage.setItem('__bf_' + k, JSON.stringify(k === 'log' ? B.log.slice(-600) : B[k])); } catch (e) { /* storage full: the in-memory copy is enough */ } };
@@ -87,11 +90,12 @@
       case 'send': {
         if (age < 800) break;
         const s = btn(/^send/i);
-        if (s && !s.disabled) { s.click(); B.st = 'wait'; B.t = now(); } else if (age > 120000) halt('send button not available for ' + safe(job.id));
+        if (s && !s.disabled) { s.click(); B.st = 'wait'; B.t = now(); B.quietT = 0; } else if (age > 120000) halt('send button not available for ' + safe(job.id));
         break;
       }
       case 'wait': {
-        if (busy()) break;
+        if (busy()) { B.quietT = 0; break; }
+        if (!B.quietT) B.quietT = now();
         const im = imgs();
         if (im.length > B.before) {
           const last = im.at(-1);
@@ -108,10 +112,13 @@
           }
           break;
         }
-        if (age > 30000) { // the reply finished and there is no picture: a refusal, a question, or the image cap
-          const txt = (document.querySelector('main')?.innerText || '').replace(/\s+/g, ' ').slice(-420);
-          L('NOIMG ' + safe(job.id) + ' :: ' + safe(txt)); B.fail.push(job.id); B.q.shift(); B.noimg++; B.st = 'idle'; B.t = now();
-          if (B.noimg >= 2) halt('two prompts in a row produced no image');
+        // ChatGPT often ends its turn and delivers the picture a minute later, so a finished reply with no picture is
+        // not a failure yet. Give up only after a long quiet spell (B.cfg can be changed from the driver).
+        if (age > B.cfg.minAge && now() - B.quietT > (F.pending() ? B.cfg.pendingMs : B.cfg.quietMs)) {
+          const txt = safe(F.mainText().slice(-300));
+          if (!job._retried) { job._retried = true; L('RETRY ' + safe(job.id) + ' :: ' + txt); B.st = 'attach'; B.t = now(); B.quietT = 0; break; }
+          L('NOIMG ' + safe(job.id) + ' :: ' + txt); B.fail.push(job.id); B.q.shift(); B.noimg++; B.st = 'idle'; B.t = now();
+          if (B.noimg >= 2) halt('two jobs in a row produced no image');
         }
         break;
       }
