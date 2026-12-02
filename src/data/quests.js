@@ -33,7 +33,7 @@ export const QUESTS = {
   },
   measures: {
     name: 'Short Measures', kind: 'side', xp: 30,
-    intro: 'Widow Carrow swears Dunmore Pell\'s flour weights are shaved. With the fen road closed, his is the only flour in town.',
+    intro: 'Widow Carrow swears Dunmore Pell\'s flour weights are shaved. With the fen road closed, his is the only flour in town. But his own children are thin, and the missing flour is not in his till.',
     stages: {
       1: { text: 'Find proof that Pell is cheating: lean on him, examine his scales, or get into his storeroom.', marker: { area: 'brinemoor', ref: 'pell' } },
       2: { text: 'You have Pell\'s shaved weights. Decide who gets them.', marker: { area: 'brinemoor', ref: 'carrow' } },
@@ -49,7 +49,7 @@ export const QUESTS = {
     intro: 'Old Ansel\'s ferry went down in the Fenward the night the bell stopped. He wants his lantern back.',
     stages: {
       1: { text: 'Search the wreck of Ansel\'s ferry, south of the causeway in the Fenward.', marker: { area: 'fenward', x: 24, y: 25 } },
-      2: { text: 'Bring the lantern back to Old Ansel on the Brinemoor pier — or keep it.', marker: { area: 'brinemoor', ref: 'ansel' } },
+      2: { text: 'Bring the lantern back to Old Ansel on the Brinemoor pier, or keep it. The fare-slate in his locker says who his last passenger was.', marker: { area: 'brinemoor', ref: 'ansel' } },
     },
     outcomes: {
       returned: 'You gave Ansel his lantern. He lights it on the pier every dusk.',
@@ -140,7 +140,7 @@ export const QUESTS = {
     name: 'The Empty Chair', kind: 'side', xp: 120,
     intro: 'Mother Oon wants her own name sealed in wax before she forgets it, so the roll will have it when she cannot give it.',
     stages: {
-      1: { text: 'Fetch wax from the old bee-skeps in the Drowned Orchard.', marker: { area: 'orchard', ref: 'old_hives' } },
+      1: { text: 'Find sound wax in the old bee-skeps of the Drowned Orchard. Stiltwick sealed names in it once.', marker: { area: 'orchard', ref: 'old_hives' } },
       2: { text: 'Bring the wax to Mother Oon in Stiltwick.', marker: { area: 'reedmere', ref: 'oon' } },
     },
     outcomes: { sealed: 'Oon pressed her name into the wax with her thumb. It hangs by the hearth, in case.' },

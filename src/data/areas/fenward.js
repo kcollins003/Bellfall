@@ -59,7 +59,7 @@ export default {
     { id: 'gibbet', name: 'The gallows', sprite: 'prop.gibbet', x: 44, y: 13, dialogue: 'gibbet' },
   ],
   containers: [
-    { id: 'fw_ferrybox', name: "Ferryman's locker", sprite: 'prop.chest', x: 26, y: 25, gold: 20, loot: ['lantern', 'reedwhisper'], onOpen: 'quest:lantern:2' },
+    { id: 'fw_ferrybox', name: "Ferryman's locker", sprite: 'prop.chest', x: 26, y: 25, gold: 20, loot: ['lantern', 'reedwhisper'], onOpen: 'quest:lantern:2 dialogue:ferry_locker' },
     { id: 'fw_camp', name: 'Toll chest', sprite: 'prop.chest', x: 40, y: 19, gold: 60, loot: ['reckoner', 'tonic'], lockedIf: '!flag:bridge_clear', lockedMsg: 'Hesk\'s men are watching it.' },
     { id: 'fw_hollow', name: 'Hollow stump', sprite: 'prop.stump', x: 57, y: 12, gold: 25, loot: ['tonic'] },
     { id: 'fw_wallow', name: 'Bone midden', sprite: 'prop.midden', x: 87, y: 8, gold: 70, loot: ['mirehide', 'wick'], lockedIf: '!dead:fen_bogmother', lockedMsg: 'Not while she is watching.' },

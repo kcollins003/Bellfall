@@ -4,7 +4,7 @@ export default {
     start: [['', 'a']],
     nodes: {
       a: { s: 'narrator', t: `A bronze plaque is let into the floor, its letters worn shallow by two centuries of feet. CAST HERE IN THE NINTH YEAR OF THE COMPACT: THE LOW BELL. LET IT BE FED AND LET IT BE HEARD.`, c: [
-        { t: `"Fed"?`, to: 'fed', check: 'skill:lore:4', if: '!flag:plaque_read', fx: 'flag:plaque_read xp:15' }, { t: `Move on.` }] },
+        { t: `"Fed"?`, to: 'fed', check: 'skill:lore:4|flag:pell_fed', if: '!flag:plaque_read', fx: 'flag:plaque_read xp:15' }, { t: `Move on.` }] },
       fed: { if: 'party:ilse', else: 'fed2', s: 'ilse', t: `*Ilse crouches and traces the word with one inky finger.* That's wrong. You don't feed a bell. You feed a furnace. You ring a bell, you hang it, you tune it. *Her finger stops.* ...Unless the man who cut this chose his word very, very carefully, and meant exactly what he said.` },
       fed2: { s: 'narrator', t: `Furnaces are fed. Bells are rung. Whoever cut this plaque had the whole language to choose from, and chose that word, and had it cast in bronze so that it would last.` },
     },
@@ -81,10 +81,12 @@ export default {
       i: { if: 'party:ilse', else: 'ch', s: 'ilse', t: `*Ilse's hand has gone to her own throat.* Cantor Corvane. He didn't lose his voice. He cut it out. He cut it out himself, so that no one, ever, by any means, could make him sing the eighth note again.`, to: 'ch' },
       ch: { s: 'narrator', t: `The hollow man waits on his knees. He has the patience of someone who has already done the hardest thing he will ever do.`, c: [
         { t: `We have read Oren's ledger. We know what the bell eats. We came to end this properly, not to feed it. Let us pass.`, to: 'spare', if: 'has:ledger', check: 'skill:persuade:5|skill:lore:5' },
+        { t: `Ansel the ferryman told me what you said on the water. "Nobody will pay your dead their fare but you." You did not come here to rob them. You came to stop them being robbed.`, to: 'heard', if: 'flag:ansel_truth' },
         { t: `Brinemoor is dying, Cantor. We need the Tongue.`, to: 'dying' },
         { t: `Stand aside or fall.`, to: 'fight' }] },
       dying: { s: 'cantor', t: `«Brinemoor has been dying for two hundred years. One grave at a time, and each grave robbed. All I did was stop it being quiet about it.»`, to: 'fight' },
       fight: { s: 'narrator', t: `He rises. He is taller than he looked. Behind his head the cracked halo of bell-bronze begins, slowly, to turn.`, fx: 'combat:fd_cantor' },
+      heard: { s: 'cantor', t: `«...The ferryman. He kept it. I was sure the Hush would have had that out of him by now.» *The hollow face turns toward you, and the great bell's hum falters like a voice catching.* «Then one living person knows that I was sorry. I had not thought to be allowed that.»`, to: 'spare2' },
       spare: { s: 'cantor', t: `«...You know. You have read the names. And you came up here anyway.»`, to: 'spare2' },
       spare2: { s: 'narrator', t: `He looks at each of you in turn, for a long time, the way a man looks at faces he wants to remember. Then he opens his arms, and the Tongue of the Low Bell slides out of his sleeves and into your hands. It is as heavy as a sleeping child, and as warm.`, to: 'spare3' },
       spare3: { s: 'cantor', t: `«Then it is yours to decide. Forgive me. I am so tired of deciding.»`, fx: 'resolve:fd_cantor flag:cantor_done flag:cantor_spared quest:bell:8 xp:300 approve:ilse:+2' },

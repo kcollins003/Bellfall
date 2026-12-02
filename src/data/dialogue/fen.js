@@ -33,6 +33,13 @@ export default {
       n: { s: 'narrator', t: `Gallows Bridge is quiet. Nothing is left to hold the barricade but its own weight, and that can be dragged aside.` },
     },
   },
+  ferry_locker: {
+    start: [['', 'a']],
+    nodes: {
+      a: { s: 'narrator', t: `Under the lantern, in the bottom of the locker, lies the Marigold's fare-slate. The ferryman chalked every crossing on it. The last line is in a shaking hand: "1 passenger, robed. 2 of brass. 1 bundle, long, in sailcloth. Hums. Paid in silver. East bank." It is dated the night the bell stopped.`, fx: 'flag:ferry_slate xp:15', to: 'i' },
+      i: { if: 'party:ilse', s: 'ilse', t: `*Ilse reads it twice.* He didn't go by the causeway at all. He crossed here, by water, in the dark, with the Tongue in his lap. And the ferryman has sat on that pier for eleven days and said nothing to anyone. *She looks back toward Brinemoor.* I don't think it's the boat he's grieving.` },
+    },
+  },
   ford: {
     start: [['', 'a']],
     nodes: {

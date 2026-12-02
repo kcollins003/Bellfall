@@ -65,7 +65,16 @@ export default {
     start: [['has:name_wax|done:chair', 'done'], ['started:chair', 'a'], ['', 'idle']],
     nodes: {
       idle: { s: 'narrator', t: `A row of straw bee-skeps, slumped and green with moss. The bees left long ago. The wax did not.` },
-      a: { s: 'narrator', t: `You break open the soundest of the skeps. Inside, grey with age, there is a fist of old comb. When you lift it to your face it is still, very faintly, sweet.`, fx: 'give:name_wax quest:chair:2' },
+      a: { s: 'narrator', t: `You break open the soundest of the skeps. Inside, grey with age, there is a fist of old wax, still very faintly sweet. It has been used. A thumb has been pressed deep into it, long ago, and beside the print someone has scratched the eight-note mark the Chimewrights stitch on their cuffs, and under that a single name: OREN.`, to: 'i' },
+      i: { if: 'party:ilse', else: 'ch', s: 'ilse', t: `*Ilse has gone as grey as the wax.* That's his thumb. I'd know it, he had a burn across the pad, look. He came out here and sealed his own name away. *Her voice shakes.* You only do that when you don't trust yourself to keep it. Or when you don't think you deserve to. He never told me. He told me he was being modest.`, to: 'ch' },
+      ch: { s: 'narrator', t: `It is the only sound wax left in the orchard. To carry Oon's name, it will have to give up his.`, c: [
+        { t: `Ilse. Say his name aloud first. Then it's kept, and the wax is only wax.`, to: 'named', if: 'party:ilse', fx: 'give:name_wax quest:chair:2 flag:oren_named approve:ilse:+2 xp:40' },
+        { t: `(Say his name yourself, to the orchard, and then take the wax.)`, to: 'self', fx: 'give:name_wax quest:chair:2 flag:oren_named xp:40' },
+        { t: `Wax is wax, and Oon is alive. Take it.`, to: 'took', fx: 'give:name_wax quest:chair:2 flag:wax_oren approve:ilse:-1' },
+        { t: `Leave it for now.` }] },
+      named: { s: 'ilse', t: `*She cups the wax in both hands and bends over it.* Oren Halse. Chimewright. He cast the Low Bell and he knew what it cost, and he taught me anyway, and he was kind to me every day of it. *She wipes her face with her wrist.* There. The Listeners have him now. They can decide what he deserved. I only know what he was to me.` },
+      self: { s: 'narrator', t: `You say it to the drowned trees, plainly, the way Veyra's people do: Oren, Chimewright, who made the bell. Nothing answers. But the wax in your hand feels lighter, as a pack does when someone has taken a turn carrying it.` },
+      took: { s: 'narrator', t: `You work the old name out of the wax with your thumb until the surface is smooth. It takes less time than it should.` },
       done: { s: 'narrator', t: `Straw, moss, and the memory of bees.` },
     },
   },

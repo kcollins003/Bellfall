@@ -293,7 +293,7 @@ try {
   prefs = ['Odo. They\'re your watch', 'Deserters hang'];
   await goTo(12, 14); await goTo(14, 11, { radius: 40 }); await sleep(400); await shot('corrin'); await untilQuiet();
   if (!(await S()).flags.muster_done) { await use('corrin', ['Odo. They\'re your watch', 'Deserters hang']); await untilQuiet(); }
-  await use('or_camp'); await use('old_hives');
+  await use('or_camp'); await use('old_hives', ['Say his name aloud', '(Say his name yourself']);
   prefs = process.argv.includes('--peace') ? ['Sable. It\'s your boat', 'We\'re taking the boat'] : ['We\'re taking the boat'];
   await goTo(20, 21); await goTo(25, 21, { radius: 40 }); await sleep(400); await untilQuiet();
   for (let i = 0; i < 3 && !(await S()).flags.share_done; i++) { await use('brand', ['We\'re taking the boat']); await untilQuiet(); }
