@@ -1,0 +1,217 @@
+{
+ "sheet.ab.v.1": [
+  "ic.ab.v_bash",
+  "ic.ab.v_challenge",
+  "ic.ab.v_cleave",
+  "ic.ab.v_bulwark",
+  "ic.ab.v_punish",
+  "ic.ab.v_secondwind",
+  "ic.ab.v_warcry",
+  "ic.ab.v_undying"
+ ],
+ "sheet.ab.v.2": [
+  "ic.ab.v_quake",
+  "ic.ab.v_exec",
+  "ic.ab.v_holdline",
+  "ic.ab.v_ironhide",
+  "ic.ab.v_sunder",
+  "ic.ab.v_master",
+  "ic.ab.v_avalanche",
+  "ic.ab.v_lastwall"
+ ],
+ "sheet.ab.s.1": [
+  "ic.ab.s_backstab",
+  "ic.ab.s_veil",
+  "ic.ab.s_poison",
+  "ic.ab.s_opportunist",
+  "ic.ab.s_hamstring",
+  "ic.ab.s_evasion",
+  "ic.ab.s_flurry",
+  "ic.ab.s_dirty"
+ ],
+ "sheet.ab.s.2": [
+  "ic.ab.s_mark",
+  "ic.ab.s_vanish",
+  "ic.ab.s_garrote",
+  "ic.ab.s_aim",
+  "ic.ab.s_fan",
+  "ic.ab.s_ghost",
+  "ic.ab.s_assassinate",
+  "ic.ab.s_predator"
+ ],
+ "sheet.ab.c.1": [
+  "ic.ab.c_knell",
+  "ic.ab.c_dirge",
+  "ic.ab.c_lull",
+  "ic.ab.c_resonance",
+  "ic.ab.c_shatter",
+  "ic.ab.c_tempo",
+  "ic.ab.c_toll",
+  "ic.ab.c_ward"
+ ],
+ "sheet.ab.c.2": [
+  "ic.ab.c_cataclysm",
+  "ic.ab.c_crescendo",
+  "ic.ab.c_rupture",
+  "ic.ab.c_deepvoice",
+  "ic.ab.c_thunder",
+  "ic.ab.c_composure",
+  "ic.ab.c_requiem",
+  "ic.ab.c_overtone"
+ ],
+ "sheet.ab.m.1": [
+  "ic.ab.m_mend",
+  "ic.ab.m_rebuke",
+  "ic.ab.m_hymn",
+  "ic.ab.m_smite",
+  "ic.ab.m_circle",
+  "ic.ab.m_rally",
+  "ic.ab.m_aegis",
+  "ic.ab.m_censure"
+ ],
+ "sheet.ab.m.2": [
+  "ic.ab.m_miracle",
+  "ic.ab.m_radiance",
+  "ic.ab.m_benediction",
+  "ic.ab.m_devotion",
+  "ic.ab.m_massward",
+  "ic.ab.m_martyr",
+  "ic.ab.m_dawn",
+  "ic.ab.m_halo"
+ ],
+ "sheet.ab.e.1": [
+  "ic.ab.e_lunge",
+  "ic.ab.e_net",
+  "ic.ab.e_aimed",
+  "ic.ab.e_grasp",
+  "ic.ab.e_drain",
+  "ic.ab.e_unvoice",
+  "ic.ab.e_slam",
+  "ic.ab.e_sweep"
+ ],
+ "sheet.ab.e.2": [
+  "ic.ab.e_brood",
+  "ic.ab.e_spit",
+  "ic.ab.e_toll",
+  "ic.ab.e_stillness",
+  "ic.ab.e_call",
+  "ic.ab.e_namefall",
+  "ic.ab.e_wave",
+  "ic.ab.e_call2"
+ ],
+ "sheet.it.1": [
+  "ic.it.militia_blade",
+  "ic.it.bell_hammer",
+  "ic.it.fen_knives",
+  "ic.it.yew_bow",
+  "ic.it.ash_staff",
+  "ic.it.plank_shield",
+  "ic.it.toll_mail",
+  "ic.it.reed_leathers",
+  "ic.it.chorister_robe"
+ ],
+ "sheet.it.2": [
+  "ic.it.eel_hooks",
+  "ic.it.reedpipe_staff",
+  "ic.it.toll_coat",
+  "ic.it.eelskin_jack",
+  "ic.it.waxed_cassock",
+  "ic.it.reckoner",
+  "ic.it.reedwhisper",
+  "ic.it.lantern"
+ ],
+ "sheet.it.3": [
+  "ic.it.saltglass",
+  "ic.it.signet",
+  "ic.it.mirehide",
+  "ic.it.wick",
+  "ic.it.buckler",
+  "ic.it.drowned_hammer",
+  "ic.it.fork",
+  "ic.it.vestment"
+ ],
+ "sheet.it.4": [
+  "ic.it.stillwater",
+  "ic.it.shard",
+  "ic.it.brass_plate",
+  "ic.it.tams_badge_worn",
+  "ic.it.tongue_shard",
+  "ic.it.tonic",
+  "ic.it.bright_tonic",
+  "ic.it.writ"
+ ],
+ "sheet.it.5": [
+  "ic.it.reliquary_key",
+  "ic.it.vault_key",
+  "ic.it.ledger",
+  "ic.it.tams_badge",
+  "ic.it.short_weights",
+  "ic.it.vestment_plain",
+  "ic.it.heronbill",
+  "ic.it.mooring_pins"
+ ],
+ "sheet.it.6": [
+  "ic.it.mereglass",
+  "ic.it.namekeepers_reed",
+  "ic.it.stiltwarden_plate",
+  "ic.it.brassweave",
+  "ic.it.speakers_mantle",
+  "ic.it.tide_door",
+  "ic.it.oons_knot",
+  "ic.it.name_stone"
+ ],
+ "sheet.it.7": [
+  "ic.it.unsung_blade",
+  "ic.it.quieter",
+  "ic.it.last_breath",
+  "ic.it.eighth_reed",
+  "ic.it.stillplate",
+  "ic.it.deepskin",
+  "ic.it.listeners_shroud",
+  "ic.it.first_name"
+ ],
+ "sheet.it.8": [
+  "ic.it.musters_badge",
+  "ic.it.third_share",
+  "ic.it.eighth_fork",
+  "ic.it.orchard_heart",
+  "ic.it.name_wax",
+  "ic.it.grand_tonic",
+  "ic.it.moor_post",
+  "ic.it.stair_key"
+ ],
+ "sheet.st.1": [
+  "ic.st.stun",
+  "ic.st.sleep",
+  "ic.st.slow",
+  "ic.st.blind",
+  "ic.st.poison",
+  "ic.st.taunt",
+  "ic.st.silence"
+ ],
+ "sheet.st.2": [
+  "ic.st.sundered",
+  "ic.st.marked",
+  "ic.st.guardUp",
+  "ic.st.accUp",
+  "ic.st.evasive",
+  "ic.st.shield",
+  "ic.st.hidden"
+ ],
+ "sheet.ui.1": [
+  "ui.ic.pause",
+  "ui.ic.play",
+  "ui.ic.speed",
+  "ui.ic.highlight",
+  "ui.ic.journal",
+  "ui.ic.inventory"
+ ],
+ "sheet.ui.2": [
+  "ui.ic.map",
+  "ui.ic.menu",
+  "ui.ic.all",
+  "ui.ic.log",
+  "ui.ic.sheet",
+  "ui.ic.close"
+ ]
+}
