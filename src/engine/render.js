@@ -100,6 +100,9 @@ export function createRenderer(canvas) {
   }
 
   function draw(g, alpha, now) {
+    // The screen can change shape without telling us (a phone turned while the app slept, a toolbar sliding away): if the
+    // canvas no longer matches its box the picture stretches and taps land elsewhere, so check every frame. It costs nothing.
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H || Math.min(window.devicePixelRatio || 1, 2.5) !== dpr) { resize(); if (g.rt && g.zoomBy) g.zoomBy(1, 0, 0); }
     const rt = g.rt; if (!rt) return;
     const cam = g.cam, z = cam.zoom, world = rt.world, state = g.state;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

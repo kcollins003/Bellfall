@@ -57,6 +57,8 @@ async function boot() {
   const input = createInput(canvas, (type, e) => game.onInput(type, e));
   const fit = () => { renderer.resize(); if (game.rt) game.zoomBy(1, 0, 0); };
   window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+  window.addEventListener('pageshow', fit); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(fit, 100); });
   const small = Math.min(window.innerWidth, window.innerHeight) < 520;
   game.cam.zoom = small ? 0.8 : 1.15;
   loading.remove();
