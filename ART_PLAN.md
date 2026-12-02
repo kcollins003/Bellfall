@@ -49,68 +49,68 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 ### P1: do first (seen constantly) (32)
 
-#### `bg.brinemoor.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/brinemoor.0.png` · layout reference: `art/layout/bg.brinemoor.0.layout.png`
+#### `bg.brinemoor.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/brinemoor.0.webp` · layout reference: `art/layout/bg.brinemoor.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: Brinemoor. A salt-and-eel town at the edge of the Fenward, built around the tower of the Low Bell. Grey daylight. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.fenward.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/fenward.0.png` · layout reference: `art/layout/bg.fenward.0.layout.png`
+#### `bg.fenward.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/fenward.0.webp` · layout reference: `art/layout/bg.fenward.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Fenward. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound. Colder, greener light than the town. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.fenward.1`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/fenward.1.png` · layout reference: `art/layout/bg.fenward.1.layout.png`
+#### `bg.fenward.1`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/fenward.1.webp` · layout reference: `art/layout/bg.fenward.1.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Fenward. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound. Colder, greener light than the town. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024. The second attached image is the finished painting of the neighbouring map section that sits directly to the LEFT of this one (its right edge touches this image's left edge). Continue it seamlessly: same palette, light and brushwork, and make water, paths, walls and banks meet across that shared edge.
 
-#### `bg.foundry.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/foundry.0.png` · layout reference: `art/layout/bg.foundry.0.layout.png`
+#### `bg.foundry.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/foundry.0.webp` · layout reference: `art/layout/bg.foundry.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Drowned Foundry. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago. Lit by a faint bronze glow and blue water-light. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.foundry.1`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/foundry.1.png` · layout reference: `art/layout/bg.foundry.1.layout.png`
+#### `bg.foundry.1`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/foundry.1.webp` · layout reference: `art/layout/bg.foundry.1.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Drowned Foundry. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago. Lit by a faint bronze glow and blue water-light. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024. The second attached image is the finished painting of the neighbouring map section that sits directly ABOVE this one (its bottom edge touches this image's top edge). Continue it seamlessly: same palette, light and brushwork, and make water, paths, walls and banks meet across that shared edge.
 
-#### `bg.reedmere.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/reedmere.0.png` · layout reference: `art/layout/bg.reedmere.0.layout.png`
+#### `bg.reedmere.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/reedmere.0.webp` · layout reference: `art/layout/bg.reedmere.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: Stiltwick on the Reedmere. A village on stilts over black water, where the dead are named aloud every night so that nothing has to come and take them. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.orchard.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/orchard.0.png` · layout reference: `art/layout/bg.orchard.0.layout.png`
+#### `bg.orchard.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/orchard.0.webp` · layout reference: `art/layout/bg.orchard.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Drowned Orchard. Apple terraces the Reedmere took back a century ago. The trees still fruit. Nobody eats it. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.undercroft.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/undercroft.0.png` · layout reference: `art/layout/bg.undercroft.0.layout.png`
+#### `bg.undercroft.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/undercroft.0.webp` · layout reference: `art/layout/bg.undercroft.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Undercroft. The first choir-hall, built before the bell, where the dead were sung to instead of sold. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.shore.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/shore.0.png` · layout reference: `art/layout/bg.shore.0.layout.png`
+#### `bg.shore.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/shore.0.webp` · layout reference: `art/layout/bg.shore.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Sunless Shore. A beach of grey sand under a stone sky, on a lake that has never had a wave. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `bg.deep.0`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/bg/deep.0.png` · layout reference: `art/layout/bg.deep.0.layout.png`
+#### `bg.deep.0`: background, 1536x1024, anchor 0,0, final
+- File: `assets/bg/deep.0.webp` · layout reference: `art/layout/bg.deep.0.layout.png`
 - Prompt:
 
 > Generate an image. Repaint the attached top-down game map as a finished, richly detailed background for an isometric fantasy RPG. The attached image is a flat colour-coded plan: keep its layout exactly. Every building, roof, tree, wall, rock, crate, path, plaza, bridge, dock, pool and shoreline stays in the same position, with the same size and outline, because the game's walking and collision map is built on this plan. Same framing, nothing cropped, nothing added, removed or moved. Scene: The Quiet Deep. Below the Listeners. The place the Hush was only ever the edge of. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). Turn the flat shapes into believable painted places with weathered, mossy, water-stained surfaces and soft contact shadows. No people, no creatures, no text, no labels, no grid, no interface, no border. Landscape 3:2, 1536x1024.
 
-#### `pc.hero_a.light.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_light_blade.png`
+#### `pc.hero_a.light.blade`: sprite, 368x344, anchor 0.5,0.9448, final
+- File: `assets/sprites/pc_hero_a_light_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.light.blade.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -119,8 +119,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.light.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_light_blade.png`
+#### `pc.hero_b.light.blade`: sprite, 380x344, anchor 0.5,0.9448, final
+- File: `assets/sprites/pc_hero_b_light_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.light.blade.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -129,8 +129,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.odo.light.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_odo_light_blade.png`
+#### `pc.odo.light.blade`: sprite, 304x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/pc_odo_light_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.odo.light.blade.png`:
 
 > Generate an image. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -139,8 +139,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.odo.heavy.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_odo_heavy_blade.png`
+#### `pc.odo.heavy.blade`: sprite, 316x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/pc_odo_heavy_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.odo.heavy.blade.png`:
 
 > Generate an image. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -149,8 +149,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.sable.light.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_sable_light_dagger.png`
+#### `pc.sable.light.dagger`: sprite, 400x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_sable_light_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.sable.light.dagger.png`:
 
 > Generate an image. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -159,8 +159,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.ilse.light.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_ilse_light_blade.png`
+#### `pc.ilse.light.blade`: sprite, 316x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_ilse_light_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.ilse.light.blade.png`:
 
 > Generate an image. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -169,8 +169,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing cloth robes or a travelling coat, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.veyra.light.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_veyra_light_staff.png`
+#### `pc.veyra.light.staff`: sprite, 412x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_veyra_light_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.veyra.light.staff.png`:
 
 > Generate an image. Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -179,50 +179,50 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.hero_a`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/hero_a.png`
+#### `port.hero_a`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/hero_a.webp`
 - Prompt:
 
 > Generate an image. Portrait of Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `port.hero_b`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/hero_b.png`
+#### `port.hero_b`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/hero_b.webp`
 - Prompt:
 
 > Generate an image. Portrait of Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `port.odo`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/odo.png`
+#### `port.odo`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/odo.webp`
 - Prompt:
 
 > Generate an image. Portrait of Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `port.sable`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/sable.png`
+#### `port.sable`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/sable.webp`
 - Prompt:
 
 > Generate an image. Portrait of Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `port.ilse`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/ilse.png`
+#### `port.ilse`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/ilse.webp`
 - Prompt:
 
 > Generate an image. Portrait of Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `port.veyra`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/veyra.png`
+#### `port.veyra`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/veyra.webp`
 - Prompt:
 
 > Generate an image. Portrait of Veyra Oon: a grave young namekeeper from a stilt village, blue reed-cloth wrap with a knotted hem, long black hair bound with cord. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `en.bogmother`: sprite, 448x400, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_bogmother.png`
+#### `en.bogmother`: sprite, 588x384, anchor 0.5,0.9375, final
+- File: `assets/sprites/en_bogmother.webp`
 - Painted as nine poses in one picture, saved as `poses.en.bogmother.png`:
 
 > Generate an image. The Bog-Mother: a cart-sized pale leech-queen half out of the mud, dozens of small black eyes, young leeches clinging to her flanks. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.gatewarden`: sprite, 448x512, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_gatewarden.png`
+#### `en.gatewarden`: sprite, 528x552, anchor 0.5,0.9438, final
+- File: `assets/sprites/en_gatewarden.webp`
 - Painted as nine poses in one picture, saved as `poses.en.gatewarden.png`:
 
 > Generate an image. The Gatewarden: a huge brass automaton twice a man's height, bell-headed, trailing heavy chains, plates stamped with chime-marks. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -231,8 +231,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Gatewarden: a huge brass automaton twice a man's height, bell-headed, trailing heavy chains, plates stamped with chime-marks. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.quay`: sprite, 288x352, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_quay.png`
+#### `en.quay`: sprite, 408x368, anchor 0.5,0.9429, final
+- File: `assets/sprites/en_quay.webp`
 - Painted as nine poses in one picture, saved as `poses.en.quay.png`:
 
 > Generate an image. Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -241,8 +241,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.frame`: sprite, 448x512, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_frame.png`
+#### `en.frame`: sprite, 680x544, anchor 0.5,0.943, final
+- File: `assets/sprites/en_frame.webp`
 - Painted as nine poses in one picture, saved as `poses.en.frame.png`:
 
 > Generate an image. The Choirmaster's Frame: a tall brass conducting engine of rods and wires with two long baton arms and a metronome for a head. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -251,8 +251,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Choirmaster's Frame: a tall brass conducting engine of rods and wires with two long baton arms and a metronome for a head. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.warden`: sprite, 416x512, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_warden.png`
+#### `en.warden`: sprite, 556x560, anchor 0.5,0.9446, final
+- File: `assets/sprites/en_warden.webp`
 - Painted as nine poses in one picture, saved as `poses.en.warden.png`:
 
 > Generate an image. The Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -261,14 +261,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.still`: sprite, 512x512, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_still.png`
+#### `en.still`: sprite, 624x604, anchor 0.5,0.9487, final
+- File: `assets/sprites/en_still.webp`
 - Painted as nine poses in one picture, saved as `poses.en.still.png`:
 
 > Generate an image. The Still: a vast, vaguely seated shape of absolute darkness with a thin pale rim, light bending into it. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.keeper`: sprite, 448x448, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_keeper.png`
+#### `en.keeper`: sprite, 604x452, anchor 0.5,0.9403, final
+- File: `assets/sprites/en_keeper.webp`
 - Painted as nine poses in one picture, saved as `poses.en.keeper.png`:
 
 > Generate an image. The Orchard Keeper: a hulking grafting-engine of brass and living applewood, rooted legs, shears for hands, blossom growing from its joints. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -277,8 +277,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Orchard Keeper: a hulking grafting-engine of brass and living applewood, rooted legs, shears for hands, blossom growing from its joints. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.herald`: sprite, 352x448, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_herald.png`
+#### `en.herald`: sprite, 528x456, anchor 0.5,0.9408, final
+- File: `assets/sprites/en_herald.webp`
 - Painted as nine poses in one picture, saved as `poses.en.herald.png`:
 
 > Generate an image. The Herald of the Still: a tall thin figure of pale mist holding a long horn it never sounds, a dark halo behind it. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -287,8 +287,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Herald of the Still: a tall thin figure of pale mist holding a long horn it never sounds, a dark halo behind it. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.cantor`: sprite, 352x448, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_cantor.png`
+#### `en.cantor`: sprite, 524x456, anchor 0.5,0.9408, final
+- File: `assets/sprites/en_cantor.webp`
 - Painted as nine poses in one picture, saved as `poses.en.cantor.png`:
 
 > Generate an image. The Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -300,20 +300,20 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 ### P2: named characters, enemies, map (57)
 
-#### `ui.worldmap`: background, 1536x640, anchor 0,0, placeholder
-- File: `assets/ui/worldmap.png`
+#### `ui.worldmap`: background, 1536x640, anchor 0,0, final
+- File: `assets/ui/worldmap.webp`
 - Prompt:
 
 > Generate an image. Repaint the attached plan as a finished illustration and keep its layout exactly: every marked place, road, river and lake stays where the plan puts it. Hand-inked parchment map of the Brinemoor Reach, much wider than tall, no lettering. Each place below must sit at its stated spot (percent across, percent down) with calm parchment around it, because the game puts a label there: Brinemoor (The town of the Low Bell) at 13% across, 47% down; The Fenward (Marsh, causeway and Gallows Bridge) at 42% across, 47% down; The Drowned Foundry (Where the bell was cast) at 72% across, 47% down; Stiltwick (The village on the Reedmere) at 20% across, 15% down; The Drowned Orchard (Flooded apple terraces east of Stiltwick) at 49% across, 15% down; The Undercroft (The Listeners' hall) at 79% across, 15% down; The Sunless Shore (Under the Undercroft) at 57% across, 80% down; The Quiet Deep (Below everything) at 87% across, 80% down. A dashed road joins the three middle places from west to east and crosses a river by a bridge between the second and third. A long reedy mere runs behind the top row. The two bottom places are underground: draw them inside a dark inset cartouche in the lower right. Aged parchment, sepia ink line work with muted watercolour washes in the palette reed green #55703f, cold teal #2c5870 and bell-bronze #d2a84e. No lettering, no labels, no compass text, no border. The plan is a very wide 1536x640 image: keep that wide shape if you can; if you must use 3:2, add plain parchment above and below instead of stretching or cropping the plan.
 
-#### `ui.title`: background, 1536x1024, anchor 0,0, placeholder
-- File: `assets/ui/title.png`
+#### `ui.title`: background, 1536x1024, anchor 0,0, final
+- File: `assets/ui/title.webp`
 - Prompt:
 
 > Generate an image. Title art: a great cracked bell hanging in a ruined tower above a fog-drowned marsh at dusk, one lantern lit far below. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Landscape 3:2 (1536x1024), the whole frame filled. Keep the left third dark and calm, because the game's menu is drawn there; put the tower and bell in the right half.
 
-#### `npc.reeve`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_reeve.png`
+#### `npc.reeve`: sprite, 256x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/npc_reeve.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.reeve.png`:
 
 > Generate an image. Reeve Aldith: a stern silver-haired town reeve in a dark red wool coat with a chain of office. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -322,13 +322,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Reeve Aldith: a stern silver-haired town reeve in a dark red wool coat with a chain of office. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.reeve`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/reeve.png`
+#### `port.reeve`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/reeve.webp`
 - Shows: Portrait of Reeve Aldith: a stern silver-haired town reeve in a dark red wool coat with a chain of office.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.wenna`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_wenna.png`
+#### `npc.wenna`: sprite, 288x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/npc_wenna.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.wenna.png`:
 
 > Generate an image. Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -337,13 +337,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.wenna`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/wenna.png`
+#### `port.wenna`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/wenna.webp`
 - Shows: Portrait of Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.hobb`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_hobb.png`
+#### `npc.hobb`: sprite, 296x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/npc_hobb.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.hobb.png`:
 
 > Generate an image. Hobb: a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -352,13 +352,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hobb: a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.hobb`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/hobb.png`
+#### `port.hobb`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/hobb.webp`
 - Shows: Portrait of Hobb: a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.pell`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_pell.png`
+#### `npc.pell`: sprite, 248x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/npc_pell.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.pell.png`:
 
 > Generate an image. Dunmore Pell: a flour-dusted miller with a thin moustache and a too-ready smile. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -367,13 +367,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Dunmore Pell: a flour-dusted miller with a thin moustache and a too-ready smile. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.pell`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/pell.png`
+#### `port.pell`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/pell.webp`
 - Shows: Portrait of Dunmore Pell: a flour-dusted miller with a thin moustache and a too-ready smile.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.carrow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_carrow.png`
+#### `npc.carrow`: sprite, 204x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/npc_carrow.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.carrow.png`:
 
 > Generate an image. Widow Carrow: a sharp-eyed widow in black, basket on her arm. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -382,13 +382,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Widow Carrow: a sharp-eyed widow in black, basket on her arm. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.carrow`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/carrow.png`
+#### `port.carrow`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/carrow.webp`
 - Shows: Portrait of Widow Carrow: a sharp-eyed widow in black, basket on her arm.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.ansel`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_ansel.png`
+#### `npc.ansel`: sprite, 244x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/npc_ansel.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.ansel.png`:
 
 > Generate an image. Old Ansel: a ruined old ferryman in an oilskin, staring at the water. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -397,13 +397,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Old Ansel: a ruined old ferryman in an oilskin, staring at the water. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.ansel`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/ansel.png`
+#### `port.ansel`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/ansel.webp`
 - Shows: Portrait of Old Ansel: a ruined old ferryman in an oilskin, staring at the water.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.dallow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_dallow.png`
+#### `npc.dallow`: sprite, 260x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/npc_dallow.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.dallow.png`:
 
 > Generate an image. Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -412,13 +412,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.dallow`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/dallow.png`
+#### `port.dallow`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/dallow.webp`
 - Shows: Portrait of Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.oon`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_oon.png`
+#### `npc.oon`: sprite, 280x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/npc_oon.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.oon.png`:
 
 > Generate an image. Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -427,13 +427,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.oon`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/oon.png`
+#### `port.oon`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/oon.webp`
 - Shows: Portrait of Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.gull`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_gull.png`
+#### `npc.gull`: sprite, 240x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/npc_gull.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.gull.png`:
 
 > Generate an image. Gull: a wiry raft-trader hung with bottles and fish-hooks. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -442,13 +442,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Gull: a wiry raft-trader hung with bottles and fish-hooks. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.gull`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/gull.png`
+#### `port.gull`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/gull.webp`
 - Shows: Portrait of Gull: a wiry raft-trader hung with bottles and fish-hooks.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.marl`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_marl.png`
+#### `npc.marl`: sprite, 212x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/npc_marl.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.marl.png`:
 
 > Generate an image. Marl: a hollow-eyed fisher woman in a patched shawl. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -457,13 +457,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Marl: a hollow-eyed fisher woman in a patched shawl. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.marl`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/marl.png`
+#### `port.marl`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/marl.webp`
 - Shows: Portrait of Marl: a hollow-eyed fisher woman in a patched shawl.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.corrin`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_corrin.png`
+#### `npc.corrin`: sprite, 424x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/npc_corrin.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.corrin.png`:
 
 > Generate an image. Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) talking, one hand open in a gesture; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -472,13 +472,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.corrin`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/corrin.png`
+#### `port.corrin`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/corrin.webp`
 - Shows: Portrait of Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.brand`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_brand.png`
+#### `npc.brand`: sprite, 424x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/npc_brand.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.brand.png`:
 
 > Generate an image. Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) talking, one hand open in a gesture; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -487,13 +487,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.brand`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/brand.png`
+#### `port.brand`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/brand.webp`
 - Shows: Portrait of Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.king`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_king.png`
+#### `npc.king`: sprite, 460x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/npc_king.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.king.png`:
 
 > Generate an image. The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) talking, one hand open in a gesture; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -502,13 +502,13 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.king`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/king.png`
+#### `port.king`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/king.webp`
 - Shows: Portrait of The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `npc.brin`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/npc_brin.png`
+#### `npc.brin`: sprite, 208x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/npc_brin.webp`
 - Painted as nine poses in one picture, saved as `poses.npc.brin.png`:
 
 > Generate an image. Gate-hand Brin: a nervous teenage gate guard in mail too big for him, leaning on a spear. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -517,45 +517,45 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Gate-hand Brin: a nervous teenage gate guard in mail too big for him, leaning on a spear. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.brin`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/brin.png`
+#### `port.brin`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/brin.webp`
 - Shows: Portrait of Gate-hand Brin: a nervous teenage gate guard in mail too big for him, leaning on a spear.
 - Painted as one cell of `sheet.port.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `port.hesk`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/hesk.png`
+#### `port.hesk`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/hesk.webp`
 - Shows: Portrait of Captain Hesk: Captain Hesk: a big scarred sergeant in good mail, a signet ring, a long chain-flail looped in one fist.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `port.tam`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/tam.png`
+#### `port.tam`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/tam.webp`
 - Shows: Portrait of Tam Marrin: Tam Marrin: a Hushed bell-hand in a rotted chorister's robe, a tarnished gate-badge still pinned to his chest.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `port.cantor`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/cantor.png`
+#### `port.cantor`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/cantor.webp`
 - Shows: Portrait of The Hollow Cantor: the Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `port.quay`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/quay.png`
+#### `port.quay`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/quay.webp`
 - Shows: Portrait of Tolliver Quay: Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand.
 - Painted as one cell of `sheet.port.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `port.warden`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/warden.png`
+#### `port.warden`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/warden.webp`
 - Prompt:
 
 > Generate an image. Portrait of The Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. No text, no watermark, no border. Head-and-shoulders portrait at eye level, three-quarter face, the face large in the frame, plain dark vignette background, square, painterly.
 
-#### `en.hushling`: sprite, 192x192, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_hushling.png`
+#### `en.hushling`: sprite, 248x260, anchor 0.5,0.9538, final
+- File: `assets/sprites/en_hushling.webp`
 - Painted as nine poses in one picture, saved as `poses.en.hushling.png`:
 
 > Generate an image. A knee-high scrap of living silence: a smoke-black blob on thin legs with two pale pin-prick eyes and no mouth. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.hound`: sprite, 288x224, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_hound.png`
+#### `en.hound`: sprite, 340x320, anchor 0.5,0.9594, final
+- File: `assets/sprites/en_hound.webp`
 - Painted as nine poses in one picture, saved as `poses.en.hound.png`:
 
 > Generate an image. A gaunt feral marsh hound, mud-matted grey-brown fur, ears pinned back, mid-snarl. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -564,14 +564,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A gaunt feral marsh hound, mud-matted grey-brown fur, ears pinned back, mid-snarl. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.leech`: sprite, 256x192, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_leech.png`
+#### `en.leech`: sprite, 304x272, anchor 0.5,0.9559, final
+- File: `assets/sprites/en_leech.webp`
 - Painted as nine poses in one picture, saved as `poses.en.leech.png`:
 
 > Generate an image. An arm-long glistening black bog leech reared up, ringed sucker mouth open. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.deserter`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_deserter.png`
+#### `en.deserter`: sprite, 364x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/en_deserter.webp`
 - Painted as nine poses in one picture, saved as `poses.en.deserter.png`:
 
 > Generate an image. A deserter gate-guard in rusted ring-mail and a torn brick-red tabard, notched sword and a weighted net. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -580,8 +580,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A deserter gate-guard in rusted ring-mail and a torn brick-red tabard, notched sword and a weighted net. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.archer`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_archer.png`
+#### `en.archer`: sprite, 308x344, anchor 0.5,0.9448, final
+- File: `assets/sprites/en_archer.webp`
 - Painted as nine poses in one picture, saved as `poses.en.archer.png`:
 
 > Generate an image. A deserter bowman in a patched hood, longbow drawn. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -590,8 +590,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A deserter bowman in a patched hood, longbow drawn. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.hesk`: sprite, 288x352, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_hesk.png`
+#### `en.hesk`: sprite, 528x380, anchor 0.5,0.9447, final
+- File: `assets/sprites/en_hesk.webp`
 - Painted as nine poses in one picture, saved as `poses.en.hesk.png`:
 
 > Generate an image. Captain Hesk: a big scarred sergeant in good mail, a signet ring, a long chain-flail looped in one fist. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -600,8 +600,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Captain Hesk: a big scarred sergeant in good mail, a signet ring, a long chain-flail looped in one fist. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.thrall`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_thrall.png`
+#### `en.thrall`: sprite, 436x344, anchor 0.5,0.9448, final
+- File: `assets/sprites/en_thrall.webp`
 - Painted as nine poses in one picture, saved as `poses.en.thrall.png`:
 
 > Generate an image. A Hushed thrall: a grey, hollow-eyed villager whose mouth hangs open in a silent shout, clothes sodden, skin the colour of ash. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -610,8 +610,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Hushed thrall: a grey, hollow-eyed villager whose mouth hangs open in a silent shout, clothes sodden, skin the colour of ash. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.husk`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_husk.png`
+#### `en.husk`: sprite, 380x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/en_husk.webp`
 - Painted as nine poses in one picture, saved as `poses.en.husk.png`:
 
 > Generate an image. A Hushed husk: a half-formed grey human figure of bronze dust and mist, featureless face. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -620,14 +620,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Hushed husk: a half-formed grey human figure of bronze dust and mist, featureless face. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.wisp`: sprite, 224x256, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_wisp.png`
+#### `en.wisp`: sprite, 404x324, anchor 0.5,0.9537, final
+- File: `assets/sprites/en_wisp.webp`
 - Painted as nine poses in one picture, saved as `poses.en.wisp.png`:
 
 > Generate an image. A Hush-wisp: a floating knot of pale mist around a dark core, concentric rings like a struck bell seen from below. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.sexton`: sprite, 320x400, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_sexton.png`
+#### `en.sexton`: sprite, 588x416, anchor 0.5,0.9423, final
+- File: `assets/sprites/en_sexton.webp`
 - Painted as nine poses in one picture, saved as `poses.en.sexton.png`:
 
 > Generate an image. A Brass Sexton: a verdigris-streaked brass automaton with a bell for a head, one arm ending in a great ringing hammer. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -636,8 +636,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Brass Sexton: a verdigris-streaked brass automaton with a bell for a head, one arm ending in a great ringing hammer. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.tam`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_tam.png`
+#### `en.tam`: sprite, 340x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/en_tam.webp`
 - Painted as nine poses in one picture, saved as `poses.en.tam.png`:
 
 > Generate an image. Tam Marrin: a Hushed bell-hand in a rotted chorister's robe, a tarnished gate-badge still pinned to his chest. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -646,8 +646,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Tam Marrin: a Hushed bell-hand in a rotted chorister's robe, a tarnished gate-badge still pinned to his chest. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.stalker`: sprite, 288x352, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_stalker.png`
+#### `en.stalker`: sprite, 456x408, anchor 0.5,0.9485, final
+- File: `assets/sprites/en_stalker.webp`
 - Painted as nine poses in one picture, saved as `poses.en.stalker.png`:
 
 > Generate an image. A Reed Stalker: a gaunt grey heron as tall as a horse, dagger beak, eyes like wet stones. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -656,8 +656,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Reed Stalker: a gaunt grey heron as tall as a horse, dagger beak, eyes like wet stones. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.picker`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_picker.png`
+#### `en.picker`: sprite, 344x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/en_picker.webp`
 - Painted as nine poses in one picture, saved as `poses.en.picker.png`:
 
 > Generate an image. A brass-picker salvager in a coat hung with pried-off bronze plates, crowbar in hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -666,8 +666,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A brass-picker salvager in a coat hung with pried-off bronze plates, crowbar in hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.pickershot`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_pickershot.png`
+#### `en.pickershot`: sprite, 348x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/en_pickershot.webp`
 - Painted as nine poses in one picture, saved as `poses.en.pickershot.png`:
 
 > Generate an image. A brass-picker with a heavy crank crossbow and a satchel of bolts. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -676,14 +676,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A brass-picker with a heavy crank crossbow and a satchel of bolts. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.echo`: sprite, 224x288, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_echo.png`
+#### `en.echo`: sprite, 368x308, anchor 0.5,0.9448, final
+- File: `assets/sprites/en_echo.webp`
 - Painted as nine poses in one picture, saved as `poses.en.echo.png`:
 
 > Generate an image. An Echo: a translucent human outline made of overlapping pale ripples, mouth open mid-word. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.chorister`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_chorister.png`
+#### `en.chorister`: sprite, 348x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/en_chorister.webp`
 - Painted as nine poses in one picture, saved as `poses.en.chorister.png`:
 
 > Generate an image. A Drowned Chorister: a water-swollen singer in a rotted blue choir robe, eyes closed, mouth sewn with weed. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -692,14 +692,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Drowned Chorister: a water-swollen singer in a rotted blue choir robe, eyes closed, mouth sewn with weed. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.quietling`: sprite, 224x256, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_quietling.png`
+#### `en.quietling`: sprite, 420x300, anchor 0.5,0.95, final
+- File: `assets/sprites/en_quietling.webp`
 - Painted as nine poses in one picture, saved as `poses.en.quietling.png`:
 
 > Generate an image. A Quietling: a waist-high void-black figure with a faint pale outline and no features at all. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.unsung`: sprite, 288x352, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_unsung.png`
+#### `en.unsung`: sprite, 508x376, anchor 0.5,0.9441, final
+- File: `assets/sprites/en_unsung.webp`
 - Painted as nine poses in one picture, saved as `poses.en.unsung.png`:
 
 > Generate an image. One of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
@@ -708,31 +708,31 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same creature with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. One of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) moving away from the viewer, seen from behind, first step; (3) moving away, seen from behind, legs passing under the body; (4) moving away, seen from behind, second step; (5) moving away, seen from behind, legs passing again; (6) seen from the front: recoiling from a blow, flinching back; (7) seen from the front: a threat display, drawn up to its full height, gathering itself to unleash something terrible; (8) seen from the front: staggered and dazed, sagging, off balance; (9) seen from the front: braced and wary, guarding itself. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `en.deepwisp`: sprite, 224x256, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/en_deepwisp.png`
+#### `en.deepwisp`: sprite, 332x308, anchor 0.5,0.9513, final
+- File: `assets/sprites/en_deepwisp.webp`
 - Painted as nine poses in one picture, saved as `poses.en.deepwisp.png`:
 
 > Generate an image. A Deep Wisp: a cold blue-black orb ringed with slow dark halos. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one creature in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) about to strike: drawn back, coiled; (7) striking: lunging forward at full reach; (8) its special attack: reared up, at its most threatening; (9) defeated: collapsed on the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `app.icon512`: app, 512x512, anchor 0.5,0.5, placeholder
+#### `app.icon512`: app, 512x512, anchor 0.5,0.5, final
 - File: `assets/app/icon-512.png`
 - Prompt:
 
 > Generate an image. App icon: a cracked bronze bell on deep slate-teal, bold and simple, no text. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. Square app icon, bold and simple, the picture fills the whole frame edge to edge, no rounded corners, no transparency, no text.
 
-#### `app.icon192`: app, 192x192, anchor 0.5,0.5, placeholder
+#### `app.icon192`: app, 192x192, anchor 0.5,0.5, final
 - File: `assets/app/icon-192.png`
 - Made automatically when `app.icon512` is imported.
 
-#### `app.touch`: app, 180x180, anchor 0.5,0.5, placeholder
+#### `app.touch`: app, 180x180, anchor 0.5,0.5, final
 - File: `assets/app/apple-touch-icon.png`
 - Made automatically when `app.icon512` is imported.
 
 
 ### P3: gear variants and props (73)
 
-#### `pc.hero_a.medium.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_medium_blade.png`
+#### `pc.hero_a.medium.blade`: sprite, 368x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/pc_hero_a_medium_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.medium.blade.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -741,8 +741,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.heavy.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_heavy_blade.png`
+#### `pc.hero_a.heavy.blade`: sprite, 344x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/pc_hero_a_heavy_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.heavy.blade.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -751,8 +751,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.light.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_light_dagger.png`
+#### `pc.hero_a.light.dagger`: sprite, 324x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/pc_hero_a_light_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.light.dagger.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -761,8 +761,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.medium.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_medium_dagger.png`
+#### `pc.hero_a.medium.dagger`: sprite, 372x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/pc_hero_a_medium_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.medium.dagger.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -771,8 +771,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.light.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_light_bow.png`
+#### `pc.hero_a.light.bow`: sprite, 308x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/pc_hero_a_light_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.light.bow.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -781,8 +781,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.medium.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_medium_bow.png`
+#### `pc.hero_a.medium.bow`: sprite, 308x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/pc_hero_a_medium_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.medium.bow.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -791,8 +791,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.light.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_light_staff.png`
+#### `pc.hero_a.light.staff`: sprite, 352x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/pc_hero_a_light_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.light.staff.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -801,8 +801,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_a.medium.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_a_medium_staff.png`
+#### `pc.hero_a.medium.staff`: sprite, 348x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/pc_hero_a_medium_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_a.medium.staff.png`:
 
 > Generate an image. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -811,8 +811,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look A): a weathered traveller in a mustard-gold road cloak, short dark hair, determined face. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.medium.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_medium_blade.png`
+#### `pc.hero_b.medium.blade`: sprite, 384x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/pc_hero_b_medium_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.medium.blade.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -821,8 +821,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.heavy.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_heavy_blade.png`
+#### `pc.hero_b.heavy.blade`: sprite, 380x344, anchor 0.5,0.9448, final
+- File: `assets/sprites/pc_hero_b_heavy_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.heavy.blade.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -831,8 +831,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing ring-mail and plate with a helm, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.light.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_light_dagger.png`
+#### `pc.hero_b.light.dagger`: sprite, 348x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/pc_hero_b_light_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.light.dagger.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -841,8 +841,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.medium.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_medium_dagger.png`
+#### `pc.hero_b.medium.dagger`: sprite, 356x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/pc_hero_b_medium_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.medium.dagger.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -851,8 +851,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.light.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_light_bow.png`
+#### `pc.hero_b.light.bow`: sprite, 388x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/pc_hero_b_light_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.light.bow.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -861,8 +861,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.medium.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_medium_bow.png`
+#### `pc.hero_b.medium.bow`: sprite, 392x348, anchor 0.5,0.9454, final
+- File: `assets/sprites/pc_hero_b_medium_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.medium.bow.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -871,8 +871,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.light.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_light_staff.png`
+#### `pc.hero_b.light.staff`: sprite, 408x336, anchor 0.5,0.9435, final
+- File: `assets/sprites/pc_hero_b_light_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.light.staff.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -881,8 +881,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.hero_b.medium.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_hero_b_medium_staff.png`
+#### `pc.hero_b.medium.staff`: sprite, 400x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/pc_hero_b_medium_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.hero_b.medium.staff.png`:
 
 > Generate an image. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -891,8 +891,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Hero (look B): a lean traveller in a sea-teal hooded mantle, black braided hair, watchful face. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.odo.medium.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_odo_medium_blade.png`
+#### `pc.odo.medium.blade`: sprite, 324x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/pc_odo_medium_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.odo.medium.blade.png`:
 
 > Generate an image. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -901,8 +901,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Odo Marrin: a broad, grey-bearded gate sergeant in his fifties, brick-red toll-watch tabard, squared shoulders. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.sable.medium.dagger`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_sable_medium_dagger.png`
+#### `pc.sable.medium.dagger`: sprite, 404x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_sable_medium_dagger.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.sable.medium.dagger.png`:
 
 > Generate an image. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -911,8 +911,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing boiled leather with reed lacing, carrying a pair of long knives. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.sable.light.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_sable_light_bow.png`
+#### `pc.sable.light.bow`: sprite, 348x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_sable_light_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.sable.light.bow.png`:
 
 > Generate an image. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -921,8 +921,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing cloth robes or a travelling coat, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.sable.medium.bow`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_sable_medium_bow.png`
+#### `pc.sable.medium.bow`: sprite, 352x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_sable_medium_bow.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.sable.medium.bow.png`:
 
 > Generate an image. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -931,8 +931,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Sable Wren: a wiry fen-smuggler in her thirties, violet-grey scarf, cropped black hair, half-smile. Wearing boiled leather with reed lacing, carrying a short recurve bow, arrow nocked. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.ilse.medium.blade`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_ilse_medium_blade.png`
+#### `pc.ilse.medium.blade`: sprite, 320x340, anchor 0.5,0.9441, final
+- File: `assets/sprites/pc_ilse_medium_blade.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.ilse.medium.blade.png`:
 
 > Generate an image. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -941,8 +941,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing boiled leather with reed lacing, carrying a one-handed blade or hammer and a round shield. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.ilse.light.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_ilse_light_staff.png`
+#### `pc.ilse.light.staff`: sprite, 348x332, anchor 0.5,0.9428, final
+- File: `assets/sprites/pc_ilse_light_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.ilse.light.staff.png`:
 
 > Generate an image. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -951,8 +951,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing cloth robes or a travelling coat, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `pc.ilse.medium.staff`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/pc_ilse_medium_staff.png`
+#### `pc.ilse.medium.staff`: sprite, 348x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/pc_ilse_medium_staff.webp`
 - Painted as nine poses in one picture, saved as `poses.pc.ilse.medium.staff.png`:
 
 > Generate an image. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) attack wind-up: weapon drawn back, weight on the back foot; (7) attack: weapon at full reach in front of the body, lunging forward; (8) using a skill: free hand thrust up, head raised, mouth open in a shout; (9) knocked down: lying on the ground on one side, weapon beside them. No ground, no cast shadows, no text, no numbers, no labels.
@@ -961,14 +961,14 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. Ilse Venn: a young bell-scholar with a copper braid, sky-blue chorister's stole, ink-stained fingers, tuning fork at her belt. Wearing boiled leather with reed lacing, carrying a tall tuning stave topped with a brass ring. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again; (6) seen from the front: flinching from a blow, shoulders hunched, head turned aside; (7) seen from the front: drinking from a small glass flask, head tilted back; (8) seen from the front: kneeling on one knee, reaching down to the ground with one hand; (9) seen from the front: braced on guard, weapon and free arm raised to block. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `port.narrator`: portrait, 256x256, anchor 0.5,0.5, placeholder
-- File: `assets/portraits/narrator.png`
+#### `port.narrator`: portrait, 256x256, anchor 0.5,0.5, final
+- File: `assets/portraits/narrator.webp`
 - Prompt:
 
 > Generate an image. A painterly emblem for a storyteller's voice: a cracked bronze bell on dark slate. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left. Square app icon, bold and simple, the picture fills the whole frame edge to edge, no rounded corners, no transparency, no text.
 
-#### `amb.fisher`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_fisher.png`
+#### `amb.fisher`: sprite, 216x320, anchor 0.5,0.9406, final
+- File: `assets/sprites/amb_fisher.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.fisher.png`:
 
 > Generate an image. A Brinemoor eel-fisher: a wiry, weather-beaten man in a salt-stained oilskin smock and a knitted cap, a wicker eel-basket on his back. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -977,8 +977,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Brinemoor eel-fisher: a wiry, weather-beaten man in a salt-stained oilskin smock and a knitted cap, a wicker eel-basket on his back. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.porter`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_porter.png`
+#### `amb.porter`: sprite, 252x328, anchor 0.5,0.9421, final
+- File: `assets/sprites/amb_porter.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.porter.png`:
 
 > Generate an image. A dock porter: a thick-armed young man in a sleeveless leather jerkin and rolled trousers, a grain sack over one shoulder. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -987,8 +987,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A dock porter: a thick-armed young man in a sleeveless leather jerkin and rolled trousers, a grain sack over one shoulder. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.goodwife`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_goodwife.png`
+#### `amb.goodwife`: sprite, 248x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/amb_goodwife.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.goodwife.png`:
 
 > Generate an image. A Brinemoor townswoman: a brisk woman in her forties in a moss-green wool dress, white coif and apron, a bundle of cut reeds under one arm. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -997,8 +997,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A Brinemoor townswoman: a brisk woman in her forties in a moss-green wool dress, white coif and apron, a bundle of cut reeds under one arm. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.child`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_child.png`
+#### `amb.child`: sprite, 220x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/amb_child.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.child.png`:
 
 > Generate an image. A barefoot town child of about nine in a patched undyed smock, tousled sandy hair, holding a toy boat carved from bark. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -1007,8 +1007,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A barefoot town child of about nine in a patched undyed smock, tousled sandy hair, holding a toy boat carved from bark. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.watch`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_watch.png`
+#### `amb.watch`: sprite, 236x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/amb_watch.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.watch.png`:
 
 > Generate an image. A town watchman: a stolid middle-aged man in a quilted jack and a kettle helm, a brick-red armband, carrying a lantern on a short pole. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -1017,8 +1017,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A town watchman: a stolid middle-aged man in a quilted jack and a kettle helm, a brick-red armband, carrying a lantern on a short pole. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.stilter`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_stilter.png`
+#### `amb.stilter`: sprite, 224x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/amb_stilter.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.stilter.png`:
 
 > Generate an image. A stilt-village reed-cutter: a lean woman in a blue reed-cloth wrap with a knotted hem and a wide woven hat, a sickle at her belt and a sheaf of reeds on her back. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -1027,8 +1027,8 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A stilt-village reed-cutter: a lean woman in a blue reed-cloth wrap with a knotted hem and a wide woven hat, a sickle at her belt and a sheaf of reeds on her back. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.netter`: sprite, 256x320, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_netter.png`
+#### `amb.netter`: sprite, 252x324, anchor 0.5,0.9414, final
+- File: `assets/sprites/amb_netter.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.netter.png`:
 
 > Generate an image. A stilt-village net-mender: an old man in a faded blue reed-cloth wrap, a fishing net draped over one arm and a bone needle in his hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, facing the viewer and turned slightly to the right, with the same lighting, the same clothes and gear, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing idle; (2) walking, left foot forward; (3) walking, feet passing under the body; (4) walking, right foot forward; (5) walking, feet passing again; (6) talking, one hand open in a gesture; (7) startled, leaning back with both hands raised; (8) busy with their work, looking down at their hands; (9) a small bow of greeting. No ground, no cast shadows, no text, no numbers, no labels.
@@ -1037,132 +1037,132 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 
 > Generate an image. The attached image is the first sprite sheet of a game character. Paint a second sheet of the same character: the same person with the same face, hair, build, clothes, gear and colours, in the same painting style, at the same scale and with the same lighting as in the attached sheet. A stilt-village net-mender: an old man in a faded blue reed-cloth wrap, a fishing net draped over one arm and a bone needle in his hand. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: 5 more poses of this one person in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. There are only 5: fill the first 5 cells in reading order and leave the remaining 4 cells as empty magenta. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, with a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing, seen from behind: back to the viewer, turned slightly to the right; (2) walking away from the viewer, seen from behind, left foot forward; (3) walking away, seen from behind, feet passing under the body; (4) walking away, seen from behind, right foot forward; (5) walking away, seen from behind, feet passing again. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.dog`: sprite, 224x192, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_dog.png`
+#### `amb.dog`: sprite, 232x176, anchor 0.5,0.9318, final
+- File: `assets/sprites/amb_dog.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.dog.png`:
 
 > Generate an image. A scruffy harbour dog: a medium-sized shaggy brown-and-grey mongrel with one torn ear. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one animal in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, seen from the side and slightly from above, facing right, with the same lighting, the same markings, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) sitting; (7) lying curled up asleep; (8) startled, leaping back; (9) head down, eating from the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.hen`: sprite, 128x128, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_hen.png`
+#### `amb.hen`: sprite, 148x140, anchor 0.5,0.9429, final
+- File: `assets/sprites/amb_hen.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.hen.png`:
 
 > Generate an image. A plump speckled brown hen with a red comb. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one animal in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, seen from the side and slightly from above, facing right, with the same lighting, the same markings, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) sitting; (7) lying curled up asleep; (8) startled, leaping back; (9) head down, eating from the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.cat`: sprite, 160x128, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_cat.png`
+#### `amb.cat`: sprite, 176x120, anchor 0.5,0.9333, final
+- File: `assets/sprites/amb_cat.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.cat.png`:
 
 > Generate an image. A lean grey tabby cat with white paws. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one animal in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, seen from the side and slightly from above, facing right, with the same lighting, the same markings, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) sitting; (7) lying curled up asleep; (8) startled, leaping back; (9) head down, eating from the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `amb.heron`: sprite, 192x256, anchor 0.5,0.94, placeholder
-- File: `assets/sprites/amb_heron.png`
+#### `amb.heron`: sprite, 240x212, anchor 0.5,0.9292, final
+- File: `assets/sprites/amb_heron.webp`
 - Painted as nine poses in one picture, saved as `poses.amb.heron.png`:
 
 > Generate an image. A tall grey marsh heron with a dagger beak and a black crest. Hand-painted late-1990s isometric CRPG look, gouache and oil texture, soft edges, muted marsh palette (reed green #55703f, mud #5e4d38, pewter #84868d, cold teal water #2c5870, bell-bronze #d2a84e, lantern amber accents), overcast light from the upper left, soft shadows falling to the lower right, three-quarter top-down view (camera about 55 degrees above the horizon, orthographic, no vanishing point). A sprite sheet for a game: nine poses of this one animal in a strict 3x3 grid on a flat pure magenta #ff00ff background, wide magenta gaps between the cells. Every pose shows the whole body at exactly the same scale, on the same baseline inside its cell, seen from the side and slightly from above, facing right, with the same lighting, the same markings, and a thin dark rim around the silhouette. Poses, left to right, top to bottom: (1) standing; (2) walking, first step; (3) walking, legs passing under the body; (4) walking, second step; (5) walking, legs passing again; (6) sitting; (7) lying curled up asleep; (8) startled, leaping back; (9) head down, eating from the ground. No ground, no cast shadows, no text, no numbers, no labels.
 
-#### `prop.gate`: prop, 128x224, anchor 0.5,0.9, placeholder
-- File: `assets/props/gate.png`
+#### `prop.gate`: prop, 128x224, anchor 0.5,0.9, final
+- File: `assets/props/gate.webp`
 - Shows: a heavy timber town gate, barred, seen in three-quarter top-down view
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.barricade`: prop, 128x160, anchor 0.5,0.9, placeholder
-- File: `assets/props/barricade.png`
+#### `prop.barricade`: prop, 128x160, anchor 0.5,0.9, final
+- File: `assets/props/barricade.webp`
 - Shows: a rough barricade of sharpened stakes and a toll-bar across a plank bridge
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.reeds`: prop, 224x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/reeds.png`
+#### `prop.reeds`: prop, 224x128, anchor 0.5,0.9, final
+- File: `assets/props/reeds.webp`
 - Shows: a dense wall of tall marsh reeds growing out of shallow water
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.door`: prop, 96x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/door.png`
+#### `prop.door`: prop, 96x128, anchor 0.5,0.9, final
+- File: `assets/props/door.webp`
 - Shows: a brass-bound dungeon door with a clapper-shaped keyhole
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.vaultdoor`: prop, 128x96, anchor 0.5,0.9, placeholder
-- File: `assets/props/vaultdoor.png`
+#### `prop.vaultdoor`: prop, 128x96, anchor 0.5,0.9, final
+- File: `assets/props/vaultdoor.webp`
 - Shows: a round bronze vault door cast with concentric bell-rings
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.chest`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/chest.png`
+#### `prop.chest`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/chest.webp`
 - Shows: a small iron-banded chest
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.crate`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/crate.png`
+#### `prop.crate`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/crate.webp`
 - Shows: a salvage crate with rope handles
 - Painted as one cell of `sheet.prop.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.stump`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/stump.png`
+#### `prop.stump`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/stump.webp`
 - Shows: a hollow rotted tree stump
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.midden`: prop, 160x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/midden.png`
+#### `prop.midden`: prop, 160x128, anchor 0.5,0.9, final
+- File: `assets/props/midden.webp`
 - Shows: a heap of bones and old belongings in mud
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.bowl`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/bowl.png`
+#### `prop.bowl`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/bowl.webp`
 - Shows: a bronze offering bowl full of coins
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.bellrope`: prop, 96x160, anchor 0.5,0.9, placeholder
-- File: `assets/props/bellrope.png`
+#### `prop.bellrope`: prop, 96x160, anchor 0.5,0.9, final
+- File: `assets/props/bellrope.webp`
 - Shows: a thick bell-rope hanging slack, knotted end frayed
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.hatch`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/hatch.png`
+#### `prop.hatch`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/hatch.webp`
 - Shows: a wooden cellar hatch with an iron ring
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.reedmark`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/reedmark.png`
+#### `prop.reedmark`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/reedmark.webp`
 - Shows: a gap in reeds marked by a knotted rag on a pole
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.shrine`: prop, 128x192, anchor 0.5,0.9, placeholder
-- File: `assets/props/shrine.png`
+#### `prop.shrine`: prop, 128x192, anchor 0.5,0.9, final
+- File: `assets/props/shrine.webp`
 - Shows: a small weathered stone fen shrine hung with sea-glass charms
 - Painted as one cell of `sheet.prop.2` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.sign`: prop, 96x160, anchor 0.5,0.9, placeholder
-- File: `assets/props/sign.png`
+#### `prop.sign`: prop, 96x160, anchor 0.5,0.9, final
+- File: `assets/props/sign.webp`
 - Shows: a rotten wooden marker post with a skull-and-wave warning carved in it
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.gibbet`: prop, 128x224, anchor 0.5,0.9, placeholder
-- File: `assets/props/gibbet.png`
+#### `prop.gibbet`: prop, 128x224, anchor 0.5,0.9, final
+- File: `assets/props/gibbet.webp`
 - Shows: an old gallows frame beside a causeway, empty noose
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.lock`: prop, 96x96, anchor 0.5,0.9, placeholder
-- File: `assets/props/lock.png`
+#### `prop.lock`: prop, 96x96, anchor 0.5,0.9, final
+- File: `assets/props/lock.webp`
 - Shows: a brass keyhole plate shaped like a bell
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.flue`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/flue.png`
+#### `prop.flue`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/flue.webp`
 - Shows: a collapsed brick flue opening, just wide enough to crawl through
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.plaque`: prop, 128x96, anchor 0.5,0.9, placeholder
-- File: `assets/props/plaque.png`
+#### `prop.plaque`: prop, 128x96, anchor 0.5,0.9, final
+- File: `assets/props/plaque.webp`
 - Shows: a bronze dedication plaque set in the floor
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.hearth`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/hearth.png`
+#### `prop.hearth`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/hearth.webp`
 - Shows: an iron brazier of glowing coals on a plank deck
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.post`: prop, 128x160, anchor 0.5,0.9, placeholder
-- File: `assets/props/post.png`
+#### `prop.post`: prop, 128x160, anchor 0.5,0.9, final
+- File: `assets/props/post.webp`
 - Shows: a row of three rotten mooring posts with children's carvings
 - Painted as one cell of `sheet.prop.3` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
@@ -1170,944 +1170,944 @@ Shared style line (portraits, the title and icons leave out the camera clause):
 - File: `assets/props/bellglow.png`
 - Drawn by `tools/gen-placeholders.mjs` on purpose and kept: not painted.
 
-#### `prop.firering`: prop, 128x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/firering.png`
+#### `prop.firering`: prop, 128x128, anchor 0.5,0.9, final
+- File: `assets/props/firering.webp`
 - Shows: a ring of blackened stones around cold grey ash, with a few charred sticks
 - Painted as one cell of `sheet.prop.4` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.skeps`: prop, 160x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/skeps.png`
+#### `prop.skeps`: prop, 160x128, anchor 0.5,0.9, final
+- File: `assets/props/skeps.webp`
 - Shows: a row of three old straw bee-skeps on a mossy wooden plank
 - Painted as one cell of `sheet.prop.4` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.boat`: prop, 224x128, anchor 0.5,0.9, placeholder
-- File: `assets/props/boat.png`
+#### `prop.boat`: prop, 224x128, anchor 0.5,0.9, final
+- File: `assets/props/boat.webp`
 - Shows: a small flat-bottomed reed boat pulled up on a bank and chained to a post
 - Painted as one cell of `sheet.prop.4` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `prop.tuningstone`: prop, 128x192, anchor 0.5,0.9, placeholder
-- File: `assets/props/tuningstone.png`
+#### `prop.tuningstone`: prop, 128x192, anchor 0.5,0.9, final
+- File: `assets/props/tuningstone.webp`
 - Shows: a waist-high standing stone carved with concentric rings, a small bronze chime hanging from an iron hook on it
 - Painted as one cell of `sheet.prop.4` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.ring`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_ring.png`
+#### `slide.ring`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_ring.webp`
 - Shows: A great bronze bell swinging in the open belfry of a marsh-town tower at dusk, birds wheeling around it, warm light in the windows below.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.break`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_break.png`
+#### `slide.break`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_break.webp`
 - Shows: A great bronze bell lying broken in two on a flooded stone floor, mist rolling in through an open archway.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.take`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_take.png`
+#### `slide.take`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_take.webp`
 - Shows: A lone cloaked traveller on a fen causeway at night carrying a glowing bronze bell-clapper like a lantern, the fog held back in a circle around them.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.ch2`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_ch2.png`
+#### `slide.ch2`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_ch2.webp`
 - Shows: A village on stilts over black water at night, every doorway lit, seen from the prow of a ferry approaching.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.ch3`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_ch3.png`
+#### `slide.ch3`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_ch3.webp`
 - Shows: A wide stone stair going down into darkness under a vaulted hall, one small pale light far below.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.compact`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_compact.png`
+#### `slide.compact`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_compact.webp`
 - Shows: A new bronze bell being hauled up on ropes in a town square in daylight, scaffolding around it, a crowd of townsfolk watching.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.rite`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_rite.png`
+#### `slide.rite`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_rite.webp`
 - Shows: A ring of villagers holding candles on a wooden pier at night, mouths open as they speak, the flames reflected in black water.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.seat`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_seat.png`
+#### `slide.seat`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_seat.webp`
 - Shows: An empty stone seat in a vast dark cavern with a thin pale rim of light around it, a worn travelling cloak laid across it.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `slide.end`: slide, 384x384, anchor 0.5,0.5, placeholder
-- File: `assets/ui/slide_end.png`
+#### `slide.end`: slide, 384x384, anchor 0.5,0.5, final
+- File: `assets/ui/slide_end.webp`
 - Shows: A cracked bronze bell half-sunk among marsh reeds at dawn, a grey heron standing beside it, soft gold light.
 - Painted as one cell of `sheet.slide.1` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `doll.light`: doll, 512x768, anchor 0.5,0.5, placeholder
-- File: `assets/ui/doll_light.png`
+#### `doll.light`: doll, 512x768, anchor 0.5,0.5, final
+- File: `assets/ui/doll_light.webp`
 - Shows: Inventory paper-doll figure, front view, neutral standing pose, wearing cloth robes or a travelling coat. Muted, slightly desaturated so item icons read on top.
 - Painted as one cell of `sheet.doll` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `doll.medium`: doll, 512x768, anchor 0.5,0.5, placeholder
-- File: `assets/ui/doll_medium.png`
+#### `doll.medium`: doll, 512x768, anchor 0.5,0.5, final
+- File: `assets/ui/doll_medium.webp`
 - Shows: Inventory paper-doll figure, front view, neutral standing pose, wearing boiled leather with reed lacing. Muted, slightly desaturated so item icons read on top.
 - Painted as one cell of `sheet.doll` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
-#### `doll.heavy`: doll, 512x768, anchor 0.5,0.5, placeholder
-- File: `assets/ui/doll_heavy.png`
+#### `doll.heavy`: doll, 512x768, anchor 0.5,0.5, final
+- File: `assets/ui/doll_heavy.webp`
 - Shows: Inventory paper-doll figure, front view, neutral standing pose, wearing ring-mail and plate with a helm. Muted, slightly desaturated so item icons read on top.
 - Painted as one cell of `sheet.doll` (`tools/art-sheets-more.json`; templates in `tools/art-style.mjs`).
 
 
 ### P4: icons (145)
 
-#### `ic.ab.v_bash`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_bash.png`
+#### `ic.ab.v_bash`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_bash.webp`
 - Shows: a round shield thrust forward with a burst of impact sparks
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_challenge`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_challenge.png`
+#### `ic.ab.v_challenge`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_challenge.webp`
 - Shows: a raised gauntlet fist with a small torn banner behind it
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_cleave`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_cleave.png`
+#### `ic.ab.v_cleave`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_cleave.webp`
 - Shows: a broad sword leaving one wide curved arc
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_bulwark`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_bulwark.png`
+#### `ic.ab.v_bulwark`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_bulwark.webp`
 - Shows: a tall tower shield planted in the ground
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_punish`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_punish.png`
+#### `ic.ab.v_punish`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_punish.webp`
 - Shows: a heavy hammer coming down on a cracked stone
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_secondwind`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_secondwind.png`
+#### `ic.ab.v_secondwind`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_secondwind.webp`
 - Shows: a spiral of wind curling around a small red heart
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_warcry`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_warcry.png`
+#### `ic.ab.v_warcry`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_warcry.webp`
 - Shows: a war horn with bold rays of sound
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_undying`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_undying.png`
+#### `ic.ab.v_undying`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_undying.webp`
 - Shows: a cracked shield held together by an iron band
 - Made as part of `sheet.ab.v.1` (see "Icon sheets" below).
 
-#### `ic.ab.v_quake`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_quake.png`
+#### `ic.ab.v_quake`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_quake.webp`
 - Shows: a fist striking the ground, cracks radiating outward
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_exec`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_exec.png`
+#### `ic.ab.v_exec`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_exec.webp`
 - Shows: a sword driven point-down through a broken helm
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_backstab`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_backstab.png`
+#### `ic.ab.s_backstab`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_backstab.webp`
 - Shows: a dagger piercing a cloak from behind
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_veil`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_veil.png`
+#### `ic.ab.s_veil`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_veil.webp`
 - Shows: a puff of smoke with one half-hidden eye
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_poison`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_poison.png`
+#### `ic.ab.s_poison`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_poison.webp`
 - Shows: a dagger dripping green venom
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_opportunist`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_opportunist.png`
+#### `ic.ab.s_opportunist`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_opportunist.webp`
 - Shows: a sharp eye peering through a narrow gap
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_hamstring`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_hamstring.png`
+#### `ic.ab.s_hamstring`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_hamstring.webp`
 - Shows: a blade slashing behind a boot heel
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_evasion`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_evasion.png`
+#### `ic.ab.s_evasion`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_evasion.webp`
 - Shows: an eel slipping out of a closing fist
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_flurry`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_flurry.png`
+#### `ic.ab.s_flurry`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_flurry.webp`
 - Shows: three daggers with streaks of motion
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_dirty`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_dirty.png`
+#### `ic.ab.s_dirty`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_dirty.webp`
 - Shows: a hand flinging a cloud of grit
 - Made as part of `sheet.ab.s.1` (see "Icon sheets" below).
 
-#### `ic.ab.s_mark`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_mark.png`
+#### `ic.ab.s_mark`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_mark.webp`
 - Shows: a ring of dripping black ink drawn around a heart
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_vanish`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_vanish.png`
+#### `ic.ab.s_vanish`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_vanish.webp`
 - Shows: an empty hood dissolving into mist
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_knell`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_knell.png`
+#### `ic.ab.c_knell`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_knell.webp`
 - Shows: a small bell with one bold ring of sound
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_dirge`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_dirge.png`
+#### `ic.ab.c_dirge`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_dirge.webp`
 - Shows: a bell hung with black ribbons, low waves of sound beneath
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_lull`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_lull.png`
+#### `ic.ab.c_lull`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_lull.webp`
 - Shows: a crescent moon cradling a small bell above a closed eye
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_resonance`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_resonance.png`
+#### `ic.ab.c_resonance`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_resonance.webp`
 - Shows: a tuning fork inside concentric rings
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_shatter`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_shatter.png`
+#### `ic.ab.c_shatter`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_shatter.webp`
 - Shows: a tuning fork shattering a crystal
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_tempo`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_tempo.png`
+#### `ic.ab.c_tempo`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_tempo.webp`
 - Shows: a metronome with quick tick marks
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_toll`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_toll.png`
+#### `ic.ab.c_toll`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_toll.webp`
 - Shows: a great bell seen mouth-on, ringed by jagged shock waves
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_ward`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_ward.png`
+#### `ic.ab.c_ward`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_ward.webp`
 - Shows: a small chime inside a protective circle of light
 - Made as part of `sheet.ab.c.1` (see "Icon sheets" below).
 
-#### `ic.ab.c_cataclysm`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_cataclysm.png`
+#### `ic.ab.c_cataclysm`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_cataclysm.webp`
 - Shows: three bells together above ground split by rings of force
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_crescendo`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_crescendo.png`
+#### `ic.ab.c_crescendo`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_crescendo.webp`
 - Shows: sound waves growing larger from left to right
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_mend`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_mend.png`
+#### `ic.ab.m_mend`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_mend.webp`
 - Shows: two cupped hands holding a soft light
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_rebuke`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_rebuke.png`
+#### `ic.ab.m_rebuke`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_rebuke.webp`
 - Shows: an open palm pushing out a burst of light
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_hymn`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_hymn.png`
+#### `ic.ab.m_hymn`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_hymn.webp`
 - Shows: an open hymn book with light rising and a small shield above
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_smite`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_smite.png`
+#### `ic.ab.m_smite`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_smite.webp`
 - Shows: a burning brand held upright
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_circle`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_circle.png`
+#### `ic.ab.m_circle`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_circle.webp`
 - Shows: a ring of light wreathed with small leaves
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_rally`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_rally.png`
+#### `ic.ab.m_rally`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_rally.webp`
 - Shows: one hand pulling another hand up
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_aegis`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_aegis.png`
+#### `ic.ab.m_aegis`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_aegis.webp`
 - Shows: a glowing kite shield with a halo ring
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_censure`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_censure.png`
+#### `ic.ab.m_censure`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_censure.webp`
 - Shows: a pointing finger and a stern ray striking down
 - Made as part of `sheet.ab.m.1` (see "Icon sheets" below).
 
-#### `ic.ab.m_miracle`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_miracle.png`
+#### `ic.ab.m_miracle`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_miracle.webp`
 - Shows: a brilliant star above an open palm
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_radiance`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_radiance.png`
+#### `ic.ab.m_radiance`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_radiance.webp`
 - Shows: a sun disc with soft rays
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_lunge`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_lunge.png`
+#### `ic.ab.e_lunge`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_lunge.webp`
 - Shows: a snarling hound's jaws mid-leap
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_net`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_net.png`
+#### `ic.ab.e_net`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_net.webp`
 - Shows: a weighted net spreading open
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_aimed`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_aimed.png`
+#### `ic.ab.e_aimed`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_aimed.webp`
 - Shows: an arrow drawn back on a bowstring, the head glinting
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_grasp`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_grasp.png`
+#### `ic.ab.e_grasp`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_grasp.webp`
 - Shows: a hand of pale mist closing around a small glowing note
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_drain`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_drain.png`
+#### `ic.ab.e_drain`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_drain.webp`
 - Shows: a leech's ringed mouth
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_unvoice`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_unvoice.png`
+#### `ic.ab.e_unvoice`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_unvoice.webp`
 - Shows: a bell with no clapper, crossed by a band of mist
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_slam`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_slam.png`
+#### `ic.ab.e_slam`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_slam.webp`
 - Shows: a bell-headed hammer crashing down
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_sweep`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_sweep.png`
+#### `ic.ab.e_sweep`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_sweep.webp`
 - Shows: a chain whipping in a wide arc
 - Made as part of `sheet.ab.e.1` (see "Icon sheets" below).
 
-#### `ic.ab.e_brood`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_brood.png`
+#### `ic.ab.e_brood`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_brood.webp`
 - Shows: a cluster of small black leeches around a pale egg sac
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_spit`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_spit.png`
+#### `ic.ab.e_spit`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_spit.webp`
 - Shows: a gout of mud in flight, dripping
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_toll`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_toll.png`
+#### `ic.ab.e_toll`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_toll.webp`
 - Shows: a cracked bell giving off rings of darkness
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_stillness`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_stillness.png`
+#### `ic.ab.e_stillness`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_stillness.webp`
 - Shows: a small human silhouette frozen inside a pale ring
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_call`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_call.png`
+#### `ic.ab.e_call`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_call.webp`
 - Shows: a horn of mist with grey figures rising from it
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_holdline`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_holdline.png`
+#### `ic.ab.v_holdline`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_holdline.webp`
 - Shows: three shields overlapping in a row
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_ironhide`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_ironhide.png`
+#### `ic.ab.v_ironhide`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_ironhide.webp`
 - Shows: a breastplate of riveted iron scales
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_sunder`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_sunder.png`
+#### `ic.ab.v_sunder`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_sunder.webp`
 - Shows: an axe splitting a shield in two
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_master`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_master.png`
+#### `ic.ab.v_master`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_master.webp`
 - Shows: a crossed sword and hammer inside a laurel wreath
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_avalanche`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_avalanche.png`
+#### `ic.ab.v_avalanche`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_avalanche.webp`
 - Shows: boulders tumbling down a slope
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.v_lastwall`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_v_lastwall.png`
+#### `ic.ab.v_lastwall`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_v_lastwall.webp`
 - Shows: a lone battlement with a tattered banner, still standing
 - Made as part of `sheet.ab.v.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_garrote`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_garrote.png`
+#### `ic.ab.s_garrote`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_garrote.webp`
 - Shows: a wire pulled taut between two wooden handles
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_aim`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_aim.png`
+#### `ic.ab.s_aim`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_aim.webp`
 - Shows: an arrowhead centred in three thin rings
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_fan`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_fan.png`
+#### `ic.ab.s_fan`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_fan.webp`
 - Shows: five small knives spread like a fan
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_ghost`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_ghost.png`
+#### `ic.ab.s_ghost`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_ghost.webp`
 - Shows: a single pale footprint fading on dark ground
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_assassinate`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_assassinate.png`
+#### `ic.ab.s_assassinate`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_assassinate.webp`
 - Shows: a black dagger over a cracked crown
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.s_predator`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_s_predator.png`
+#### `ic.ab.s_predator`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_s_predator.webp`
 - Shows: a heron's head in profile, sharp eye, beak forward
 - Made as part of `sheet.ab.s.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_rupture`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_rupture.png`
+#### `ic.ab.c_rupture`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_rupture.webp`
 - Shows: a wave of sound cracking a shield
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_deepvoice`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_deepvoice.png`
+#### `ic.ab.c_deepvoice`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_deepvoice.webp`
 - Shows: a huge bell seen from below, its throat dark
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_thunder`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_thunder.png`
+#### `ic.ab.c_thunder`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_thunder.webp`
 - Shows: a lightning bolt bursting out of a bell
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_composure`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_composure.png`
+#### `ic.ab.c_composure`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_composure.webp`
 - Shows: a steady candle flame inside a still ring
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_requiem`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_requiem.png`
+#### `ic.ab.c_requiem`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_requiem.webp`
 - Shows: a bell above a row of small grave candles, long rays
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.c_overtone`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_c_overtone.png`
+#### `ic.ab.c_overtone`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_c_overtone.webp`
 - Shows: a tuning fork with a fainter echo of itself above it
 - Made as part of `sheet.ab.c.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_benediction`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_benediction.png`
+#### `ic.ab.m_benediction`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_benediction.webp`
 - Shows: a hand raised in blessing, motes of light falling
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_devotion`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_devotion.png`
+#### `ic.ab.m_devotion`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_devotion.webp`
 - Shows: a single candle with a steady flame tied with a ribbon
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_massward`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_massward.png`
+#### `ic.ab.m_massward`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_massward.webp`
 - Shows: a dome of light over three small figures
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_martyr`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_martyr.png`
+#### `ic.ab.m_martyr`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_martyr.webp`
 - Shows: a heart wrapped in thorns, shining
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_dawn`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_dawn.png`
+#### `ic.ab.m_dawn`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_dawn.webp`
 - Shows: a sun rising over still water with long rays
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.m_halo`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_m_halo.png`
+#### `ic.ab.m_halo`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_m_halo.webp`
 - Shows: a bright ring floating above a bowed hood
 - Made as part of `sheet.ab.m.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_namefall`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_namefall.png`
+#### `ic.ab.e_namefall`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_namefall.webp`
 - Shows: tiny scraps of parchment falling like rain
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_wave`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_wave.png`
+#### `ic.ab.e_wave`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_wave.webp`
 - Shows: a flat pale ripple spreading over black water
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.ab.e_call2`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/ab_e_call2.png`
+#### `ic.ab.e_call2`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/ab_e_call2.webp`
 - Shows: shards of darkness breaking away from a black sphere
 - Made as part of `sheet.ab.e.2` (see "Icon sheets" below).
 
-#### `ic.it.militia_blade`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_militia_blade.png`
+#### `ic.it.militia_blade`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_militia_blade.webp`
 - Shows: a plain short sword with a small stamp on the blade
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.bell_hammer`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_bell_hammer.png`
+#### `ic.it.bell_hammer`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_bell_hammer.webp`
 - Shows: a bell-striker hammer with a worn felt head
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.fen_knives`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_fen_knives.png`
+#### `ic.it.fen_knives`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_fen_knives.webp`
 - Shows: a matched pair of slim gutting knives, crossed
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.yew_bow`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_yew_bow.png`
+#### `ic.it.yew_bow`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_yew_bow.webp`
 - Shows: a simple yew shortbow
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.ash_staff`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_ash_staff.png`
+#### `ic.it.ash_staff`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_ash_staff.webp`
 - Shows: a tall ash stave topped with a small brass ring
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.plank_shield`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_plank_shield.png`
+#### `ic.it.plank_shield`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_plank_shield.webp`
 - Shows: a round shield of three rough planks with a rope handle
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.toll_mail`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_toll_mail.png`
+#### `ic.it.toll_mail`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_toll_mail.webp`
 - Shows: a ring-mail shirt with brick-red trim
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.reed_leathers`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_reed_leathers.png`
+#### `ic.it.reed_leathers`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_reed_leathers.webp`
 - Shows: a boiled-leather jerkin laced with split reed
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.chorister_robe`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_chorister_robe.png`
+#### `ic.it.chorister_robe`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_chorister_robe.webp`
 - Shows: a folded undyed wool robe with a pale blue stole
 - Made as part of `sheet.it.1` (see "Icon sheets" below).
 
-#### `ic.it.eel_hooks`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_eel_hooks.png`
+#### `ic.it.eel_hooks`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_eel_hooks.webp`
 - Shows: a pair of barbed eel hooks
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.reedpipe_staff`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_reedpipe_staff.png`
+#### `ic.it.reedpipe_staff`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_reedpipe_staff.webp`
 - Shows: a hollow reed stave drilled with finger holes
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.toll_coat`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_toll_coat.png`
+#### `ic.it.toll_coat`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_toll_coat.webp`
 - Shows: a coat of scales over dark oilcloth
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.eelskin_jack`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_eelskin_jack.png`
+#### `ic.it.eelskin_jack`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_eelskin_jack.webp`
 - Shows: a slick black eelskin jacket
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.waxed_cassock`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_waxed_cassock.png`
+#### `ic.it.waxed_cassock`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_waxed_cassock.webp`
 - Shows: a dark waxed cassock with a high collar
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.reckoner`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_reckoner.png`
+#### `ic.it.reckoner`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_reckoner.webp`
 - Shows: a heavy falchion with tally notches cut along its spine
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.reedwhisper`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_reedwhisper.png`
+#### `ic.it.reedwhisper`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_reedwhisper.webp`
 - Shows: a slender dark bow wrapped with reed cord
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.lantern`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_lantern.png`
+#### `ic.it.lantern`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_lantern.webp`
 - Shows: an old ferryman's lantern, lit amber
 - Made as part of `sheet.it.2` (see "Icon sheets" below).
 
-#### `ic.it.saltglass`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_saltglass.png`
+#### `ic.it.saltglass`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_saltglass.webp`
 - Shows: a piece of sea-glass on a cord
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.signet`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_signet.png`
+#### `ic.it.signet`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_signet.webp`
 - Shows: a heavy signet ring with a gate on its seal
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.mirehide`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_mirehide.png`
+#### `ic.it.mirehide`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_mirehide.webp`
 - Shows: a cuirass of pale, slick leathery hide
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.wick`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_wick.png`
+#### `ic.it.wick`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_wick.webp`
 - Shows: two thin blades: a candle-lighter and a snuffer
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.buckler`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_buckler.png`
+#### `ic.it.buckler`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_buckler.webp`
 - Shows: a small buckler hammered from the rim of a bell
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.drowned_hammer`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_drowned_hammer.png`
+#### `ic.it.drowned_hammer`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_drowned_hammer.webp`
 - Shows: a great verdigris bell-hammer dripping water
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.fork`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_fork.png`
+#### `ic.it.fork`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_fork.webp`
 - Shows: a large bronze tuning fork
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.vestment`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_vestment.png`
+#### `ic.it.vestment`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_vestment.webp`
 - Shows: an embroidered bronze-green choir vestment
 - Made as part of `sheet.it.3` (see "Icon sheets" below).
 
-#### `ic.it.stillwater`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_stillwater.png`
+#### `ic.it.stillwater`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_stillwater.webp`
 - Shows: a pale longbow strung with bronze wire
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.shard`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_shard.png`
+#### `ic.it.shard`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_shard.webp`
 - Shows: a jagged sliver of bell-bronze
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.brass_plate`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_brass_plate.png`
+#### `ic.it.brass_plate`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_brass_plate.webp`
 - Shows: a stack of riveted brass armour plates
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.tams_badge_worn`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_tams_badge_worn.png`
+#### `ic.it.tams_badge_worn`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_tams_badge_worn.webp`
 - Shows: a brightly polished brass gate badge on a cord
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.tongue_shard`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_tongue_shard.png`
+#### `ic.it.tongue_shard`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_tongue_shard.webp`
 - Shows: a fragment of a bell clapper, glowing faintly
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.tonic`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_tonic.png`
+#### `ic.it.tonic`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_tonic.webp`
 - Shows: a small stoppered bottle of murky green tonic
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.bright_tonic`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_bright_tonic.png`
+#### `ic.it.bright_tonic`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_bright_tonic.webp`
 - Shows: a stoppered bottle of glowing amber tonic
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.writ`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_writ.png`
+#### `ic.it.writ`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_writ.webp`
 - Shows: a folded writ sealed with grey wax
 - Made as part of `sheet.it.4` (see "Icon sheets" below).
 
-#### `ic.it.reliquary_key`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_reliquary_key.png`
+#### `ic.it.reliquary_key`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_reliquary_key.webp`
 - Shows: a small brass key shaped like a bell clapper
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.vault_key`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_vault_key.png`
+#### `ic.it.vault_key`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_vault_key.webp`
 - Shows: a bronze disc cast with concentric rings
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.ledger`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_ledger.png`
+#### `ic.it.ledger`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_ledger.webp`
 - Shows: a thick ledger with a brass clasp
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.tams_badge`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_tams_badge.png`
+#### `ic.it.tams_badge`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_tams_badge.webp`
 - Shows: a tarnished green brass gate badge
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.short_weights`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_short_weights.png`
+#### `ic.it.short_weights`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_short_weights.webp`
 - Shows: a set of small market weights on a tray
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.vestment_plain`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_vestment_plain.png`
+#### `ic.it.vestment_plain`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_vestment_plain.webp`
 - Shows: a folded blue reed-cloth wrap with a knotted hem
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.heronbill`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_heronbill.png`
+#### `ic.it.heronbill`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_heronbill.webp`
 - Shows: a short spear with a long narrow beak-like blade
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.mooring_pins`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_mooring_pins.png`
+#### `ic.it.mooring_pins`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_mooring_pins.webp`
 - Shows: two bronze mooring pins, crossed
 - Made as part of `sheet.it.5` (see "Icon sheets" below).
 
-#### `ic.it.mereglass`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_mereglass.png`
+#### `ic.it.mereglass`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_mereglass.webp`
 - Shows: a bow with translucent pale horn limbs
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.namekeepers_reed`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_namekeepers_reed.png`
+#### `ic.it.namekeepers_reed`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_namekeepers_reed.webp`
 - Shows: a tall reed staff cut with many small notches
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.stiltwarden_plate`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_stiltwarden_plate.png`
+#### `ic.it.stiltwarden_plate`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_stiltwarden_plate.webp`
 - Shows: armour of lacquered reed over bronze scales
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.brassweave`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_brassweave.png`
+#### `ic.it.brassweave`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_brassweave.webp`
 - Shows: a coat knitted from brass wire
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.speakers_mantle`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_speakers_mantle.png`
+#### `ic.it.speakers_mantle`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_speakers_mantle.webp`
 - Shows: a mantle of heron feathers stitched with blue thread
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.tide_door`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_tide_door.png`
+#### `ic.it.tide_door`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_tide_door.webp`
 - Shows: a small iron sluice-gate fitted with a strap, used as a shield
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.oons_knot`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_oons_knot.png`
+#### `ic.it.oons_knot`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_oons_knot.webp`
 - Shows: a looped cord tied with many knots
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.name_stone`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_name_stone.png`
+#### `ic.it.name_stone`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_name_stone.webp`
 - Shows: a worn shard of stone with faint grooves
 - Made as part of `sheet.it.6` (see "Icon sheets" below).
 
-#### `ic.it.unsung_blade`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_unsung_blade.png`
+#### `ic.it.unsung_blade`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_unsung_blade.webp`
 - Shows: a dark, unadorned greatsword
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.quieter`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_quieter.png`
+#### `ic.it.quieter`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_quieter.webp`
 - Shows: two matched black daggers, one slightly smaller
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.last_breath`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_last_breath.png`
+#### `ic.it.last_breath`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_last_breath.webp`
 - Shows: a pale bow strung with a single silver hair
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.eighth_reed`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_eighth_reed.png`
+#### `ic.it.eighth_reed`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_eighth_reed.webp`
 - Shows: a dark reed stave bound with eight rings
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.stillplate`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_stillplate.png`
+#### `ic.it.stillplate`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_stillplate.webp`
 - Shows: a dark, unmarked plate cuirass
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.deepskin`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_deepskin.png`
+#### `ic.it.deepskin`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_deepskin.webp`
 - Shows: armour of blue-black hide with a faint sheen
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.listeners_shroud`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_listeners_shroud.png`
+#### `ic.it.listeners_shroud`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_listeners_shroud.webp`
 - Shows: a pale grey shroud-robe, almost translucent
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.first_name`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_first_name.png`
+#### `ic.it.first_name`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_first_name.webp`
 - Shows: a small ancient clay tablet with one worn groove, softly glowing
 - Made as part of `sheet.it.7` (see "Icon sheets" below).
 
-#### `ic.it.musters_badge`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_musters_badge.png`
+#### `ic.it.musters_badge`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_musters_badge.webp`
 - Shows: a brass whistle on a cord
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.third_share`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_third_share.png`
+#### `ic.it.third_share`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_third_share.webp`
 - Shows: a small blank brass name-plate with two screw holes
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.eighth_fork`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_eighth_fork.png`
+#### `ic.it.eighth_fork`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_eighth_fork.webp`
 - Shows: a small hand-cut tuning fork
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.orchard_heart`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_orchard_heart.png`
+#### `ic.it.orchard_heart`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_orchard_heart.webp`
 - Shows: a mechanical heart of brass and applewood with one blossom
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.name_wax`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_name_wax.png`
+#### `ic.it.name_wax`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_name_wax.webp`
 - Shows: a lump of old beeswax marked with honeycomb
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.grand_tonic`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_grand_tonic.png`
+#### `ic.it.grand_tonic`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_grand_tonic.webp`
 - Shows: a tall flask of pale golden cordial with a reed stopper
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.moor_post`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_moor_post.png`
+#### `ic.it.moor_post`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_moor_post.webp`
 - Shows: a short length of carved pier timber
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
-#### `ic.it.stair_key`: icon, 128x128, anchor 0.5,0.5, placeholder
-- File: `assets/icons/it_stair_key.png`
+#### `ic.it.stair_key`: icon, 128x128, anchor 0.5,0.5, final
+- File: `assets/icons/it_stair_key.webp`
 - Shows: a wax seal stamped with a heron
 - Made as part of `sheet.it.8` (see "Icon sheets" below).
 
 
 ### P5: small UI glyphs (26)
 
-#### `ic.st.stun`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_stun.png`
+#### `ic.st.stun`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_stun.webp`
 - Shows: three small stars circling a dented helm (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.sleep`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_sleep.png`
+#### `ic.st.sleep`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_sleep.webp`
 - Shows: a closed eye under a crescent moon (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.slow`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_slow.png`
+#### `ic.st.slow`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_slow.webp`
 - Shows: a boot chained to a weight (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.blind`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_blind.png`
+#### `ic.st.blind`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_blind.webp`
 - Shows: an eye covered by a strip of cloth (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.poison`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_poison.png`
+#### `ic.st.poison`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_poison.webp`
 - Shows: a single venom drop (green)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.taunt`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_taunt.png`
+#### `ic.st.taunt`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_taunt.webp`
 - Shows: a pointing gauntlet (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.silence`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_silence.png`
+#### `ic.st.silence`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_silence.webp`
 - Shows: a mouth sealed by a bar (red)
 - Made as part of `sheet.st.1` (see "Icon sheets" below).
 
-#### `ic.st.sundered`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_sundered.png`
+#### `ic.st.sundered`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_sundered.webp`
 - Shows: a shield cracked in two (red)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.marked`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_marked.png`
+#### `ic.st.marked`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_marked.webp`
 - Shows: a target ring (red)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.guardUp`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_guardUp.png`
+#### `ic.st.guardUp`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_guardUp.webp`
 - Shows: a shield with an upward chevron (teal)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.accUp`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_accUp.png`
+#### `ic.st.accUp`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_accUp.webp`
 - Shows: a sword with an upward chevron (teal)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.evasive`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_evasive.png`
+#### `ic.st.evasive`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_evasive.webp`
 - Shows: a swirl of smoke (teal)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.shield`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_shield.png`
+#### `ic.st.shield`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_shield.webp`
 - Shows: a glowing protective ring (teal)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ic.st.hidden`: icon, 64x64, anchor 0.5,0.5, placeholder
-- File: `assets/icons/st_hidden.png`
+#### `ic.st.hidden`: icon, 64x64, anchor 0.5,0.5, final
+- File: `assets/icons/st_hidden.webp`
 - Shows: a dotted outline of a hood (teal)
 - Made as part of `sheet.st.2` (see "Icon sheets" below).
 
-#### `ui.ic.pause`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_pause.png`
+#### `ui.ic.pause`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_pause.webp`
 - Shows: pause: two thick vertical bars
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.play`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_play.png`
+#### `ui.ic.play`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_play.webp`
 - Shows: play: a solid triangle pointing right
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.speed`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_speed.png`
+#### `ui.ic.speed`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_speed.webp`
 - Shows: fast-forward: two solid triangles pointing right
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.highlight`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_highlight.png`
+#### `ui.ic.highlight`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_highlight.webp`
 - Shows: an eye with short rays around it
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.journal`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_journal.png`
+#### `ui.ic.journal`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_journal.webp`
 - Shows: an open book
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.inventory`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_inventory.png`
+#### `ui.ic.inventory`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_inventory.webp`
 - Shows: a satchel with a buckle
 - Made as part of `sheet.ui.1` (see "Icon sheets" below).
 
-#### `ui.ic.map`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_map.png`
+#### `ui.ic.map`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_map.webp`
 - Shows: a folded map with a location pin
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
-#### `ui.ic.menu`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_menu.png`
+#### `ui.ic.menu`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_menu.webp`
 - Shows: a cog wheel
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
-#### `ui.ic.all`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_all.png`
+#### `ui.ic.all`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_all.webp`
 - Shows: four small figures standing together
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
-#### `ui.ic.log`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_log.png`
+#### `ui.ic.log`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_log.webp`
 - Shows: a scroll with three lines
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
-#### `ui.ic.sheet`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_sheet.png`
+#### `ui.ic.sheet`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_sheet.webp`
 - Shows: a head-and-shoulders figure beside three short lines
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
-#### `ui.ic.close`: icon, 96x96, anchor 0.5,0.5, placeholder
-- File: `assets/ui/ic_close.png`
+#### `ui.ic.close`: icon, 96x96, anchor 0.5,0.5, final
+- File: `assets/ui/ic_close.webp`
 - Shows: a thick X
 - Made as part of `sheet.ui.2` (see "Icon sheets" below).
 
