@@ -32,7 +32,7 @@ export default {
     ['path', 'mud', [[84, 15], [84, 11]], 2],
   ],
   // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
-  clutter: [[21, 24, 5, 1]],
+  clutter: [[21, 24, 5, 2]],
   props: [
     { type: 'wreck', x: 21, y: 24, w: 7, h: 3, label: "Ansel's ferry (wreck)" },
     { type: 'deadtree', x: 5, y: 11 }, { type: 'deadtree', x: 16, y: 7 }, { type: 'deadtree', x: 26, y: 8 }, { type: 'deadtree', x: 27, y: 17 },
@@ -73,7 +73,7 @@ export default {
   encounters: [
     { id: 'fen_hounds', aggro: 7, enemies: [{ def: 'hound', x: 22, y: 12 }, { def: 'hound', x: 24, y: 13 }, { def: 'hound', x: 23, y: 10 }],
       partyStart: [15, 14], sim: { level: 2, tier: 0 }, target: [0.92, 0.99], note: 'First full-party fight. Should feel easy.' },
-    { id: 'fen_wreck', aggro: 5, enemies: [{ def: 'leech', x: 22, y: 25 }, { def: 'leech', x: 25, y: 26 }, { def: 'leech', x: 27, y: 24 }],
+    { id: 'fen_wreck', aggro: 5, enemies: [{ def: 'leech', x: 22, y: 27 }, { def: 'leech', x: 25, y: 26 }, { def: 'leech', x: 27, y: 24 }],
       partyStart: [19, 22], sim: { level: 2, tier: 0 }, target: [0.9, 0.99], note: 'Optional. Teaches poison.' },
     { id: 'fen_bridge', aggro: 0, talk: 'hesk', enemies: [{ def: 'hesk', x: 42, y: 16 }, { def: 'deserter', x: 43, y: 14 }, { def: 'deserter', x: 43, y: 18 }, { def: 'archer', x: 46, y: 15 }, { def: 'archer', x: 46, y: 17 }],
       partyStart: [37, 16], onWin: 'flag:bridge_clear flag:hesk_dead quest:bridge:done:fight give:signet dialogue:hesk_dead',

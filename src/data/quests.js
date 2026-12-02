@@ -7,7 +7,7 @@ export const QUESTS = {
       1: { text: 'Examine the Low Bell in the tower plaza.', marker: { area: 'brinemoor', ref: 'low_bell' } },
       2: { text: 'Tell Reeve Aldith what came out of the bell tower.', marker: { area: 'brinemoor', ref: 'reeve' } },
       3: { text: 'Take the Reeve\'s writ to Sergeant Odo at the East Gate.', marker: { area: 'brinemoor', ref: 'odo', alt: 'east' } },
-      4: { text: 'Cross the river in the Fenward. Gallows Bridge is the only crossing anyone admits to.', marker: { area: 'fenward', x: 45, y: 16 } },
+      4: { text: 'Cross the river in the Fenward. Gallows Bridge is the only crossing anyone admits to.', marker: { area: 'fenward', x: 54, y: 16 } },
       5: { text: 'Follow the causeway east to the Drowned Foundry.', marker: { area: 'fenward', x: 94, y: 16 } },
       6: { text: 'Enter the Drowned Foundry.', marker: { area: 'foundry', x: 24, y: 60 } },
       7: { text: 'Find the Bell Vault at the top of the Foundry.', marker: { area: 'foundry', x: 24, y: 14 } },

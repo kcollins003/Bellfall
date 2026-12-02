@@ -63,7 +63,7 @@ export function buildArea(def) {
     if (!d.walk) for (let j = p.y; j < p.y + ph; j++) for (let i = p.x; i < p.x + pw; i++) { if (i < 0 || j < 0 || i >= w || j >= h) continue; walk[j * w + i] = 0; if (d.opaque) opaque[j * w + i] = 1; }
     if (d.tall) {
       const wide = d.wide || 0;
-      occluders.push({ x: (p.x - wide) * CELL, y: (p.y - d.tall) * CELL, w: (pw + wide * 2) * CELL, h: (d.tall + (d.opaque ? 0 : ph - 0.1)) * CELL, baseY: (p.y + (d.opaque ? 0 : ph - 0.1)) * CELL });
+      occluders.push({ soft: !d.opaque, leafy: p.type === 'tree', x: (p.x - wide) * CELL, y: (p.y - d.tall) * CELL, w: (pw + wide * 2) * CELL, h: (d.tall + (d.opaque ? 0 : ph - 0.1)) * CELL, baseY: (p.y + (d.opaque ? 0 : ph - 0.1)) * CELL });
     }
   }
   // Things the painter put in the picture that the plan never had (a drying rack, barrels, a pool moved across the room):
@@ -74,6 +74,10 @@ export function buildArea(def) {
   return { w, h, terrain, grid: { w, h, walk, opaque }, occluders, props };
 }
 
+/** Things one uses that lie flat, hang, or are part of a wall: they can be walked over. Everything else that stands in the world (chests, shrines, stones) is in the way. */
+export const FLAT_PROPS = new Set(['prop.bellrope', 'prop.hatch', 'prop.reedmark', 'prop.lock', 'prop.plaque', 'prop.bellglow', 'prop.firering', 'prop.flue']);
+/** The cells taken up by an area's standing chests and fixtures (ones that are always there). */
+export const solidCells = def => [...(def.containers || []), ...(def.interactables || [])].filter(o => !o.showIf && o.solid !== false && !FLAT_PROPS.has(o.sprite)).map(o => [o.x, o.y]);
 /** Rect of cells covered by a gate (door / barricade) definition. */
 export function gateCells(g) {
   const out = [];

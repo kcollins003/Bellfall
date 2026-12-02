@@ -21,13 +21,40 @@ export function createRenderer(canvas) {
   }
   const size = () => ({ W, H });
 
-  function drawChunkSlice(rt, sx, sy, sw, sh) {
+  // A tree or a pillar hides what walks behind it, but only where there is tree: the slice of painting is cut to the
+  // shape of the thing by how unlike the ground around it each pixel is, so the party shows between the branches.
+  const cutouts = new Map();
+  function cutout(rt, oc, k) {
+    const key = rt.def.id + ':' + k; if (cutouts.has(key)) return cutouts.get(key);
+    const w = Math.round(oc.w), h = Math.round(oc.h), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); let img;
+    try { x.translate(-oc.x, -oc.y); drawChunkSlice(rt, oc.x, oc.y, w, h, x); x.setTransform(1, 0, 0, 1, 0, 0); img = x.getImageData(0, 0, w, h); } catch (e) { cutouts.set(key, null); return null; }
+    const d = img.data, n = w * h, lum = new Float32Array(n), edge = [];
+    for (let i = 0; i < n; i++) lum[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
+    for (let y = 0; y < h; y++) for (const xx of [0, 1, 2, w - 3, w - 2, w - 1]) edge.push(y * w + xx);     // the ground, as seen down both sides
+    const med = ch => { const v = edge.map(i => d[i * 4 + ch]).sort((a, b) => a - b); return v[v.length >> 1]; }, g0 = [med(0), med(1), med(2)];
+    // local brightness: a wide box blur (two passes of running sums)
+    const R = 9, tmp = new Float32Array(n), blur = new Float32Array(n);
+    for (let y = 0; y < h; y++) { let a = 0, cnt = 0; for (let xx = -R; xx < w; xx++) { const add = xx + R; if (add < w) { a += lum[y * w + add]; cnt++; } const sub = xx - R - 1; if (sub >= 0) { a -= lum[y * w + sub]; cnt--; } if (xx >= 0) tmp[y * w + xx] = a / cnt; } }
+    for (let xx = 0; xx < w; xx++) { let a = 0, cnt = 0; for (let y = -R; y < h; y++) { const add = y + R; if (add < h) { a += tmp[add * w + xx]; cnt++; } const sub = y - R - 1; if (sub >= 0) { a -= tmp[sub * w + xx]; cnt--; } if (y >= 0) blur[y * w + xx] = a / cnt; } }
+    const sm = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a))), al = new Float32Array(n);
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+      const i = y * w + xx, o = i * 4, dist = Math.hypot(d[o] - g0[0], d[o + 1] - g0[1], d[o + 2] - g0[2]);
+      let a = Math.max(sm(dist, 38, 78), sm(blur[i] - lum[i], 7, 20));                                          // unlike the ground, or darker than what is round it (a branch)
+      if (oc.leafy) { const ex = (xx - w / 2) / (w * 0.4), ey = (y - h * 0.36) / (h * 0.34); a = Math.max(a, 0.5 * sm(1 - (ex * ex + ey * ey), 0, 0.5)); }   // a crown of leaves is never quite clear
+      al[i] = a * sm(Math.min(xx, w - 1 - xx, y, h - 1 - y), 0, 7);                                             // nothing at the very edge of the slice: no box
+    }
+    for (let y = 1; y < h - 1; y++) for (let xx = 1; xx < w - 1; xx++) { const i = y * w + xx; d[i * 4 + 3] = Math.round(255 * (al[i] * 2 + al[i - 1] + al[i + 1] + al[i - w] + al[i + w]) / 6); }
+    for (let xx = 0; xx < w; xx++) { d[xx * 4 + 3] = 0; d[((h - 1) * w + xx) * 4 + 3] = 0; } for (let y = 0; y < h; y++) { d[(y * w) * 4 + 3] = 0; d[(y * w + w - 1) * 4 + 3] = 0; }
+    x.putImageData(img, 0, 0); cutouts.set(key, c); return c;
+  }
+  function drawChunkSlice(rt, sx, sy, sw, sh, to = ctx) {
     for (const c of rt.def.chunks) {
       const im = Assets.image(c.asset); if (!im || !im.naturalWidth) continue;
       const cx = c.x * CELL, cy = c.y * CELL, cw = 1536, ch = 1024, k = im.naturalWidth / cw;
       const x0 = Math.max(sx, cx), y0 = Math.max(sy, cy), x1 = Math.min(sx + sw, cx + cw), y1 = Math.min(sy + sh, cy + ch);
       if (x1 <= x0 || y1 <= y0) continue;
-      ctx.drawImage(im, (x0 - cx) * k, (y0 - cy) * k, (x1 - x0) * k, (y1 - y0) * k, x0, y0, x1 - x0, y1 - y0);
+      to.drawImage(im, (x0 - cx) * k, (y0 - cy) * k, (x1 - x0) * k, (y1 - y0) * k, x0, y0, x1 - x0, y1 - y0);
     }
   }
   function sprite(id, x, y, o = {}) {
@@ -126,10 +153,10 @@ export function createRenderer(canvas) {
 
     // --- y-sorted things ---
     const D = [];
-    for (const oc of rt.built.occluders) {
-      if (oc.x > vx + vw || oc.x + oc.w < vx || oc.y > vy + vh || oc.y + oc.h < vy) continue;
-      D.push({ y: oc.baseY, f: () => drawChunkSlice(rt, oc.x, oc.y, oc.w, oc.h) });
-    }
+    rt.built.occluders.forEach((oc, k) => {
+      if (oc.x > vx + vw || oc.x + oc.w < vx || oc.y > vy + vh || oc.y + oc.h < vy) return;
+      D.push({ y: oc.baseY, f: () => { const c = oc.soft && g.isPainted && g.isPainted(rt.def) ? cutout(rt, oc, k) : null; if (c) ctx.drawImage(c, oc.x, oc.y); else if (!oc.soft || !g.isPainted || !g.isPainted(rt.def)) drawChunkSlice(rt, oc.x, oc.y, oc.w, oc.h); } });
+    });
     for (const gt of rt.gates) { const going = gt.open && gt.openT ? (now - gt.openT) / 600 : gt.open ? 1 : 0; if (going < 1 && isExplored(rt, gt.x, gt.y)) D.push({ y: gt.y + 16, f: () => { const cells = (gt.w || 1) * (gt.h || 1); const sc = Math.max(1, Math.sqrt(cells) * 0.75); sprite(gt.sprite, gt.x + Math.sin(going * 40) * going * 2, gt.y + 14 + going * 10, { scale: sc, alpha: 1 - going * going, sy: 1 - going * 0.25 }); if (g.highlight && !gt.open) label(gt.label, gt.x, gt.y - 50 * sc, '#f9c'); } }); }
     for (const e of [...rt.npcs, ...rt.interactables, ...rt.containers, ...(rt.extras || [])]) {
       if (!entityVisible(state, e) || !isExplored(rt, e.x, e.y)) continue;

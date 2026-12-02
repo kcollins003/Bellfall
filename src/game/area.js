@@ -2,7 +2,7 @@
 import { AREAS } from '../data/areas/index.js';
 import { ENEMIES } from '../data/enemies.js';
 import { ENCOUNTER_SCALE } from '../data/tuning.js';
-import { buildArea, setGate, cellCenter } from './areabuild.js';
+import { buildArea, setGate, cellCenter, solidCells } from './areabuild.js';
 import { createWorld, addPartyActor, addEnemyActor } from '../rules/world.js';
 import { makeRng } from '../engine/rng.js';
 import { CELL } from '../rules/consts.js';
@@ -15,6 +15,7 @@ const b64 = { enc(u8) { let s = ''; for (let i = 0; i < u8.length; i += 8) { let
 export function createArea(state, areaId, entryKey, usePos) {
   const def = AREAS[areaId], built = buildArea(def);
   const grid = { w: built.grid.w, h: built.grid.h, walk: built.grid.walk.slice(), opaque: built.grid.opaque.slice() };
+  for (const [x, y] of solidCells(def)) grid.walk[y * grid.w + x] = 0;   // a chest is a thing you walk up to, not over
   const world = createWorld(grid, makeRng((state.rng ^ (state.ticks * 2654435761)) >>> 0), { difficulty: state.settings.difficulty });
   const n = grid.w * grid.h;
   const rt = {

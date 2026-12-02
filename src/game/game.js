@@ -278,10 +278,23 @@ export function createGame(ui) {
     g.moveMark = { x: tx, y: ty, t: now() };
     if (!W().inCombat) g.cam.follow = true;
   }
+  /** Where to stand to use a thing: just below it if that is open ground, else the open cell beside it nearest the walker. */
+  function standBy(lead, target) {
+    const grid = g.rt.grid, below = { x: target.x, y: target.y + 20 };
+    if (walkablePx(grid, target.x, target.y)) return below;                       // flat things and people: step up to them as before
+    const cx = cellOf(target.x), cy = cellOf(target.y); let best = null, bd = 1e9;
+    for (const [dx, dy] of [[0, 1], [-1, 0], [1, 0], [0, -1], [-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+      const x = (cx + dx) * CELL + CELL / 2, y = (cy + dy) * CELL + CELL / 2;
+      if (!walkablePx(grid, x, y)) continue;
+      const d = Math.hypot(lead.x - x, lead.y - y) + (dy === 1 && dx === 0 ? -24 : 0);   // in front of it for preference
+      if (d < bd) { bd = d; best = { x: x - dx * 6, y: y - dy * 6 }; }
+    }
+    return best || below;
+  }
   function approach(sel, target, action) {
     const lead = sel[0];
     const d = Math.hypot(lead.x - target.x, lead.y - target.y);
-    if (d > 62) { const spots = formation(g.rt, sel.length, lead.x, lead.y, target.x, target.y + 24); sel.forEach((a, i) => orderMove(W(), a, i === 0 ? target.x : spots[i].x, i === 0 ? target.y + 20 : spots[i].y)); }
+    if (d > 62) { const spots = formation(g.rt, sel.length, lead.x, lead.y, target.x, target.y + 24); const near = standBy(lead, target); sel.forEach((a, i) => orderMove(W(), a, i === 0 ? near.x : spots[i].x, i === 0 ? near.y : spots[i].y)); }
     g.pending = { ...action, target, lead: lead.id, t: W().tick };
     g.cam.follow = true;
   }
@@ -428,9 +441,10 @@ export function createGame(ui) {
     g.audio && g.audio.setCombat(false);
     const w = W(), s = g.state;
     let xp = 0, gold = 0;
+    const won = [];                                    // a fight can sweep up an encounter already won: its ending must not play twice
     for (const id of e.encIds) {
       if (s.dead[id]) continue;
-      s.dead[id] = 1;
+      s.dead[id] = 1; won.push(id);
       for (const a of w.actors) if (a.encId === id && a.team === 'enemy' && !a.summoned) { xp += a.xp || 0; gold += Math.round((a.xp || 0) / 4); }
     }
     for (const a of partyActors()) { a._lowWarned = false; if (!a.downed && g.anims[a.id]) g.anims[a.id].skillT = now() + 150 + Math.random() * 350; }   // an arm goes up, each in their own moment
@@ -438,7 +452,7 @@ export function createGame(ui) {
     g.paused = false; g.targeting = null; g.sel = s.party.slice();
     if (gold) { s.gold += gold; g.addLog(`Found ${gold} marks.`, 'loot'); }
     if (xp) g.runFx('xp:' + xp);
-    for (const id of e.encIds) { const enc = g.rt.def.encounters.find(x => x.id === id); if (enc && enc.onWin) g.runFx(enc.onWin); }
+    for (const id of won) { const enc = g.rt.def.encounters.find(x => x.id === id); if (enc && enc.onWin) g.runFx(enc.onWin); }
     g.sync(); g.autosave(); ui.hudDirty();
   }
 
