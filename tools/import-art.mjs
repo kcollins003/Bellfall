@@ -27,7 +27,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const MANIFEST = path.join(ROOT, 'assets/manifest.json');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
-const CUTOUT = new Set(['sprite', 'prop', 'icon']);
+const CUTOUT = new Set(['sprite', 'prop', 'icon', 'uicut']);
 const DESIGN = Object.fromEntries(requiredAssets().map(a => [a.id, a]));   // the size an asset was designed at, whatever an earlier import made of it
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 const QC = opt('qc', null);

@@ -10,7 +10,7 @@ const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).fl
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
 const BUILD_FILE = 'src/build.js', STAMP = /^const BUILD = '[^']*';.*$/m;
 if (!fs.existsSync(path.join(ROOT, BUILD_FILE))) fs.writeFileSync(path.join(ROOT, BUILD_FILE), '');
-const files = ['index.html', 'styles.css', 'manifest.webmanifest', 'assets/manifest.json', ...walk('src').filter(f => f.endsWith('.js')), ...manifest.assets.map(a => a.file)].map(f => f.split(path.sep).join('/'));
+const files = ['index.html', 'styles.css', 'manifest.webmanifest', 'assets/manifest.json', ...walk('src').filter(f => f.endsWith('.js')), ...manifest.assets.map(a => a.file), ...walk('assets/fonts').filter(f => f.endsWith('.woff2'))].map(f => f.split(path.sep).join('/'));
 const uniq = [...new Set(files)].sort();
 const hash = crypto.createHash('sha1');
 for (const f of uniq) { hash.update(f); if (f !== BUILD_FILE) hash.update(fs.readFileSync(path.join(ROOT, f))); }

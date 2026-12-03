@@ -119,6 +119,28 @@ export const SLIDE_ART = {
 const UI_ICONS = { pause: 'II', play: '▶', speed: '»', highlight: '◎', journal: '☰', inventory: '▣', map: '✦', menu: '⚙', all: '◈', log: '≡', sheet: '☺', close: '✕' };
 const CLASS_COLOR = { vanguard: '#b5533c', shade: '#7a5ea8', chanter: '#c9a227', mender: '#4d8fcf' };
 
+/** Story plates: the nine old slide subjects repainted wide, plus the moments that had no picture. Lower third stays dark for the words. */
+export const PLATE_ART = {
+  ring: 'A great bronze bell swinging in the open belfry of a marsh-town tower at dusk, birds wheeling around it, warm light in the windows of the town below, fog pulling back from the roofs.',
+  break: 'A great bronze bell lying broken in two on the flooded stone floor of a ruined foundry vault, mist rolling in through a tall open archway, pale light on the water.',
+  take: 'A lone cloaked traveller seen from behind on a long fen causeway at night, carrying a glowing bronze bell-clapper like a lantern, the fog held back in a wide circle around them.',
+  ch2: 'A village on stilts over black water at night, every doorway lit amber, lamps reflected in the water, seen from the prow of a small ferry approaching.',
+  ch3: 'A wide worn stone stair going down into darkness under a vaulted hall, one small pale light very far below, dust hanging still in the air.',
+  compact: 'A new bronze bell being hauled up on ropes in a marsh-town square in grey daylight, timber scaffolding around the tower, a crowd of townsfolk watching with their heads tipped back.',
+  rite: 'A ring of villagers holding candles on a wooden pier at night, mouths open as they speak together, the flames doubled in black water, stilt houses behind.',
+  seat: 'An empty stone seat in a vast dark cavern with a thin pale rim of light around it, a worn travelling cloak laid across it, still black water all around.',
+  end: 'A cracked bronze bell half-sunk among marsh reeds at dawn, a grey heron standing beside it, soft gold light breaking through mist over open fen.',
+  bridge: 'An old timber gallows bridge over a slow brown fen river in flat grey light, an empty noose-beam above the middle span, a toll-hut at the near end, reeds and a rutted causeway road.',
+  small: 'A row of marsh-town cottage doorsteps at night, a small sack of flour left on each one, one lit window, wet cobbles, nobody in the street.',
+  defeat: 'A dropped lantern guttering on its side in marsh mud at night, fog closing in around its last ring of light, four pairs of footprints ending there.',
+};
+/** A half-length plate for each class on the first screen of character creation. */
+export const CLASS_ART = {
+  vanguard: 'A Vanguard of the Brinemoor Reach: a broad shield-wall fighter in ring-mail and a brick-red toll-watch tabard, a round plank shield on one arm, a short militia blade, squared shoulders, rain on the mail.',
+  shade: 'A Shade of the Brinemoor Reach: a lean, hooded fen-poacher in dark boiled leather with reed lacing, a long knife reversed in one hand and a short bow on the back, half the face in shadow, watchful.',
+  chanter: 'A Chanter of the Brinemoor Reach: a bell-voiced singer in a long bronze-green choir cope, mouth open on a held note, one hand raised holding a two-pronged bronze tuning fork that glows faintly.',
+  mender: 'A Mender of the Brinemoor Reach: a calm healer in a pale undyed travelling coat with a satchel of bottles, a small lit lantern raised in one hand, the other hand open, steady eyes.',
+};
 export function requiredAssets() {
   const out = [];
   const add = a => out.push({ frames: 1, anchor: [0.5, 0.5], status: 'placeholder', ...a });
@@ -149,6 +171,13 @@ export function requiredAssets() {
   for (const [id, [w, h, desc]] of Object.entries(PROP_ART)) add({ id: `prop.${id}`, type: 'prop', file: `assets/props/${id}.png`, w, h, anchor: [0.5, 0.9], scale: 0.4, priority: 3, prop: id, desc, ...(id === 'bellglow' ? { status: 'drawn' } : {}) });
   for (const [id, desc] of Object.entries(SLIDE_ART)) add({ id: `slide.${id}`, type: 'slide', file: `assets/ui/slide_${id}.png`, w: 384, h: 384, priority: 3, desc });
   for (const w of ['light', 'medium', 'heavy']) add({ id: `doll.${w}`, type: 'doll', file: `assets/ui/doll_${w}.png`, w: 512, h: 768, priority: 3, weight: w, desc: `Inventory paper-doll figure, front view, neutral standing pose, wearing ${WEIGHT_DESC[w]}. Muted, slightly desaturated so item icons read on top.` });
+  // --- the art revisions (ART_REVISIONS.md): wide story plates, class plates, the wordmark and the interface's materials ---
+  for (const [id, desc] of Object.entries(PLATE_ART)) add({ id: `plate.${id}`, type: 'plate', file: `assets/ui/plate_${id}.png`, w: 1536, h: 1024, anchor: [0, 0], priority: 2, desc });
+  for (const [id, desc] of Object.entries(CLASS_ART)) add({ id: `ui.class.${id}`, type: 'classart', file: `assets/ui/class_${id}.png`, w: 512, h: 640, anchor: [0, 0], priority: 2, desc });
+  add({ id: 'ui.wordmark', type: 'uicut', file: 'assets/ui/wordmark.png', w: 1024, h: 320, priority: 2, desc: 'The word BELLFALL as a game logotype.' });
+  add({ id: 'ui.frame', type: 'uicut', file: 'assets/ui/frame.png', w: 384, h: 384, priority: 2, desc: 'A square picture frame of dark oak bound in bell-bronze.' });
+  add({ id: 'ui.oak', type: 'uitex', file: 'assets/ui/oak.png', w: 512, h: 512, anchor: [0, 0], priority: 2, desc: 'Dark, nearly black-brown oak board, fine straight grain, worn and oiled, evenly lit, no knots, no seams, no highlights.' });
+  add({ id: 'ui.vellum', type: 'uitex', file: 'assets/ui/vellum.png', w: 512, h: 512, anchor: [0, 0], priority: 2, desc: 'Old cream vellum paper, faint fibres and foxing, evenly lit, no folds, no stains bigger than a freckle, no writing.' });
   for (const ab of Object.values(ABILITIES)) add({ id: `ic.ab.${ab.id}`, type: 'icon', file: `assets/icons/ab_${ab.id}.png`, w: 128, h: 128, priority: 4, label: ab.name, color: CLASS_COLOR[ab.cls] || '#8a3030', desc: `Ability icon for "${ab.name}": ${ab.desc}` });
   for (const it of Object.values(ITEMS)) add({ id: `ic.it.${it.id}`, type: 'icon', file: `assets/icons/it_${it.id}.png`, w: 128, h: 128, priority: 4, item: it.id, label: it.name, desc: `Item icon for "${it.name}": ${it.lore}` });
   for (const s of Object.values(STATUSES)) add({ id: `ic.st.${s.id}`, type: 'icon', file: `assets/icons/st_${s.id}.png`, w: 64, h: 64, priority: 5, label: s.name, color: s.bad ? '#8a3030' : '#2f6b4a', desc: `Small status icon for "${s.name}": ${s.desc}` });

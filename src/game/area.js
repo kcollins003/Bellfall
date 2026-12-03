@@ -92,6 +92,19 @@ export function updateFog(rt) {
       if (los(grid, a.x, a.y, x * CELL + 16, y * CELL + 16)) { visible[i] = 1; explored[i] = 1; }
     }
   }
+  // The walls of a place you can see are seen too: without this a lit floor floats in the dark, because nobody has a line
+  // of sight to the middle of a wall. Two cells deep, so a painted wall face and its top both show. Nothing stands in
+  // closed cells, so this shows scenery and never an enemy.
+  for (let pass = 0; pass < 2; pass++) {
+    const add = [];
+    for (let y = 0; y < grid.h; y++) for (let x = 0; x < grid.w; x++) {
+      const i = y * grid.w + x; if (visible[i] || grid.walk[i] === 1) continue;
+      let near = false;
+      for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < grid.w && ny < grid.h && visible[ny * grid.w + nx] && (pass === 0 ? grid.walk[ny * grid.w + nx] === 1 : true)) { near = true; break; } }
+      if (near) add.push(i);
+    }
+    for (const i of add) { visible[i] = 1; explored[i] = 1; }
+  }
   rt.fogDirty = true;
 }
 export const isVisible = (rt, x, y) => { const cx = cellOf(x), cy = cellOf(y); return cx >= 0 && cy >= 0 && cx < rt.grid.w && cy < rt.grid.h && rt.visible[cy * rt.grid.w + cx] === 1; };
@@ -123,7 +136,7 @@ export function pick(rt, state, wx, wy, slop = 26, want = null) {
 /** Formation destinations for a group walking to (x,y) from (fx,fy). */
 export function formation(rt, n, fx, fy, x, y) {
   const d = Math.hypot(x - fx, y - fy) || 1, ux = (x - fx) / d, uy = (y - fy) / d;
-  const slots = [[0, 0], [-34, -24], [-34, 24], [-66, 0]];
+  const slots = [[0, 0], [-40, -38], [-40, 38], [-82, 0]];   // a loose diamond: each of four can be seen whole from any side
   return Array.from({ length: n }, (_, i) => {
     const [b, s] = slots[i % 4];
     const px = x + ux * b - uy * s, py = y + uy * b + ux * s;

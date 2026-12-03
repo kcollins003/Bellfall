@@ -9,6 +9,8 @@ import { POSE, STRIDE, FULL } from '../data/poses.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
 /** A weapon blow (wind-up, then strike) as against a shout, chant or prayer (the skill pose). */
+/** Figures are drawn at this fraction of their painted size (see ART_REVISIONS.md, phase A). 1 = as painted. */
+export const ACTOR_SCALE = 0.82;
 export const isBlow = id => id === 'basic' || (ABILITIES[id] && ABILITIES[id].range === 'weapon');
 
 export function createRenderer(canvas) {
@@ -68,22 +70,66 @@ export function createRenderer(canvas) {
     if (vy + vh > ph) { ctx.fillRect(vx - 2, ph - 1, vw + 4, vy + vh - ph + 3); band(vx, ph - D, vx + vw, ph, 0, ph, 0, ph - D); }
     ctx.restore();
   }
+  // ---- figures: everyone who stands and walks (party, people, enemies, the crowd) ----
+  // They are drawn a little smaller than they were painted so a person fits a cottage door, they are lit from the upper
+  // left like the paintings they stand in, their feet take a little of the ground's colour, and their shadow is their own
+  // shape laid on the ground toward the lower right.
+  const isFigure = id => /^(pc|npc|en|amb)\./.test(id);
+  const lookOf = def => { const m = def.mood || {}; return { light: m.light || 'rgba(255,238,200,0.10)', shade: m.shade || 'rgba(6,12,22,0.26)', ground: m.ground || '60,58,40', sun: m.sun == null ? 1 : m.sun }; };
+  let scratch = null, look = lookOf({});
+  function lit(im, fr, flip) {
+    const w = Math.ceil(fr[2]), h = Math.ceil(fr[3]);
+    if (!scratch) scratch = document.createElement('canvas');
+    if (scratch.width < w || scratch.height < h) { scratch.width = Math.max(scratch.width, w); scratch.height = Math.max(scratch.height, h); }
+    const x = scratch.getContext('2d');
+    x.globalCompositeOperation = 'copy'; x.drawImage(im, fr[0], fr[1], fr[2], fr[3], 0, 0, w, h);
+    x.globalCompositeOperation = 'source-atop';
+    // light comes from the upper left of the screen; a mirrored sprite is lit from its own right
+    const g1 = x.createLinearGradient(flip ? w * 0.72 : w * 0.28, h * 0.1, flip ? w * 0.3 : w * 0.7, h * 0.95);
+    g1.addColorStop(0, look.light); g1.addColorStop(0.45, 'rgba(0,0,0,0)'); g1.addColorStop(1, look.shade);
+    x.fillStyle = g1; x.fillRect(0, 0, w, h);
+    const g2 = x.createLinearGradient(0, h * 0.8, 0, h);
+    g2.addColorStop(0, `rgba(${look.ground},0)`); g2.addColorStop(1, `rgba(${look.ground},0.34)`);
+    x.fillStyle = g2; x.fillRect(0, h * 0.8, w, h * 0.2);
+    x.globalCompositeOperation = 'source-over';
+    return [scratch, w, h];
+  }
+  const shades = new Map();
+  /** The figure's own outline as a small soft black shape, cached per pose. */
+  function shadeOf(id, frame, im, fr) {
+    const key = id + ':' + frame; let c = shades.get(key);
+    if (c) return c;
+    if (shades.size > 600) shades.clear();
+    c = document.createElement('canvas'); c.width = Math.max(8, Math.round(fr[2] / 5)); c.height = Math.max(8, Math.round(fr[3] / 5));   // a fifth of the size: drawn back up, it comes out soft
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.drawImage(im, fr[0], fr[1], fr[2], fr[3], 0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height);
+    shades.set(key, c); return c;
+  }
   function sprite(id, x, y, o = {}) {
     const a = Assets.get(id), im = Assets.image(id);
     if (!a || !im || !im.naturalWidth) { ctx.fillStyle = '#f0f'; ctx.fillRect(x - 8, y - 24, 16, 24); return; }
-    const s = (a.scale || 0.3) * (o.scale || 1), w = a.w * s, h = a.h * s, ax = a.anchor ? a.anchor[0] : 0.5, ay = a.anchor ? a.anchor[1] : 1;
+    const fig = isFigure(id);
+    const s = (a.scale || 0.3) * (o.scale || 1) * (fig ? ACTOR_SCALE : 1), w = a.w * s, h = a.h * s, ax = a.anchor ? a.anchor[0] : 0.5, ay = a.anchor ? a.anchor[1] : 1;
     const fr = (a.frames || 1) > 1 ? Assets.frameRect(id, o.frame || 0) : null;
+    const posed = fig && fr && (a.frames || 1) >= 9;
+    if (posed && o.cast !== false && look.sun > 0) {   // the shadow first, on the ground: the figure's own shape, lying away from the light
+      const sh = shadeOf(id, o.frame || 0, im, fr), f = o.flip ? -1 : 1;
+      ctx.save(); ctx.translate(x, o.groundY ?? y); ctx.globalAlpha = 0.3 * look.sun * (o.alpha ?? 1);
+      ctx.transform(f, 0, -0.62, -0.3, 0, 0);
+      ctx.drawImage(sh, -w * ax, -h * ay, w, h); ctx.restore();
+    }
     ctx.save();
     ctx.translate(x, y);
     if (o.rot) ctx.rotate(o.rot);
     ctx.scale((o.flip ? -1 : 1) * (o.sx || 1), o.sy || 1);
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
-    if (fr) ctx.drawImage(im, fr[0], fr[1], fr[2], fr[3], -w * ax, -h * ay, w, h); else ctx.drawImage(im, -w * ax, -h * ay, w, h);
+    if (posed) { const [c, cw, ch] = lit(im, fr, !!o.flip); ctx.drawImage(c, 0, 0, cw, ch, -w * ax, -h * ay, w, h); }
+    else if (fr) ctx.drawImage(im, fr[0], fr[1], fr[2], fr[3], -w * ax, -h * ay, w, h); else ctx.drawImage(im, -w * ax, -h * ay, w, h);
     if (o.flash > 0) { const f = Assets.flashOf(id, o.frame || 0); if (f) { ctx.globalAlpha = (o.alpha ?? 1) * Math.min(1, o.flash); ctx.drawImage(f, -w * ax, -h * ay, w, h); } }
     ctx.restore();
     return { w, h: (a.tall || a.h) * s };
   }
-  /** Soft contact shadow under anything that stands on the ground: painted sprites carry none of their own. */
+  /** Soft contact shadow under anything that stands on the ground: where feet meet it, the dark is deepest. */
   function shadow(x, y, rx, alpha = 0.26) {
     ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.42);
     const g = ctx.createRadialGradient(0, 0, rx * 0.2, 0, 0, rx);
@@ -92,22 +138,70 @@ export function createRenderer(canvas) {
   }
   function ring(x, y, rx, color, lw = 2, dash = null) {
     ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.5, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = color; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+    if (dash) ctx.setLineDash(dash);
+    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = lw + 1.6; ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); ctx.setLineDash([]);
   }
+  /** A name in the world: small capitals on a soft dark plate, so it reads over any painting without an outline. */
   function label(text, x, y, color = '#fff', size = 11, bold = true) {
-    ctx.font = `${bold ? '600 ' : ''}${size}px system-ui, -apple-system, sans-serif`; ctx.textAlign = 'center';
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+    ctx.font = `600 ${size + 1}px "Cormorant SC", "Crimson Pro", Georgia, serif`; ctx.textAlign = 'center';
+    const w = ctx.measureText(text).width + 10, h = size + 5;
+    ctx.fillStyle = 'rgba(14,10,6,0.62)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h + 3, w, h, 3) : ctx.rect(x - w / 2, y - h + 3, w, h); ctx.fill();
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
   }
 
+  // ---- what the party cannot see ----
+  // Three states, never plain black. Seen: the painting. Remembered (explored, out of sight): the painting dimmed. Unknown:
+  // a ghost of the painting, an eighth of its sharpness and a quarter of its light, with mist moving over it, so the
+  // screen always shows a place and never tells what is in it.
+  const VEIL = 4;   // veil pixels per cell
+  let veilFor = null, ghost = null, veil = null, unknown = null, mistTex = null;
+  function buildGhost(rt) {
+    const w = rt.grid.w * VEIL, h = rt.grid.h * VEIL, k = VEIL / CELL;
+    const small = document.createElement('canvas'); small.width = Math.ceil(w / 2); small.height = Math.ceil(h / 2);
+    const sx = small.getContext('2d'); sx.imageSmoothingEnabled = true; sx.fillStyle = rt.def.mood.fog; sx.fillRect(0, 0, small.width, small.height);
+    let any = false;
+    for (const c of rt.def.chunks) { const im = Assets.image(c.asset); if (!im || !im.naturalWidth) continue; any = true; sx.drawImage(im, c.x * CELL * k / 2, c.y * CELL * k / 2, 1536 * k / 2, 1024 * k / 2); }
+    ghost = document.createElement('canvas'); ghost.width = w; ghost.height = h;
+    const gx = ghost.getContext('2d'); gx.imageSmoothingEnabled = true; gx.drawImage(small, 0, 0, w, h);
+    gx.globalCompositeOperation = 'saturation'; gx.fillStyle = 'hsl(0,0%,50%)'; gx.globalAlpha = 0.7; gx.fillRect(0, 0, w, h);   // most of the colour goes
+    gx.globalCompositeOperation = 'source-over'; gx.globalAlpha = 0.74; gx.fillStyle = rt.def.mood.fog; gx.fillRect(0, 0, w, h); gx.globalAlpha = 1;
+    veil = document.createElement('canvas'); veil.width = w; veil.height = h;
+    unknown = document.createElement('canvas'); unknown.width = rt.grid.w; unknown.height = rt.grid.h;
+    if (!mistTex) {   // one soft cloud texture, made once, that tiles
+      mistTex = document.createElement('canvas'); mistTex.width = mistTex.height = 128; const mx = mistTex.getContext('2d');
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 26; i++) { const x = rnd() * 128, y = rnd() * 128, r = 14 + rnd() * 26; for (const [ox, oy] of [[0, 0], [128, 0], [-128, 0], [0, 128], [0, -128]]) { const g = mx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); g.addColorStop(0, 'rgba(200,215,225,0.16)'); g.addColorStop(1, 'rgba(200,215,225,0)'); mx.fillStyle = g; mx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2); } }
+    }
+    return any;
+  }
   function updateFog(rt) {
     const { w, h } = rt.grid;
-    if (!fogCanvas || fogFor !== rt) { fogCanvas = document.createElement('canvas'); fogCanvas.width = w; fogCanvas.height = h; fogFor = rt; rt.fogDirty = true; }
+    if (!fogCanvas || fogFor !== rt) { fogCanvas = document.createElement('canvas'); fogCanvas.width = w; fogCanvas.height = h; fogFor = rt; rt.fogDirty = true; veilFor = null; }
+    if (veilFor !== rt) { if (buildGhost(rt)) veilFor = rt; rt.fogDirty = true; }
     if (!rt.fogDirty) return;
     rt.fogDirty = false;
     const fx = fogCanvas.getContext('2d'), img = fx.createImageData(w, h), d = img.data;
+    const ux = unknown.getContext('2d'), uimg = ux.createImageData(w, h), u = uimg.data;
     const col = rt.def.mood.fog, r = parseInt(col.slice(1, 3), 16), g = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16);
-    for (let i = 0; i < w * h; i++) { d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = b; d[i * 4 + 3] = rt.visible[i] ? 0 : rt.explored[i] ? 125 : 255; }
-    fx.putImageData(img, 0, 0);
+    for (let i = 0; i < w * h; i++) {
+      d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = b; d[i * 4 + 3] = rt.visible[i] ? 0 : rt.explored[i] ? 118 : 0;   // remembered ground: dimmed
+      u[i * 4] = u[i * 4 + 1] = u[i * 4 + 2] = 255; u[i * 4 + 3] = rt.visible[i] || rt.explored[i] ? 0 : 255;        // unknown ground: where the veil goes
+    }
+    fx.putImageData(img, 0, 0); ux.putImageData(uimg, 0, 0);
+  }
+  /** Lay the dimming and the veil over the map. `to` and the rectangle let the small map use the same picture. */
+  function drawFog(rt, now, to = ctx, x = 0, y = 0, w = rt.pxW, h = rt.pxH) {
+    to.imageSmoothingEnabled = true;
+    to.drawImage(fogCanvas, 0, 0, rt.grid.w, rt.grid.h, x, y, w, h);
+    const vx = veil.getContext('2d'); vx.imageSmoothingEnabled = true;
+    vx.globalCompositeOperation = 'copy'; vx.drawImage(ghost, 0, 0);
+    vx.globalCompositeOperation = 'lighter';
+    const t = now / 1000, a = (t * 5) % 128, b = (t * 3) % 128;
+    for (let yy = -128; yy < veil.height + 128; yy += 128) for (let xx = -128; xx < veil.width + 128; xx += 128) { vx.globalAlpha = 0.55; vx.drawImage(mistTex, xx + a, yy + b * 0.5); vx.globalAlpha = 0.4; vx.drawImage(mistTex, xx + 64 - b, yy + 40 + a * 0.3 - 64); }
+    vx.globalAlpha = 1; vx.globalCompositeOperation = 'destination-in'; vx.drawImage(unknown, 0, 0, rt.grid.w, rt.grid.h, 0, 0, veil.width, veil.height);
+    vx.globalCompositeOperation = 'source-over';
+    to.drawImage(veil, 0, 0, veil.width, veil.height, x, y, w, h);
   }
 
   function draw(g, alpha, now) {
@@ -116,6 +210,7 @@ export function createRenderer(canvas) {
     if (canvas.clientWidth !== W || canvas.clientHeight !== H || Math.min(window.devicePixelRatio || 1, 2.5) !== dpr) { resize(); if (g.rt && g.zoomBy) g.zoomBy(1, 0, 0); }
     const rt = g.rt; if (!rt) return;
     const cam = g.cam, z = cam.zoom, world = rt.world, state = g.state;
+    look = lookOf(rt.def);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = rt.def.mood.fog; ctx.fillRect(0, 0, W, H);
     const jolt = g.shake ? Math.max(0, 1 - (now - g.shake.t) / 260) * g.shake.amp : 0;   // a heavy blow jolts the view for a quarter of a second
@@ -148,15 +243,15 @@ export function createRenderer(canvas) {
         if (tg) { ring(tg.x, tg.y, 26 - 8 * p, '#ff5a3c', 3, [6, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y - 20); ctx.lineTo(tg.x, tg.y - 20); ctx.strokeStyle = `rgba(255,90,60,${0.25 + 0.4 * p})`; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.stroke(); ctx.setLineDash([]); }
       }
     }
-    if (g.moveMark && now - g.moveMark.t < 700) { const k = (now - g.moveMark.t) / 700; ring(g.moveMark.x, g.moveMark.y, 6 + 14 * k, `rgba(160,255,170,${1 - k})`, 2); }
+    if (g.moveMark && now - g.moveMark.t < 700) { const k = (now - g.moveMark.t) / 700; ring(g.moveMark.x, g.moveMark.y, 6 + 14 * k, `rgba(230,195,106,${1 - k})`, 2); }
     const focus = world.byId[g.sel[0]];
     for (const a of world.actors) {
       if (!a.alive || a.removed) continue;
       const x = lerp(a.px, a.x, alpha), y = lerp(a.py, a.y, alpha);
-      if (a.team === 'party') ring(x, y, a.r + 5, a.downed ? '#888' : g.sel.includes(a.id) ? '#7dff8a' : 'rgba(255,255,255,0.45)', g.sel.includes(a.id) ? 2.5 : 1.2);
+      if (a.team === 'party') ring(x, y, a.r + 5, a.downed ? '#888' : g.sel.includes(a.id) ? '#e6c36a' : 'rgba(232,220,192,0.5)', g.sel.includes(a.id) ? 2.5 : 1.2);
       else if (isVisible(rt, a.x, a.y)) {
         const targeted = focus && focus.targetId === a.id;
-        if (a.active || targeted) ring(x, y, a.r + 5, targeted ? '#ffd24a' : '#ff5a3c', targeted ? 3 : 1.6);
+        if (a.active || targeted) ring(x, y, a.r + 5, targeted ? '#ffd24a' : '#c8402f', targeted ? 3 : 1.8);
         else if (g.highlight) ring(x, y, a.r + 5, a.talk ? '#ffe9a0' : '#ff9a7a', 1.5, [4, 4]);
       }
     }
@@ -183,13 +278,13 @@ export function createRenderer(canvas) {
         const bob = !person ? 0 : walking ? Math.abs(Math.sin((e.walk || 0) * Math.PI / 2)) * (posed ? 1.2 : 2.4) : Math.sin(ph) * (posed ? 0.5 : 1.2);
         const shake = e.shakeT && now - e.shakeT < 320 ? Math.sin((now - e.shakeT) / 22) * (1 - (now - e.shakeT) / 320) : 0;   // a chest rattles as it opens, a rope swings
         if (g.highlight && !opened && e.kind !== 'extra') ring(ex, ey, 20, '#ffe9a0', 2, [5, 4]);
-        if (posed) { const A = Assets.get(e.sprite); shadow(ex, ey + 4, (A.tall || A.h) * (A.scale || 0.3) * 0.2 * (e.scale || 1)); }
+        if (posed) { const A = Assets.get(e.sprite); shadow(ex, ey + 4, (A.tall || A.h) * (A.scale || 0.3) * 0.15 * (e.scale || 1), 0.32); }
         let frame = posed ? e.pose || 0 : 0;
         if (walking && frame >= POSE.walk && frame < POSE.walk + 4 && e.py != null && Assets.frames(e.sprite) >= FULL && e.y - e.py < -Math.abs(e.x - e.px) * 0.7) frame += POSE.backWalk - POSE.walk;   // someone painted from behind too walks away from us showing their back
-        sprite(e.sprite, ex + shake * 2.5, ey + 6 - bob, { alpha: opened ? 0.45 : 1, flip: e.face < 0, frame, rot: shake * 0.05, scale: e.scale || 1,
+        sprite(e.sprite, ex + shake * 2.5, ey + 6 - bob, { alpha: opened ? 0.45 : 1, flip: e.face < 0, frame, rot: shake * 0.05, scale: e.scale || 1, groundY: ey + 6,
           sy: 1 + (person && !walking ? Math.sin(ph) * 0.012 : 0) });
-        if (e.kind !== 'extra' && (g.highlight || e.kind === 'npc')) label(e.name, ex, ey - (e.kind === 'npc' ? 96 : 50), e.kind === 'npc' ? '#ffe9a0' : '#fff', 11);
-        if (g.marker && g.marker.ref === e.id) questPin(ex, ey - (e.kind === 'npc' ? 112 : 66), t);
+        if (e.kind !== 'extra' && (g.highlight || e.kind === 'npc')) label(e.name, ex, ey - (e.kind === 'npc' ? 82 : 50), e.kind === 'npc' ? '#ffe9a0' : '#fff', 11);
+        if (g.marker && g.marker.ref === e.id) questPin(ex, ey - (e.kind === 'npc' ? 98 : 66), t);
       } });
     }
     if (g.life) g.life.sorted(D, ctx, view, now);
@@ -241,27 +336,33 @@ export function createRenderer(canvas) {
     if (g.life) g.life.air(ctx, view, now);
     // fog
     updateFog(rt);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(fogCanvas, 0, 0, rt.grid.w, rt.grid.h, 0, 0, rt.pxW, rt.pxH);
+    drawFog(rt, now);
     if (rt.def.mood.tint) { ctx.fillStyle = rt.def.mood.tint; ctx.fillRect(vx, vy, vw, vh); }
     edgeFade(rt, vx, vy, vw, vh);
     // speech bubbles sit above the fog
     if (g.bubble) {
       const a = world.byId[g.bubble.who];
-      if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 104, z, cam);
+      if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 90, z, cam);
     }
     if (g.fadeT && now - g.fadeT < 480) { const k = (now - g.fadeT) / 480; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1 - k * k; ctx.fillStyle = rt.def.mood.fog; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; return; }   // a new place fades up out of its own dark
-    for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 100 * (e.scale ? 0.8 : 1), z, cam);
+    for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 86 * (e.scale ? 0.8 : 1), z, cam);
   }
 
+  /** The tracked quest's mark: a small bronze bell, swinging a little. */
   function questPin(x, y, t) {
-    const b = Math.sin(t * 4) * 4;
-    ctx.save(); ctx.translate(x, y + b); ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#3a2a00'; ctx.lineWidth = 2; ctx.fillRect(-7, -7, 14, 14); ctx.strokeRect(-7, -7, 14, 14); ctx.restore();
+    const sw = Math.sin(t * 2.6) * 0.12;
+    ctx.save(); ctx.translate(x, y - 12); ctx.rotate(sw);
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 4;
+    ctx.beginPath(); ctx.moveTo(-9, 16); ctx.quadraticCurveTo(-8, 3, -4.5, 0.5); ctx.quadraticCurveTo(0, -3, 4.5, 0.5); ctx.quadraticCurveTo(8, 3, 9, 16); ctx.closePath();
+    const gr = ctx.createLinearGradient(-9, 0, 9, 0); gr.addColorStop(0, '#f3d27a'); gr.addColorStop(0.5, '#d2a84e'); gr.addColorStop(1, '#8a6a2a');
+    ctx.fillStyle = gr; ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = '#3a2a08'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#3a2a08'; ctx.fillRect(-10.5, 15, 21, 2.4); ctx.beginPath(); ctx.arc(0, 19.5, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -3.5, 2.2, 0, Math.PI * 2); ctx.strokeStyle = '#d2a84e'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.restore();
   }
   function bubble(text, x, y, z, cam) {
     const s = Math.max(1, 1 / z) * 12;
-    ctx.font = `${s}px system-ui, -apple-system, sans-serif`; ctx.textAlign = 'left';
+    ctx.font = `${s * 1.12}px "Crimson Pro", Georgia, serif`; ctx.textAlign = "left";
     const maxW = 190 * (s / 12), words = text.split(' '), lines = []; let cur = '';
     for (const w of words) { const tw = cur ? cur + ' ' + w : w; if (ctx.measureText(tw).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tw; }
     lines.push(cur);
@@ -283,7 +384,7 @@ export function createRenderer(canvas) {
     const posed = Assets.frames(a.sprite) >= 9;
     const lunge = Math.max(0, 1 - (now - an.lungeT) / 180), lx = an.lx * lunge * 10, ly = an.ly * lunge * 10;
     // the walk cycle advances with ground covered, so feet keep pace at any game speed and stop when the walker does
-    const px0 = an.wx ?? x, py0 = an.wy ?? y, step = Math.hypot(x - px0, y - py0); an.wx = x; an.wy = y; if (step < 40) an.walk = (an.walk || 0) + step / STRIDE;
+    const px0 = an.wx ?? x, py0 = an.wy ?? y, step = Math.hypot(x - px0, y - py0); an.wx = x; an.wy = y; if (step < 40) an.walk = (an.walk || 0) + step / (ACTOR_SCALE * STRIDE);
     const walk = a.moving ? Math.sin(posed ? an.walk * Math.PI / 2 : t * 14 + an.seed) : 0;
     const bob = a.moving ? Math.abs(walk) * (posed ? 1.4 : 3) : Math.sin(t * 2.2 + an.seed) * 0.8;
     const hit = Math.max(0, 1 - (now - an.flash) / 220);
@@ -311,7 +412,8 @@ export function createRenderer(canvas) {
     const o = { frame, flip: a.facing < 0, rot: lying ? Math.PI / 2 : dead && !posed ? k * 1.2 : walk * (posed ? 0.02 : 0.05), alpha: dead ? 1 - k : a.downed ? (posed ? 0.85 : 0.6) : 1, flash: hit,
       sx: 1 + hit * 0.12 - casting * 0.03 * Math.sin(t * 20), sy: 1 - hit * 0.12 + (a.moving ? 0 : Math.sin(t * 2.2 + an.seed) * 0.012) + casting * 0.04 * Math.sin(t * 20) };
     for (const s of a.statuses) if (STATUSES[s.id].untargetable) o.alpha = 0.4;
-    if (posed && !dead) shadow(x, y + 3, a.r * (a.downed ? 2.1 : 1.5), o.alpha * 0.28);
+    if (posed && !dead) shadow(x, y + 3, a.r * (a.downed ? 2.1 : 1.15), o.alpha * 0.34);
+    o.groundY = y + 4; o.cast = !dead && !a.downed;
     const dim = sprite(a.sprite, x + lx, (lying ? y - 8 : y - bob) + ly + (lying ? 0 : 4), o) || { h: 90 };
     if (dead || a.downed) { if (a.downed) label('down', x, y - 30, '#bbb', 10); return; }
     const top = y - dim.h * 0.92;
@@ -320,7 +422,7 @@ export function createRenderer(canvas) {
     if (showBar) {
       const w = Math.max(34, a.r * 3), f = Math.max(0, a.hp / a.maxHp);
       ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(x - w / 2 - 1, by - 1, w + 2, 6);
-      ctx.fillStyle = a.team === 'party' ? '#5fd46a' : '#e0503c'; ctx.fillRect(x - w / 2, by, w * f, 4);
+      ctx.fillStyle = a.team === 'party' ? '#9dbb6a' : '#c8402f'; ctx.fillRect(x - w / 2, by, w * f, 4);
       const sh = a.statuses.find(s => s.id === 'shield'); if (sh) { ctx.fillStyle = '#9fd8ff'; ctx.fillRect(x - w / 2, by - 3, Math.min(w, w * sh.power / a.maxHp * 2), 2); }
       by -= 8;
     }
@@ -344,7 +446,7 @@ export function createRenderer(canvas) {
     c.fillStyle = '#0b0c11'; c.fillRect(0, 0, cv.width, cv.height);
     for (const ch of rt.def.chunks) { const im = Assets.image(ch.asset); if (im && im.naturalWidth) c.drawImage(im, ox + ch.x * CELL * k, oy + ch.y * CELL * k, 1536 * k, 1024 * k); }
     updateFog(rt); rt.fogDirty = false;
-    c.imageSmoothingEnabled = true; c.drawImage(fogCanvas, ox, oy, rt.pxW * k, rt.pxH * k);
+    updateFog(rt); drawFog(rt, performance.now(), c, ox, oy, rt.pxW * k, rt.pxH * k);
     const dot = (x, y, col, r = 4) => { c.beginPath(); c.arc(ox + x * k, oy + y * k, r, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.strokeStyle = '#000'; c.lineWidth = 1; c.stroke(); };
     for (const ex of rt.def.exits) if (isExplored(rt, Math.min(rt.pxW - 1, (ex.x + ex.w / 2) * CELL), (ex.y + ex.h / 2) * CELL)) { c.fillStyle = 'rgba(140,230,160,0.8)'; c.fillRect(ox + ex.x * CELL * k - 2, oy + ex.y * CELL * k - 2, ex.w * CELL * k + 4, ex.h * CELL * k + 4); }
     for (const e of rt.npcs) if (entityVisible(g.state, e) && isExplored(rt, e.x, e.y)) dot(e.x, e.y, '#ffe9a0', 3);

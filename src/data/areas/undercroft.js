@@ -2,7 +2,7 @@
 export default {
   id: 'undercroft', name: 'The Undercroft', kind: 'dungeon', w: 48, h: 32,
   chunks: [{ asset: 'bg.undercroft.0', x: 0, y: 0 }],
-  mood: { fog: '#04060a', tint: 'rgba(30,40,80,0.16)' },
+  mood: { fog: '#04060a', tint: 'rgba(30,40,80,0.16)', light: 'rgba(200,215,255,0.08)', shade: 'rgba(2,6,20,0.38)', ground: '44,46,54', sun: 0.55 },
   sound: 'undercroft',
   blurb: 'The first choir-hall, built before the bell, where the dead were sung to instead of sold.',
   layout: [

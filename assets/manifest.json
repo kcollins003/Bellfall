@@ -2665,6 +2665,306 @@
   {
    "frames": 1,
    "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.ring",
+   "type": "plate",
+   "file": "assets/ui/plate_ring.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A great bronze bell swinging in the open belfry of a marsh-town tower at dusk, birds wheeling around it, warm light in the windows of the town below, fog pulling back from the roofs."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.break",
+   "type": "plate",
+   "file": "assets/ui/plate_break.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A great bronze bell lying broken in two on the flooded stone floor of a ruined foundry vault, mist rolling in through a tall open archway, pale light on the water."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.take",
+   "type": "plate",
+   "file": "assets/ui/plate_take.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A lone cloaked traveller seen from behind on a long fen causeway at night, carrying a glowing bronze bell-clapper like a lantern, the fog held back in a wide circle around them."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.ch2",
+   "type": "plate",
+   "file": "assets/ui/plate_ch2.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A village on stilts over black water at night, every doorway lit amber, lamps reflected in the water, seen from the prow of a small ferry approaching."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.ch3",
+   "type": "plate",
+   "file": "assets/ui/plate_ch3.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A wide worn stone stair going down into darkness under a vaulted hall, one small pale light very far below, dust hanging still in the air."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.compact",
+   "type": "plate",
+   "file": "assets/ui/plate_compact.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A new bronze bell being hauled up on ropes in a marsh-town square in grey daylight, timber scaffolding around the tower, a crowd of townsfolk watching with their heads tipped back."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.rite",
+   "type": "plate",
+   "file": "assets/ui/plate_rite.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A ring of villagers holding candles on a wooden pier at night, mouths open as they speak together, the flames doubled in black water, stilt houses behind."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.seat",
+   "type": "plate",
+   "file": "assets/ui/plate_seat.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "An empty stone seat in a vast dark cavern with a thin pale rim of light around it, a worn travelling cloak laid across it, still black water all around."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.end",
+   "type": "plate",
+   "file": "assets/ui/plate_end.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A cracked bronze bell half-sunk among marsh reeds at dawn, a grey heron standing beside it, soft gold light breaking through mist over open fen."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.bridge",
+   "type": "plate",
+   "file": "assets/ui/plate_bridge.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "An old timber gallows bridge over a slow brown fen river in flat grey light, an empty noose-beam above the middle span, a toll-hut at the near end, reeds and a rutted causeway road."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.small",
+   "type": "plate",
+   "file": "assets/ui/plate_small.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A row of marsh-town cottage doorsteps at night, a small sack of flour left on each one, one lit window, wet cobbles, nobody in the street."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "plate.defeat",
+   "type": "plate",
+   "file": "assets/ui/plate_defeat.png",
+   "w": 1536,
+   "h": 1024,
+   "priority": 2,
+   "desc": "A dropped lantern guttering on its side in marsh mud at night, fog closing in around its last ring of light, four pairs of footprints ending there."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.class.vanguard",
+   "type": "classart",
+   "file": "assets/ui/class_vanguard.png",
+   "w": 512,
+   "h": 640,
+   "priority": 2,
+   "desc": "A Vanguard of the Brinemoor Reach: a broad shield-wall fighter in ring-mail and a brick-red toll-watch tabard, a round plank shield on one arm, a short militia blade, squared shoulders, rain on the mail."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.class.shade",
+   "type": "classart",
+   "file": "assets/ui/class_shade.png",
+   "w": 512,
+   "h": 640,
+   "priority": 2,
+   "desc": "A Shade of the Brinemoor Reach: a lean, hooded fen-poacher in dark boiled leather with reed lacing, a long knife reversed in one hand and a short bow on the back, half the face in shadow, watchful."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.class.chanter",
+   "type": "classart",
+   "file": "assets/ui/class_chanter.png",
+   "w": 512,
+   "h": 640,
+   "priority": 2,
+   "desc": "A Chanter of the Brinemoor Reach: a bell-voiced singer in a long bronze-green choir cope, mouth open on a held note, one hand raised holding a two-pronged bronze tuning fork that glows faintly."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.class.mender",
+   "type": "classart",
+   "file": "assets/ui/class_mender.png",
+   "w": 512,
+   "h": 640,
+   "priority": 2,
+   "desc": "A Mender of the Brinemoor Reach: a calm healer in a pale undyed travelling coat with a satchel of bottles, a small lit lantern raised in one hand, the other hand open, steady eyes."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ui.wordmark",
+   "type": "uicut",
+   "file": "assets/ui/wordmark.png",
+   "w": 1024,
+   "h": 320,
+   "priority": 2,
+   "desc": "The word BELLFALL as a game logotype."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "placeholder",
+   "id": "ui.frame",
+   "type": "uicut",
+   "file": "assets/ui/frame.png",
+   "w": 384,
+   "h": 384,
+   "priority": 2,
+   "desc": "A square picture frame of dark oak bound in bell-bronze."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.oak",
+   "type": "uitex",
+   "file": "assets/ui/oak.png",
+   "w": 512,
+   "h": 512,
+   "priority": 2,
+   "desc": "Dark, nearly black-brown oak board, fine straight grain, worn and oiled, evenly lit, no knots, no seams, no highlights."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "placeholder",
+   "id": "ui.vellum",
+   "type": "uitex",
+   "file": "assets/ui/vellum.png",
+   "w": 512,
+   "h": 512,
+   "priority": 2,
+   "desc": "Old cream vellum paper, faint fibres and foxing, evenly lit, no folds, no stains bigger than a freckle, no writing."
+  },
+  {
+   "frames": 1,
+   "anchor": [
     0.5,
     0.5
    ],

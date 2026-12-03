@@ -58,10 +58,13 @@ export function createScreens(root, g, ui) {
   /** A window that appears under a finger that was tapping to walk must not act on that tap: it ignores input for a moment. */
   function arm(el, ms = 320) { el.classList.add('arming'); clearTimeout(el._arm); el._arm = setTimeout(() => el.classList.remove('arming'), ms); }
   let modalOpen = false;
-  function showModal(content, { wide = false, onClose = null, dismiss = true } = {}) {
+  /** Is this picture the finished painting (and not a stand-in)? Screens that depend on new art fall back to the old layout until it is. */
+  const painted = id => { const a = Assets.get(id); return !!a && a.status === 'final'; };
+  function showModal(content, { wide = false, onClose = null, dismiss = true, plate = null } = {}) {
     if (!modalOpen) { modalOpen = true; g.blocked++; arm(modal); }
     clear(modal); modal.classList.remove('hidden');
-    const box = h('div.mbox', { class: wide ? 'wide' : '' }, content);
+    const box = h('div.mbox', { class: plate ? 'plate' : wide ? 'wide' : '' }, plate ? [h('div.plateart', { style: `background-image:url("${Assets.url(plate)}")` }), h('div.platetext', null, content)] : content);
+    modal.classList.toggle('plated', !!plate);
     modal.append(box); modal._onClose = onClose;
     modal._esc = dismiss ? closeModal : null;
     modal.onclick = e => { if (e.target === modal && modal._esc && !modal.classList.contains('arming')) modal._esc(); };
@@ -136,8 +139,10 @@ export function createScreens(root, g, ui) {
   function showSlides(kind, then) {
     const slides = kind === 'final' ? finale(g.state) : interlude(g.state, kind); let i = 0;
     if (ui.audio) ui.audio.setMood('ending');
-    const show = () => { const sl = slides[i]; showModal([h('div.mtitle.end', null, sl.title), h('div.slide', null, sl.art && Assets.get(sl.art) ? icon(sl.art, 'slideart') : null, h('div.endtext', null, sl.text)), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
-      i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : kind === 'final' ? [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')] : h('button.act', { onclick: () => { closeModal(); then && then(); } }, kind === 2 ? 'Begin Chapter Two ›' : 'Descend ›'))], { wide: true, dismiss: false }); };
+    // A slide with a wide painting is shown as a full plate: the picture fills the screen and drifts, the words sit on its dark lower third.
+    const plateOf = sl => { const id = sl.art && sl.art.startsWith('slide.') ? 'plate.' + sl.art.slice(6) : sl.title === 'Gallows Bridge' ? 'plate.bridge' : sl.title === 'Small Things' ? 'plate.small' : null; return id && painted(id) ? id : null; };
+    const show = () => { const sl = slides[i], plate = plateOf(sl); showModal([h('div.mtitle.end', null, sl.title), h('div.slide', null, !plate && sl.art && Assets.get(sl.art) ? icon(sl.art, 'slideart') : null, h('div.endtext', null, sl.text)), h('div.row', null, h('span.dim.small', null, `${i + 1} / ${slides.length}`),
+      i < slides.length - 1 ? h('button.act', { onclick: () => { i++; show(); } }, 'Continue ›') : kind === 'final' ? [h('button.act', { onclick: () => { closeModal(); toTitle(); } }, 'Return to title'), h('button.act.ghost', { onclick: closeModal }, 'Keep exploring')] : h('button.act', { onclick: () => { closeModal(); then && then(); } }, kind === 2 ? 'Begin Chapter Two ›' : 'Descend ›'))], { wide: true, dismiss: false, plate }); };
     show();
   }
   function openParty() {
@@ -152,7 +157,7 @@ export function createScreens(root, g, ui) {
     const retry = diff => { try { const st = readSave('auto'); if (diff) st.settings.difficulty = diff; closeModal(); g.rt = null; g.start(st, true); if (diff) { g.autosave(true); ui.toast(`Difficulty: ${DIFFICULTY[diff].name}. Change it back under Menu › System.`); } } catch (e) { ui.toast(e.message); } };
     showModal([h('div.mtitle', null, 'The party has fallen'), h('div.mtext', null, 'The quiet closes over you. The last autosave was made just before this fight.'),
       h('div.small.dim', null, 'Tips: pause and focus one enemy at a time, step out of red rings, break casts with a stun, and drink tonics.'),
-      h('div.row', null, h('button.act', { onclick: () => retry(null) }, 'Try again'), easier ? h('button.act.ghost', { onclick: () => retry(easier) }, `Try again on ${DIFFICULTY[easier].name}`) : null, h('button.act.ghost', { onclick: () => { closeModal(); toTitle(); } }, 'Title screen'))], { dismiss: false });
+      h('div.row', null, h('button.act', { onclick: () => retry(null) }, 'Try again'), easier ? h('button.act.ghost', { onclick: () => retry(easier) }, `Try again on ${DIFFICULTY[easier].name}`) : null, h('button.act.ghost', { onclick: () => { closeModal(); toTitle(); } }, 'Title screen'))], { dismiss: false, plate: painted('plate.defeat') ? 'plate.defeat' : null });
   }
   function showInstall() {
     showModal([h('div.mtitle', null, 'Install Bellfall'), h('div.mtext', null, h('b', null, 'iPhone / iPad: '), 'open this page in Safari, tap the Share button, then "Add to Home Screen". Launch it from the icon and turn the phone sideways. It then runs full-screen and works offline.'),
@@ -168,7 +173,7 @@ export function createScreens(root, g, ui) {
     clear(title); title.classList.remove('hidden'); title.style.backgroundImage = `url(${Assets.url('ui.title')})`;
     const last = latestSlot();
     const load = () => showModal([h('div.mtitle', null, 'Load game'), SLOTS.map(sl => { const m = readMeta(sl); return h('div.saverow', null, h('div', null, h('b', null, SLOT_NAMES[sl]), h('div.small.dim', null, m ? `${m.name}, level ${m.level} ${m.cls} · ${m.area}` : 'Empty')), m ? h('button.small', { onclick: () => { try { const st = readSave(sl); closeModal(); begin(st, true); } catch (e) { ui.toast('That save could not be loaded: ' + e.message, 'bad'); } } }, 'Load') : null); }), h('div.row', null, h('button.act.ghost', { onclick: closeModal }, 'Back'))]);
-    title.append(h('div.tbox', null, h('h1', null, 'BELLFALL'), h('div.sub', null, 'A tale of the Brinemoor Reach, in three chapters'),
+    title.append(h('div.tbox', null, painted('ui.wordmark') ? h('img.wordmark', { src: Assets.url('ui.wordmark'), alt: 'BELLFALL' }) : h('h1', null, 'BELLFALL'), h('div.sub', null, 'A tale of the Brinemoor Reach, in three chapters'),
       last ? h('button.act', { onclick: () => { try { begin(readSave(last.slot), true); } catch (e) { ui.toast('That save could not be loaded: ' + e.message, 'bad'); } } }, `Continue: ${last.name}, level ${last.level} · ${last.area}`) : null,
       h('button.act', { class: last ? 'ghost' : '', onclick: creation }, 'New game'),
       last ? h('button.act.ghost', { onclick: load }, 'Load game') : null,
@@ -188,7 +193,7 @@ export function createScreens(root, g, ui) {
       const steps = ['Class', 'Background & attributes', 'Name & look'];
       let content;
       if (d.step === 0) content = h('div.cards.four', null, Object.entries(CLASSES).map(([id, c]) => h('button.card', { class: d.classId === id ? 'on' : '', onclick: () => { d.classId = id; d.spend = { ...c.rec.attrs }; render(); } },
-        icon(`pc.${d.look}.${c.armors[c.armors.length - 1]}.${c.weapons[0]}`, 'csprite'), h('b', null, c.name), h('div.small', null, c.desc), h('div.small.dim', null, `Key attribute: ${ATTR_INFO[c.primary].name}. Starts with ${c.kit.map(a => ABILITIES[a].name).join(' and ')}.`))));
+        painted('ui.class.' + id) ? icon('ui.class.' + id, 'cplate') : icon(`pc.${d.look}.${c.armors[c.armors.length - 1]}.${c.weapons[0]}`, 'csprite'), h('b', null, c.name), h('div.small', null, c.desc), h('div.small.dim', null, `Key attribute: ${ATTR_INFO[c.primary].name}. Starts with ${c.kit.map(a => ABILITIES[a].name).join(' and ')}.`))));
       else if (d.step === 1) content = h('div.two', null,
         h('div.col', null, h('div.sec', null, 'Background'), h('div.cards.bg', null, Object.entries(BACKGROUNDS).map(([id, b]) => h('button.card', { class: d.background === id ? 'on' : '', onclick: () => { d.background = id; render(); } }, h('b', null, b.name), h('div.small', null, b.desc), h('div.small.dim', null, Object.entries(b.skills).map(([k, v]) => `${SKILLS[k].name} +${v}`).join(', ')))))),
         h('div.col', null, h('div.sec', null, `Attributes · ${left()} point${left() === 1 ? '' : 's'} left`),

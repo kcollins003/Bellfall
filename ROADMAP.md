@@ -1,5 +1,8 @@
 # ROADMAP
 
+## In progress: the art revisions (ART_REVISIONS.md)
+- Done in code: figure scale, light and shadow; no more black unknown; oak-and-bronze interface with bundled fonts. Painted and waiting for import: wordmark, three interface textures, four class plates, twelve story plates. Still to paint: hero faces, 512 px portraits, dungeon walls, double-size backgrounds.
+
 ## Done (v0.6, after the first real playthrough)
 All final art imported (332 paintings; 71 sprites with 18 poses, the shapeless things with nine). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
 

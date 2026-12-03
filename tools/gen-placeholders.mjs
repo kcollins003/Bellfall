@@ -237,7 +237,7 @@ function draw(a) {
   if (a.type === 'icon') return iconSvg(a);
   if (a.type === 'prop') return propSvg(a);
   if (a.type === 'doll') return dollSvg(a);
-  if (a.type === 'slide') return svg(a.w, a.h, `<rect width="${a.w}" height="${a.h}" fill="#141a20"/><circle cx="${a.w / 2}" cy="${a.h / 2}" r="${a.w * 0.3}" fill="none" stroke="#5a4a22" stroke-width="10"/><path d="M${a.w * 0.4} ${a.h * 0.62} Q${a.w * 0.38} ${a.h * 0.36} ${a.w / 2} ${a.h * 0.32} Q${a.w * 0.62} ${a.h * 0.36} ${a.w * 0.6} ${a.h * 0.62} Z" fill="#b8903e" stroke="${INK}" stroke-width="6"/>`);
+  if (a.type === 'slide' || a.type === 'plate' || a.type === 'classart' || a.type === 'uitex' || a.type === 'uicut') return svg(a.w, a.h, `<rect width="${a.w}" height="${a.h}" fill="#141a20"/><circle cx="${a.w / 2}" cy="${a.h / 2}" r="${a.w * 0.3}" fill="none" stroke="#5a4a22" stroke-width="10"/><path d="M${a.w * 0.4} ${a.h * 0.62} Q${a.w * 0.38} ${a.h * 0.36} ${a.w / 2} ${a.h * 0.32} Q${a.w * 0.62} ${a.h * 0.36} ${a.w * 0.6} ${a.h * 0.62} Z" fill="#b8903e" stroke="${INK}" stroke-width="6"/>`);
   if (a.type === 'app') return appIconSvg();
   throw new Error('no placeholder drawer for ' + a.id);
 }

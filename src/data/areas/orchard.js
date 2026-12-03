@@ -2,7 +2,7 @@
 export default {
   id: 'orchard', name: 'The Drowned Orchard', kind: 'wild', w: 48, h: 32,
   chunks: [{ asset: 'bg.orchard.0', x: 0, y: 0 }],
-  mood: { fog: '#0a100c', tint: 'rgba(50,70,40,0.10)' },
+  mood: { fog: '#0a100c', tint: 'rgba(50,70,40,0.10)', light: 'rgba(235,240,200,0.09)', shade: 'rgba(6,16,10,0.28)', ground: '58,66,40', sun: 0.85 },
   sound: 'orchard',
   blurb: 'Apple terraces the Reedmere took back a century ago. The trees still fruit. Nobody eats it.',
   layout: [

@@ -2,7 +2,7 @@
 export default {
   id: 'foundry', name: 'The Drowned Foundry', kind: 'dungeon', w: 48, h: 64,
   chunks: [{ asset: 'bg.foundry.0', x: 0, y: 0 }, { asset: 'bg.foundry.1', x: 0, y: 32 }],
-  mood: { fog: '#050609', tint: 'rgba(20,30,60,0.14)' },
+  mood: { fog: '#050609', tint: 'rgba(20,30,60,0.14)', light: 'rgba(255,214,150,0.10)', shade: 'rgba(4,8,18,0.36)', ground: '50,46,40', sun: 0.6 },
   sound: 'foundry',
   blurb: 'Where the Chimewrights cast the Low Bell. The fen took the lower works long ago.',
   layout: [

@@ -42,6 +42,12 @@ if (args[0] === '--page') {
   const jobs = manifest.filter(a => S.hasSecond(a) && hit(a) && (a.frames || 1) < 18).map(a => ({ id: 'poses2.' + a.id, chat: null, attachSaved: ['poses.' + a.id], prompt: S.poses2For(a) }));
   console.log('window.__bf.add(' + JSON.stringify(jobs) + ')');
   console.error(jobs.length + ' second sheets');
+} else if (args[0] === '--rev') {
+  // The art revisions: plates, class plates, wordmark, frame, textures. Optional id patterns after the flag.
+  const pats = args.slice(1).length ? args.slice(1) : ['*'], hit = a => pats.some(pat => (pat.endsWith('*') ? a.id.startsWith(pat.slice(0, -1)) : a.id === pat));
+  const jobs = manifest.filter(a => a.status !== 'final' && hit(a)).map(a => [a, S.revFor(a)]).filter(([, p]) => p).map(([a, p]) => ({ id: a.id, chat: null, prompt: 'Generate an image. ' + p.replace(/\s+/g, ' ').trim() }));
+  console.log('window.__bf.add(' + JSON.stringify(jobs) + ')');
+  console.error(jobs.length + ' revision paintings');
 } else if (args[0] === '--sheets') {
   const { sheets, BRIEF, FAMILY } = await import('./art-icons.mjs');
   const done = id => manifest.find(a => a.id === id)?.status === 'final';

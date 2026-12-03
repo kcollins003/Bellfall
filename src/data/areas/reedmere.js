@@ -2,7 +2,7 @@
 export default {
   id: 'reedmere', name: 'Stiltwick on the Reedmere', kind: 'wild', w: 48, h: 32,
   chunks: [{ asset: 'bg.reedmere.0', x: 0, y: 0 }],
-  mood: { fog: '#0a1012', tint: 'rgba(40,60,80,0.10)' },
+  mood: { fog: '#0a1012', tint: 'rgba(40,60,80,0.10)', light: 'rgba(255,226,170,0.10)', shade: 'rgba(4,12,24,0.32)', ground: '58,48,36', sun: 0.7 },
   sound: 'stilts',
   blurb: 'A village on stilts over black water, where the dead are named aloud every night so that nothing has to come and take them.',
   layout: [

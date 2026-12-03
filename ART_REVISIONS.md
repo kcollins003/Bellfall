@@ -22,20 +22,36 @@ row, commit, push.** Do not ask Kevin design questions; decide and log in DECISI
 
 | # | Revision | Phase | State | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Ground the sprites (shaped shadows, per-area tint, no rim, ground bounce) | A | todo | |
-| 2 | Correct the scale (characters ~80% outdoors) | A | todo | |
-| 3 | Spread the party | A | todo | |
-| 5 | Replace the black (mist over the unknown, dimmed memory, room reveals) | B | todo | |
-| 11 | Quieter labels and markers (plates, bell marker, paper toasts) | C | todo | |
-| 13 | Brinemoor's east edge | C | todo | |
-| 7 | Re-skin the interface (code: theme, rings, health, bundled serif) | D | todo | textures arrive in E2 |
-| 10 | Wordmark | E1 | todo | 1 image |
-| 7b | Interface textures (frame, vellum, oak, button faces, dividers) | E2 | todo | ~6 images |
-| 8 | Full-size story plates (chapter cards, endings, defeat) | E3 | todo | ~14 images |
-| 9 | Class and hero art (4 class plates, 4 more hero faces + dolls) | E4 | todo | ~10 images |
+| 1 | Ground the sprites | A | done (see git log, 3 Dec) | lit from upper left per area (`mood.light/shade/ground/sun`), own-shape shadow, ground colour at the feet. Rim not touched. |
+| 2 | Correct the scale | A | done | `ACTOR_SCALE = 0.82` in render.js |
+| 3 | Spread the party | A | done | `formation()` slots widened to a loose diamond |
+| 5 | Replace the black | B | done | walls of seen ground are seen; remembered ground dimmed; unknown ground is a ghost of the painting under moving mist; sight 10 to 12. Room-by-room reveal NOT built (not needed once walls showed); add only if Kevin still sees voids. |
+| 11 | Quieter labels and markers | C | done | small-caps plates, bell marker, paper toasts, bronze/bone rings. Map panel still uses the old diamond for the quest: change it to the bell. |
+| 13 | Brinemoor's east edge | C | done: no change | the review was wrong: that strip is the painted town wall, so it is right that it blocks |
+| 7 | Re-skin the interface (code) | D | done | oak/bronze palette, Crimson Pro + Cormorant SC bundled (assets/fonts, OFL), tooled panel lines, paper toasts. Top-right icons and Pause art still the old glyphs. Health stayed sage green, not wax red (DECISIONS 95). |
+| 10 | Wordmark | E1 | **painted, NOT imported** | `ui.wordmark.png` is in the Mac folder |
+| 7b | Interface textures | E2 | **painted, NOT imported** | `ui.frame.png`, `ui.oak.png`, `ui.vellum.png` in the Mac folder; CSS to use them not written yet |
+| 8 | Full-size story plates | E3 | **painted, NOT imported** | 12 `plate.*.png` in the Mac folder; the code that shows them is already in (screens.js `plateOf`, `.mbox.plate`), it switches on by itself when the manifest says `final` |
+| 9 | Class and hero art | E4 | class plates **painted, NOT imported**; hero faces todo | 4 `ui.class.*.png` in the Mac folder; creation screen already uses them once final. Four more hero faces not started. |
 | 12 | Portraits at 512 px | E5 | todo | 26 images, attach the old one |
-| 6 | Give dungeons walls (Foundry x2, Undercroft, Deep repainted) | E6 | todo | 4 chunks, layout refs must be redrawn first |
-| 4 | Backgrounds at double size (all 10 chunks, 3072 x 2048) | E7 | todo | 40 quarter paintings; do AFTER E6 |
+| 6 | Give dungeons walls | E6 | todo | 4 chunks, layout refs must be redrawn first |
+| 4 | Backgrounds at double size | E7 | todo | 40 quarter paintings; do AFTER E6 |
+
+### Next action for whoever opens this (written 07:40 PT, 3 Dec)
+
+1. Import the 20 paintings made this morning. They are in `/Users/kevin/Downloads/Bellfall-art` on the Mac mini, named by
+   asset id: `ui.wordmark`, `ui.frame`, `ui.oak`, `ui.vellum`, `ui.class.{vanguard,shade,chanter,mender}`,
+   `plate.{ring,break,take,ch2,ch3,compact,rite,seat,end,bridge,small,defeat}` (all `.png`). `device_stage_files` them,
+   copy to `art/raw6/`, `node tools/import-art.mjs --all art/raw6 --qc art/qc6`, LOOK at each one (the wordmark must
+   read B-E-L-L-F-A-L-L exactly; the two tiles must tile, test 3x3; plates must have a quiet dark lower third; reject
+   and repaint any that fail: `node tools/art-jobs.mjs --rev <id>`).
+2. Write the CSS that uses `ui.oak` (panel ground), `ui.vellum` (toasts, and try it for the dialogue box with dark ink)
+   and `ui.frame` (`border-image` on `.mbox`, `.dbox`, `.panel`). Regenerate the app icons from the wordmark if it suits.
+3. `node tools/scratch/uicheck.mjs x` and `tools/scratch/groundcheck.mjs x` take the screenshots to judge by; then tests,
+   a full `npm run play` on a snapshot (plates change the slide screens: the bot clicks "Continue ›" by text, which is
+   unchanged), commit, push, confirm the live build.
+4. Then E4 hero faces, E5, E6, E7 in that order. The ChatGPT tab that still has folder permission is the one titled
+   with the last prompt; if it is gone, see "Running the painter".
 
 State is one of `todo`, `doing`, `done (build id)`, `blocked: why`.
 
