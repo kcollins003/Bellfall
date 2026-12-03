@@ -17,7 +17,7 @@ export default {
     ['fill', 'stone', 37, 6, 5, 4],
   ],
   // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
-  clutter: [[22, 24, 3, 2]],
+  clutter: [[22, 24, 3, 2], [20, 13, 1, 5], [22, 26, 3, 3]],   // open water the plan drew as bank: beside the jetty, the west edge of the middle pond, the south-west of the lower one
   props: [
     { type: 'tree', x: 10, y: 6 }, { type: 'tree', x: 17, y: 5 }, { type: 'tree', x: 11, y: 11 }, { type: 'tree', x: 35, y: 5 }, { type: 'tree', x: 43, y: 6 },
     { type: 'tree', x: 36, y: 22 }, { type: 'tree', x: 44, y: 22 }, { type: 'tree', x: 37, y: 27 }, { type: 'tree', x: 43, y: 27 }, { type: 'tree', x: 26, y: 5 },

@@ -1,5 +1,5 @@
 // The in-game HUD: portraits, quest line, combat log, ability bar, pause / speed / highlight, toasts, inspect card.
-import { h, clear, icon, pressable } from './dom.js';
+import { h, clear, icon, pressable, glyph } from './dom.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
 import { QUESTS } from '../data/quests.js';
@@ -32,7 +32,7 @@ export function createHud(root, g, ui) {
   const el = h('div#hud');
   const ports = h('div#portraits'), questline = h('button#questline'), logbox = h('div#logbox'), abil = h('div#abilities'),
     banner = h('div#banner'), inspect = h('div#inspect'), toasts = h('div#toasts'), tip = h('div#tip');
-  const btn = (id, ic, label, fn) => { const b = h('button.hbtn', { id, 'aria-label': label, title: label }, icon('ui.ic.' + ic)); b.addEventListener('click', fn); return b; };
+  const btn = (id, ic, label, fn) => { const b = h('button.hbtn', { id, 'aria-label': label, title: label }, glyph(ic)); b.addEventListener('click', fn); return b; };
   const pause = h('button#pause', { 'aria-label': 'Pause' });
   pause.addEventListener('click', () => g.togglePause());
   const speed = h('button.hbtn.txt#speed', { 'aria-label': 'Speed' }, '1×'); speed.addEventListener('click', () => g.cycleSpeed());
@@ -41,7 +41,9 @@ export function createHud(root, g, ui) {
   const topright = h('div#topright', null,
     btn('b-journal', 'journal', 'Journal', () => ui.openPanel('journal')), btn('b-inv', 'inventory', 'Inventory', () => ui.openPanel('inventory')),
     btn('b-map', 'map', 'Map', () => ui.openPanel('map')), btn('b-menu', 'menu', 'Menu', () => ui.openPanel('system')));
-  el.append(ports, h('div#topleft', null, questline, logbox), topright, abil, h('div#rightcol', null, h('div.row', null, all, hl, speed), pause), banner, inspect, toasts, tip);
+  const turnbar = h('div#turnbar', null, h('button.act.small', { onclick: () => g.turnAuto() }, 'Let them choose'), h('button.act.ghost.small', { onclick: () => g.turnWait() }, 'Wait'));
+  turnbar.style.display = 'none';
+  el.append(turnbar, ports, h('div#topleft', null, questline, logbox), topright, abil, h('div#rightcol', null, h('div.row', null, all, hl, speed), pause), banner, inspect, toasts, tip);
   banner.style.display = 'none'; inspect.style.display = 'none';
   root.append(el);
   questline.addEventListener('click', () => ui.openPanel('journal'));
@@ -125,8 +127,10 @@ export function createHud(root, g, ui) {
       e.b.classList.toggle('off', cd > 0 || sil); e.b.classList.toggle('act', !!(casting || queued));
     }
     const pausedNow = g.paused;
-    if (pause._p !== pausedNow) { pause._p = pausedNow; clear(pause).append(icon('ui.ic.' + (pausedNow ? 'play' : 'pause')), h('span', null, pausedNow ? 'Resume' : 'Pause')); pause.classList.toggle('on', pausedNow); }
-    const bt = g.paused ? (w.inCombat ? 'PAUSED · give orders, then resume' : 'PAUSED') : '';
+    if (pause._p !== pausedNow) { pause._p = pausedNow; clear(pause).append(glyph(pausedNow ? 'play' : 'pause'), h('span', null, pausedNow ? 'Resume' : 'Pause')); pause.classList.toggle('on', pausedNow); }
+    const ta = g.paused && g.turn ? w.byId[g.turn] : null;
+    const bt = ta ? `${ta.name.split(' ')[0].toUpperCase()}'S TURN · move, attack or use an ability` : g.paused ? (w.inCombat ? 'PAUSED · give orders, then resume' : 'PAUSED') : '';
+    if (turnbar._on !== !!ta) { turnbar._on = !!ta; turnbar.style.display = ta ? '' : 'none'; }
     if (banner.textContent !== bt) { banner.textContent = bt; banner.style.display = bt ? '' : 'none'; el.classList.toggle('paused', !!bt); }
   }
   function toast(text, cls = '') {

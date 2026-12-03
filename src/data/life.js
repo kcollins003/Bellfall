@@ -1,8 +1,10 @@
 // Ambient life: what moves in a place when nothing is happening. None of it has rules behind it, none of it is saved,
 // and nothing here can block a path or a quest. src/game/life.js runs it; tests/content.test.mjs checks every cell.
+import { HALL_OPEN } from './switches.js';
 
 /** The air of a place, by the area's `sound` mood. Numbers are how much; 0 or missing = none. */
 export const AIR = {
+  hall:       { motes: 'dust' },
   town:       { mist: 0.10, mistColor: '205,212,215', motes: 'dust', flocks: 1, perch: 3, glint: 1 },
   fen:        { mist: 0.30, mistColor: '170,195,185', motes: 'firefly', flocks: 1, perch: 3, frogs: 7, glint: 1, drizzle: 0.5 },
   stilts:     { mist: 0.26, mistColor: '150,180,190', motes: 'firefly', flocks: 1, perch: 2, frogs: 6, glint: 1 },
@@ -27,7 +29,7 @@ export const AIR = {
  */
 export const PLACES = {
   brinemoor: {
-    roam: { reeve: 2, wenna: 1, ilse: 2, sable: 2, carrow: 3, brin: 1 },
+    roam: { ...(HALL_OPEN ? {} : { reeve: 1 }), wenna: 1, ilse: 2, sable: 2, carrow: 3, brin: 1 },
     busy: ['hobb', 'pell'],
     smoke: [[254, 93], [1275, 69], [207, 542], [604, 546], [1404, 542]],
     lamps: [[214, 288, 20], [388, 288, 20], [1067, 289, 20], [1226, 289, 20], [794, 163, 16], [143, 704, 18], [278, 704, 18], [618, 704, 18], [1351, 704, 18], [1442, 704, 18]],

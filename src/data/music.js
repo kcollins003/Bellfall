@@ -10,6 +10,7 @@ const DORIAN = [0, 2, 3, 5, 7, 9, 10], AEOLIAN = [0, 2, 3, 5, 7, 8, 10], PHRYGIA
 export const MOODS = {
   title: { root: 50, scale: DORIAN, bpm: 50, prog: [0, 5, 3, 4], lead: 'bell', density: 0.30, pad: 'strings', bright: 0.45, amb: { wind: 0.25, water: 0.15 } },
   town: { root: 50, scale: DORIAN, bpm: 58, prog: [0, 3, 5, 4], lead: 'pipe', density: 0.34, pad: 'strings', bright: 0.55, amb: { wind: 0.22, water: 0.30, gulls: 0.25 } },
+  hall: { root: 50, scale: DORIAN, bpm: 54, prog: [0, 3, 5, 4], lead: 'pipe', density: 0.22, pad: 'strings', bright: 0.40, amb: { wind: 0.06 } },
   fen: { root: 45, scale: AEOLIAN, bpm: 46, prog: [0, 5, 0, 3], lead: 'pipe', density: 0.14, pad: 'strings', bright: 0.30, amb: { wind: 0.40, water: 0.20, insects: 0.10 } },
   foundry: { root: 43, scale: PHRYGIAN, bpm: 44, prog: [0, 1, 0, 5], lead: 'chime', density: 0.16, pad: 'drone', bright: 0.25, amb: { drips: 0.50, rumble: 0.35 } },
   stilts: { root: 52, scale: DORIAN, bpm: 56, prog: [0, 4, 3, 0], lead: 'pipe', density: 0.38, pad: 'strings', bright: 0.50, amb: { water: 0.45, wind: 0.18, insects: 0.20 } },

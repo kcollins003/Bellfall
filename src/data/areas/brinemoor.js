@@ -1,3 +1,4 @@
+import { HALL_OPEN } from '../switches.js';
 // Brinemoor — the town hub. 48 x 32 cells = one 1536 x 1024 painted background.
 export default {
   id: 'brinemoor', name: 'Brinemoor', kind: 'town', w: 48, h: 32,
@@ -40,16 +41,17 @@ export default {
     { type: 'tree', x: 39, y: 25 }, { type: 'tree', x: 5, y: 12 },
     { type: 'crates', x: 26, y: 25 }, { type: 'crates', x: 20, y: 24 }, { type: 'rock', x: 44, y: 24 },
   ],
-  entries: { start: [3, 15], map: [44, 15], west: [3, 15] },
+  entries: { start: [3, 15], map: [44, 15], west: [3, 15], reeve_door: [8, 11] },
   exits: [
     { id: 'east', x: 46, y: 13, w: 2, h: 5, to: 'worldmap', label: 'East Gate — the Fenward causeway' },
+    ...(HALL_OPEN ? [{ id: 'reeve_door', x: 8, y: 10, w: 1, h: 1, to: 'reevehall', entry: 'door', label: "The Reeve's Hall" }] : []),
     { id: 'west', x: 0, y: 13, w: 1, h: 5, to: 'none', label: 'The Toll Road home', msg: 'The road home can wait. Brinemoor cannot.' },
   ],
   gates: [
     { id: 'east_gate', x: 45, y: 13, w: 1, h: 5, sprite: 'prop.gate', openIf: 'flag:gate_open', label: 'East Gate (barred)' },
   ],
   npcs: [
-    { id: 'reeve', name: 'Reeve Aldith', sprite: 'npc.reeve', x: 8, y: 11, dialogue: 'reeve' },
+    ...(HALL_OPEN ? [] : [{ id: 'reeve', name: 'Reeve Aldith', sprite: 'npc.reeve', x: 8, y: 11, dialogue: 'reeve' }]),   // on her step until her hall can be entered
     { id: 'wenna', name: 'Old Wenna', sprite: 'npc.wenna', x: 19, y: 8, dialogue: 'wenna' },
     { id: 'ilse', name: 'Ilse Venn', sprite: 'pc.ilse.medium.blade', x: 26, y: 8, dialogue: 'ilse', hideIf: 'party:ilse' },
     { id: 'odo', name: 'Sergeant Odo Marrin', sprite: 'pc.odo.heavy.blade', x: 43, y: 12, dialogue: 'odo', hideIf: 'party:odo' },

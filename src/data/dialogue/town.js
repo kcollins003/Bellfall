@@ -1,20 +1,21 @@
 // Brinemoor dialogue. Node: { s: speaker, t: text, to: next, c: choices[], fx: effects, if/else: gate }.
 // Choice: { t, to, if, check, fx }. No `to` ends the conversation.
 // In a spoken line, *text between asterisks* is what the speaker does while they talk; the sheet sets it apart.
+import { HALL_OPEN } from '../switches.js';
 export default {
   intro: {
     start: [['', 'a']],
     nodes: {
       a: { s: 'narrator', t: `Eleven days on the Toll Road, and somewhere in the last three the birds gave out. You did not notice them stop. You only noticed, this morning, that you had been walking for hours inside a quiet with no edges to it, and that your own boots had begun to sound like an intrusion.`, to: 'a2' },
       a2: { s: 'narrator', t: `Brinemoor's west gate stands open ahead of you, salt-grey and leaning. Beyond it a bell tower rises over the roofs. By the sun it is past the hour. The bell should be telling you so. It hangs up there in plain sight and says nothing at all.`, to: 'b' },
-      b: { s: 'brin', t: `*A boy in a mail shirt cut for a man twice his width comes off the gatepost so fast he nearly loses his spear.* Hoy! Hold there! You're the one, aren't you? The one the Reeve wrote for? Oh, thank the bell. Go on in, go on. Her hall's the red roof, up the lane on your left. *He drops his voice.* And mind the quiet while you're here. It gets in your ears and sits there. You'll find yourself humming just to prove you still can.`, to: 'c' },
+      b: { s: 'brin', t: `*A boy in a mail shirt cut for a man twice his width comes off the gatepost so fast he nearly loses his spear.* Hoy! Hold there! You're the one, aren't you? The one the Reeve wrote for? Oh, thank the bell. ${HALL_OPEN ? `Go on in, go on. Her hall's the red roof, right there behind me; the door's on this side. She'll be at her table. She's always at her table.` : `Go on, go on. That's her on the step of the red roof, right there behind me, with the ledger. She's hardly left that step in eleven days.`} *He drops his voice.* And mind the quiet while you're here. It gets in your ears and sits there. You'll find yourself humming just to prove you still can.`, to: 'c' },
       c: { s: 'narrator', t: `He steps aside. Past him the lane runs up between drying nets and shuttered windows toward a town that is awake, and going about its day, and making almost no sound while it does.` },
     },
   },
   brin: {
     start: [['flag:gate_open', 'later'], ['', 'a']],
     nodes: {
-      a: { s: 'brin', t: `Reeve's hall is the red roof, there. Bell tower's the tall one in the middle, you can't miss it, nobody can, that's rather the point of it. *He jerks his chin east.* The East Gate's barred. Sergeant Odo's orders, and nobody in this town argues with Sergeant Odo. I tried once. About boots. I polish them every night now.`, c: [
+      a: { s: 'brin', t: `${HALL_OPEN ? `Reeve's hall is the red roof, right here; go in by the front door.` : `Reeve's hall is the red roof, right here; that's her on the step.`} Bell tower's the tall one in the middle, you can't miss it, nobody can, that's rather the point of it. *He jerks his chin east.* The East Gate's barred. Sergeant Odo's orders, and nobody in this town argues with Sergeant Odo. I tried once. About boots. I polish them every night now.`, c: [
         { t: `What is it about the quiet, exactly?`, to: 'q' }, { t: `My thanks.` }] },
       q: { s: 'brin', t: `*He is a long time answering.* My mum called me "boy" this morning. Not sharp, not cross. She just stood at the stove with the spoon in her hand and her mouth a little open, hunting for the rest of it. Sixteen years she's had my name in her mouth. *He looks at his polished boots.* That's what it is about the quiet.` },
       later: { s: 'brin', t: `You got the East Gate open? And you're going through it? *He lets out a breath.* Then you're braver than I am, and I'm the one drawing pay for it.` },
@@ -23,7 +24,7 @@ export default {
   reeve: {
     start: [['quest:bell:3', 'go'], ['stage:bell:2', 'report'], ['started:bell', 'waiting'], ['', 'first']],
     nodes: {
-      first: { s: 'reeve', t: `*The woman behind the table does not rise. She finishes the line she is writing, sands it, and only then looks up: silver hair, a chain of office worn smooth, eyes that have not slept well in some time.* You came. Good. I half thought the letter would not carry. I am Aldith, Reeve of Brinemoor. Eleven days ago the Low Bell stopped in the middle of a toll. One stroke, and then not the next. Since that hour the fen has gone silent a little nearer to us every night, and I have run out of ways to tell my people it is weather.`, c: [
+      first: { s: 'reeve', t: `*${HALL_OPEN ? `The woman behind the table does not rise. She finishes the line she is writing, sands it, and only then looks up` : `The woman on the step of the red-roofed hall has a ledger propped on her arm. She finishes the line she is writing, blows on the ink, and only then looks up`}: silver hair, a chain of office worn smooth, eyes that have not slept well in some time.* You came. Good. I half thought the letter would not carry. I am Aldith, Reeve of Brinemoor. Eleven days ago the Low Bell stopped in the middle of a toll. One stroke, and then not the next. Since that hour the fen has gone silent a little nearer to us every night, and I have run out of ways to tell my people it is weather.`, c: [
         { t: `What has a bell to do with silence?`, to: 'lore' },
         { t: `Tell me what you need done.`, to: 'task' },
         { t: `A bell that stops between strokes hasn't cracked. Someone has taken its tongue.`, to: 'ringer', if: 'class:mender|bg:ringer !flag:reeve_ringer' },
@@ -37,9 +38,9 @@ export default {
       r2: { s: 'reeve', t: `*She sets the quill down very carefully, as though it might go off.* Hushlings. Inside the walls. In daylight. *A long breath.* Then it is exactly as bad as Wenna has been telling me, and I owe an old woman an apology I do not have time to make.`, to: 'r3' },
       r3: { s: 'reeve', t: `Here is what I have kept from the council. The bell's Tongue, its clapper, was not stolen by a stranger. It was carried out of this town by Cantor Corvane, who has sung its hours for thirty years, and taken to the Drowned Foundry to be "re-tuned." His word. He went at night and he went himself. Neither he nor the Tongue has come back.`, to: 'theft' },
       theft: { if: 'flag:stole_strongbox', else: 'writ', s: 'reeve', t: `One thing more, before I put my seal in your hand. The strongbox by my wall was forced open today. *Her eyes rest on you, level and unhurried.* I am choosing to believe that was the Hush. I want you to understand that it is a choice, and that I will not make it twice.`, to: 'writ' },
-      writ: { s: 'reeve', t: `*She presses her ring into warm wax and slides the paper across the table.* My writ for the East Gate. Sergeant Odo will open it for you. He will very likely insist on coming, and you should let him; the causeway was his watch and he has taken its loss personally. Go to the Foundry. Find the Tongue. Bring this town back its voice.`, fx: 'give:writ quest:bell:3 xp:30', c: [
+      writ: { s: 'reeve', t: `*She presses her ring into warm wax and ${HALL_OPEN ? 'slides the paper across the table' : 'puts the paper in your hand'}.* My writ for the East Gate. Sergeant Odo will open it for you. He will very likely insist on coming, and you should let him; the causeway was his watch and he has taken its loss personally. Go to the Foundry. Find the Tongue. Bring this town back its voice.`, fx: 'give:writ quest:bell:3 xp:30', c: [
         { t: `I'll find it.` }, { t: `And if Corvane would rather it stayed lost?`, to: 'why' }] },
-      why: { s: 'reeve', t: `Then find out why a good man did a terrible thing, and bring me that instead. *She meets your eye.* I would rather have one hard truth on this table than another quiet night in that square.` },
+      why: { s: 'reeve', t: `Then find out why a good man did a terrible thing, and bring me that instead. *She meets your eye.* I would rather have one hard truth ${HALL_OPEN ? 'on this table' : 'in this ledger'} than another quiet night in that square.` },
       go: { s: 'reeve', t: `The East Gate, traveller. *She does not look up.* Brinemoor has not many nights left in it, and I have counted them more carefully than I would like.` },
     },
   },

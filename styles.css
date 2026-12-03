@@ -282,3 +282,22 @@ img.wordmark { width: min(330px, 44vw); height: auto; display: block; margin: 0 
 /* Six faces to choose from sit in one row and share its width. */
 .cards.look { flex-wrap: nowrap; gap: 6px; } .cards.look .card { flex: 1 1 0; min-width: 0; padding: 3px; border-radius: 8px; max-width: 96px; } .cards.look .cport { width: 100% !important; height: auto !important; aspect-ratio: 1; border-radius: 6px; }
 .cards.look .card.on { box-shadow: 0 0 0 1px #e6c36a, 0 0 10px rgba(230, 195, 106, 0.4); }
+/* ---------- the last old glyphs: the HUD's marks are engraved lines on bronze-bound oak plates, and Pause is a plaque ---------- */
+.glyph { display: block; width: 26px; height: 26px; color: #e6c98a; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.8)); } .glyph svg { width: 100%; height: 100%; display: block; }
+.hbtn { border-radius: 7px; border: 1px solid #8a6c34; background-color: #241b12; background-image: linear-gradient(180deg, rgba(255, 225, 160, 0.08), rgba(0, 0, 0, 0.28)), var(--tex-oak, none); background-size: auto, 256px 256px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(210, 168, 78, 0.22), 0 2px 6px rgba(0, 0, 0, 0.55); color: #e6c98a; }
+.hbtn.txt { font-family: var(--caps); font-size: 17px; font-weight: 600; }
+.hbtn.on { background-color: #7a5d22; background-image: linear-gradient(180deg, rgba(255, 235, 180, 0.22), rgba(0, 0, 0, 0.2)); border-color: #f0d48a; } .hbtn.on .glyph { color: #fff3d2; }
+#pause { border-radius: 6px; border: 1px solid #a8873a; background-color: #241b12; background-image: linear-gradient(180deg, rgba(255, 225, 160, 0.1), rgba(0, 0, 0, 0.3)), var(--tex-oak, none); background-size: auto, 256px 256px; color: #f1dfae; text-shadow: 0 1px 0 #000, 0 -1px 0 rgba(255, 230, 170, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.75), inset 0 0 0 3px rgba(210, 168, 78, 0.3), inset 0 0 0 4px rgba(0, 0, 0, 0.55), 0 3px 8px rgba(0, 0, 0, 0.6); position: relative; }
+#pause::before, #pause::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d27a, #8a6a2a 70%); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.8); }
+#pause::before { left: 9px; } #pause::after { right: 9px; }
+#pause .glyph { width: 24px; height: 24px; color: #e6c98a; }
+#pause.on { background-color: #7a5d22; background-image: linear-gradient(180deg, rgba(255, 235, 180, 0.22), rgba(0, 0, 0, 0.22)); border-color: #f0d48a; color: #fff3d2; } #pause.on .glyph { color: #fff3d2; }
+/* ---------- controller cursor: only there once a controller is used; a finger sends it away ---------- */
+#padcursor { display: none; position: fixed; left: 0; top: 0; z-index: 500; width: 0; height: 0; pointer-events: none; }
+#padcursor::before { content: ""; position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #f0d48a; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.75), inset 0 0 0 1.5px rgba(0, 0, 0, 0.6), 0 0 10px rgba(240, 212, 138, 0.5); }
+#padcursor::after { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff3d2; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.8); }
+#padcursor.menu::before { left: -11px; top: -11px; width: 22px; height: 22px; }
+/* turn-based fights: whose turn it is, and the two things to do other than give an order */
+#turnbar { left: 50%; bottom: calc(var(--sb) + 98px); transform: translateX(-50%); display: flex; gap: 8px; }
+#turnbar button { min-height: 40px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6); }

@@ -6,5 +6,7 @@ import undercroft from './undercroft.js';
 import deep from './deep.js';
 import orchard from './orchard.js';
 import shore from './shore.js';
-export const AREAS = { brinemoor, fenward, foundry, reedmere, orchard, undercroft, shore, deep };
+import reevehall from './reevehall.js';
+import { HALL_OPEN } from '../switches.js';
+export const AREAS = { brinemoor, ...(HALL_OPEN ? { reevehall } : {}), fenward, foundry, reedmere, orchard, undercroft, shore, deep };
 export const allEncounters = () => Object.values(AREAS).flatMap(a => a.encounters.map(e => ({ area: a, enc: e })));

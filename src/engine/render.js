@@ -193,19 +193,32 @@ export function createRenderer(canvas) {
     }
     return any;
   }
+  // What is seen changes a cell at a time as the party walks; drawn as it changes, the dark retreats in steps. So each
+  // cell's dimming and veil ease toward where they should be over about half a second, and the edge rolls back.
+  let fogNow = null, veilNow = null, fogT = 0;
+  const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function updateFog(rt) {
-    const { w, h } = rt.grid;
-    if (!fogCanvas || fogFor !== rt) { fogCanvas = document.createElement('canvas'); fogCanvas.width = w; fogCanvas.height = h; fogFor = rt; rt.fogDirty = true; veilFor = null; }
+    const { w, h } = rt.grid, n = w * h;
+    let snap = false;
+    if (!fogCanvas || fogFor !== rt) { fogCanvas = document.createElement('canvas'); fogCanvas.width = w; fogCanvas.height = h; fogFor = rt; rt.fogDirty = true; veilFor = null; fogNow = new Float32Array(n); veilNow = new Float32Array(n); snap = true; }
     if (veilFor !== rt) { if (buildGhost(rt)) veilFor = rt; rt.fogDirty = true; }
-    if (!rt.fogDirty) return;
+    const t = performance.now(), dt = Math.min(100, t - fogT); fogT = t;
+    if (!rt.fogDirty && !rt.fogMoving) return;
     rt.fogDirty = false;
+    const step = snap || reduceMotion ? 1e9 : dt / 480 * 255;
     const fx = fogCanvas.getContext('2d'), img = fx.createImageData(w, h), d = img.data;
     const ux = unknown.getContext('2d'), uimg = ux.createImageData(w, h), u = uimg.data;
     const col = rt.def.mood.fog, r = parseInt(col.slice(1, 3), 16), g = parseInt(col.slice(3, 5), 16), b = parseInt(col.slice(5, 7), 16);
-    for (let i = 0; i < w * h; i++) {
-      d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = b; d[i * 4 + 3] = rt.visible[i] ? 0 : rt.explored[i] ? 118 : 0;   // remembered ground: dimmed
-      u[i * 4] = u[i * 4 + 1] = u[i * 4 + 2] = 255; u[i * 4 + 3] = rt.visible[i] || rt.explored[i] ? 0 : 255;        // unknown ground: where the veil goes
+    let moving = false;
+    for (let i = 0; i < n; i++) {
+      const fogTo = rt.visible[i] ? 0 : rt.explored[i] ? 118 : 0, veilTo = rt.visible[i] || rt.explored[i] ? 0 : 255;   // remembered ground: dimmed; unknown ground: where the veil goes
+      let f = fogNow[i], v = veilNow[i];
+      if (f !== fogTo) { f = f < fogTo ? Math.min(fogTo, f + step * 0.6) : Math.max(fogTo, f - step); fogNow[i] = f; moving = true; }
+      if (v !== veilTo) { v = v < veilTo ? Math.min(veilTo, v + step) : Math.max(veilTo, v - step); veilNow[i] = v; moving = true; }
+      d[i * 4] = r; d[i * 4 + 1] = g; d[i * 4 + 2] = b; d[i * 4 + 3] = f;
+      u[i * 4] = u[i * 4 + 1] = u[i * 4 + 2] = 255; u[i * 4 + 3] = v;
     }
+    rt.fogMoving = moving;
     fx.putImageData(img, 0, 0); ux.putImageData(uimg, 0, 0);
   }
   /** Lay the dimming and the veil over the map. `to` and the rectangle let the small map use the same picture. */

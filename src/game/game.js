@@ -8,6 +8,7 @@ import { createLife } from './life.js';
 import { isBlow } from '../engine/render.js';
 import { TERRAIN, TERRAIN_IDS } from './areabuild.js';
 import { rollDice, avgDice } from '../engine/rng.js';
+import { think } from '../rules/ai.js';
 import { ABILITIES, STATUSES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
 import { AREAS } from '../data/areas/index.js';
@@ -137,7 +138,9 @@ export function createGame(ui) {
     if (!tracked) return;
     const st = QUESTS[tracked].stages[s.quests[tracked].stage]; if (!st || !st.marker) return;
     const m = st.marker;
-    if (m.area !== g.rt.def.id) { // point at the way out
+    if (m.area !== g.rt.def.id) { // point at the way out: a door that leads there, the door back out of a room, or the road
+      const here = g.rt.def, door = here.exits.find(e => e.to === m.area) || (here.within && here.exits.find(e => e.to === here.within));
+      if (door) { g.marker = { x: (door.x + door.w / 2) * CELL, y: (door.y + door.h / 2) * CELL, away: true }; return; }
       const ex = g.rt.def.exits.find(e => e.to === 'worldmap' && (g.rt.def.id !== 'fenward' || (m.area === 'foundry') === (e.id === 'east'))) || g.rt.def.exits.find(e => e.to === 'worldmap');
       if (ex) g.marker = { x: (ex.x + ex.w / 2) * CELL, y: (ex.y + ex.h / 2) * CELL, away: true };
       return;
@@ -202,12 +205,39 @@ export function createGame(ui) {
     else if (name === 'highlight') { g.highlight = !g.highlight; ui.hudDirty(); }
     else if (ab) { const f = focus(); if (f) { const id = f.abilities[+ab[1] - 1]; if (id) g.useAbility(f.id, id); } }
     else if (name === 'speed') g.cycleSpeed();
+    else if (name === 'centre') g.centerOn(focus() || W().byId.hero);
     else if (name === 'cancel') { if (g.targeting) { g.targeting = null; ui.hudDirty(); } else ui.openPanel('system'); }
     else if (name === 'zoomIn' || name === 'zoomOut') { const { W: sw, H: sh } = ui.viewSize(); g.zoomBy(name === 'zoomIn' ? 1.15 : 1 / 1.15, sw / 2, sh / 2); }
     else if (['journal', 'inventory', 'character', 'map'].includes(name)) ui.openPanel(name);
     else if (name === 'quicksave') { g.saveTo('slot1'); g.toast('Saved to Slot 1'); }
   };
-  g.togglePause = (v) => { g.paused = v === undefined ? !g.paused : v; ui.hudDirty(); };
+  g.togglePause = (v) => {
+    const to = v === undefined ? !g.paused : v;
+    if (!to && g.paused && g.turn) turnPass();   // resuming without an order is choosing to wait
+    g.paused = to; ui.hudDirty();
+  };
+  // ---------- turn-based fights (Menu > System). The rules do not change: everyone still gets one action a round. What
+  // changes is who decides and when: the clock stops each time one of the party is ready, that one is selected, and it
+  // runs again when they have an order (or are told to wait, or to choose for themselves). Enemies act in between.
+  const turnActor = () => (g.turn && g.rt ? W().byId[g.turn] : null);
+  function turnPass() { const a = turnActor(); g.turn = null; if (a && !a.intent && !a.cast) a.readyAt = W().tick + ROUND_TICKS; }
+  g.turnWait = () => { if (g.turn) g.togglePause(false); };
+  g.turnAuto = () => { const a = turnActor(); if (!a) return; const w = W(); w.turnMode = false; try { think(w, a); } finally { w.turnMode = true; } if (!a.intent && !a.cast) g.toast(`${a.name.split(' ')[0]} sees nothing to do.`); };
+  function turnStep() {
+    const w = W(); w.turnMode = !!g.state.settings.turnBased;
+    if (!w.turnMode || !w.inCombat) { g.turn = null; g.turnSeen = null; return; }
+    const seen = g.turnSeen || (g.turnSeen = {}), spent = g.turnSpent || (g.turnSpent = {});
+    for (const a of partyActors()) {
+      if (seen[a.id] != null && a.readyAt > seen[a.id]) spent[a.id] = true;            // they have acted: that order is used up
+      seen[a.id] = a.readyAt;
+      if (spent[a.id] && !a.cast) { spent[a.id] = false; if (a.intent && a.intent.type !== 'move') { a.intent = null; a.manual = false; a.path = null; } }
+    }
+    const up = partyActors().find(a => a.alive && !a.downed && !a.cast && !a.intent && w.tick >= a.readyAt && !hasFlag(a, 'noAct'));
+    if (!up) return;
+    g.turn = up.id; g.sel = [up.id]; g.targeting = null; g.paused = true;
+    const s = g.worldToScreen(up.x, up.y), v = ui.viewSize(); if (s.x < 90 || s.y < 70 || s.x > v.W - 170 || s.y > v.H - 90) { g.cam.x = up.x; g.cam.y = up.y; clampCam(); }
+    ui.hudDirty();
+  }
   g.cycleSpeed = () => { const o = [1, 2, 0.5]; g.speedMul = o[(o.indexOf(g.speedMul) + 1) % o.length]; g.state.settings.speed = g.speedMul; ui.hudDirty(); };
   g.select = id => { if (!id || !W().byId[id]) return; if (g.targeting && tryTarget(W().byId[id])) return; if (g.sel.length === 1 && g.sel[0] === id) g.centerOn(W().byId[id]); g.sel = [id]; ui.hudDirty(); };
   g.selectAll = () => { g.sel = g.state.party.slice(); ui.hudDirty(); };
@@ -344,7 +374,7 @@ export function createGame(ui) {
     }
     if (W().tick >= g.banterAt && !W().inCombat && !g.bubble && !g.bubbleQ.length) {
       g.banterAt = W().tick + 700 + Math.floor(Math.random() * 400);
-      const pool = Object.values(BANTER).filter(b => b.auto && !g.state.banterSeen[b.id] && test(g.state, b.when) && g.rt.def.kind !== 'town');
+      const pool = Object.values(BANTER).filter(b => b.auto && !g.state.banterSeen[b.id] && test(g.state, b.when) && g.rt.def.kind !== 'town' && g.rt.def.kind !== 'interior');
       if (pool.length) g.banter(pool[Math.floor(Math.random() * pool.length)].id);
     }
   }
@@ -380,6 +410,7 @@ export function createGame(ui) {
     if (hit && fresh && was) {
       for (const p of partyActors()) { p.intent = null; p.path = null; p.manual = false; }
       if (hit.to === 'none') g.toast(hit.msg);
+      else if (AREAS[hit.to]) { if (hit.fx) g.runFx(hit.fx); if (g.audio) g.audio.play('gate'); g.enterArea(hit.to, hit.entry || 'start'); g.autosave(); }   // a door: straight through, no map
       else { if (hit.fx) g.runFx(hit.fx); ui.openWorldMap(); }
     }
     g.wasInExit = !!hit;
@@ -484,6 +515,7 @@ export function createGame(ui) {
     tickWorld(w); g.state.ticks++;
     processEvents();
     if (w.over) return;
+    turnStep();
     checkPending(); checkTriggers(); stepBanter(); g.life.tick();
     if (w.tick % 3 === 0) updateFog(g.rt);
     if (!w.inCombat && g.state.ticks - g.lastSave > 600 && !g.dialogueOpen) g.autosave();
@@ -497,6 +529,7 @@ export function createGame(ui) {
       while (g.acc >= TICK_MS && n++ < 8) { g.acc -= TICK_MS; g.tick(); if (g.paused || g.dialogueOpen || g.blocked) { g.acc = 0; break; } }
     }
     if (g.cam.follow && !W().inCombat) { const f = focus() || W().byId.hero; if (f) { g.cam.x += (f.x - g.cam.x) * 0.08; g.cam.y += (f.y - g.cam.y) * 0.08; clampCam(); } }
+    if (g.turn && g.paused && !g.blocked && !g.dialogueOpen) { const a = turnActor(); if (!a || a.downed || !W().inCombat) { g.turn = null; } else if (a.intent || a.cast) { g.turn = null; g.paused = false; ui.hudDirty(); } }   // an order was given: the clock runs again
     const t = now();
     if (running) footsteps(t);
     if (g.dialogueOpen && g.talkRef) g.life.talk(t);

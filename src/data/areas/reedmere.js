@@ -38,7 +38,7 @@ export default {
   ],
   gates: [{ id: 'stair_gate', x: 45, y: 13, w: 1, h: 5, sprite: 'prop.gate', openIf: 'flag:stair_open', label: 'Heron Stair gate (sealed)' }],
   npcs: [
-    { id: 'dallow', name: 'Speaker Dallow', sprite: 'npc.dallow', x: 8, y: 15, dialogue: 'dallow' },
+    { id: 'dallow', name: 'Speaker Dallow', sprite: 'npc.dallow', x: 8, y: 14, dialogue: 'dallow' },
     { id: 'oon', name: 'Mother Oon', sprite: 'npc.oon', x: 18, y: 15, dialogue: 'oon' },
     { id: 'gull', name: 'Gull', sprite: 'npc.gull', x: 19, y: 20, dialogue: 'gull' },
     { id: 'marl', name: 'Marl', sprite: 'npc.marl', x: 14, y: 17, dialogue: 'marl' },

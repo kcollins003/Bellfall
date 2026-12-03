@@ -125,7 +125,7 @@ export function createScreens(root, g, ui) {
 
   // ---------------- world map ----------------
   function openWorldMap(fromPanel = false) {
-    const s = g.state, here = s.areaId;
+    const s = g.state, here = (AREAS[s.areaId] || {}).within || s.areaId;   // inside a house, you are in its town
     const nodes = Object.entries(WORLD_MAP.nodes).filter(([id, n]) => !n.needs || test(s, n.needs));
     const map = h('div.wmap', { style: { backgroundImage: `url(${Assets.url(WORLD_MAP.asset)})`, aspectRatio: `${WORLD_MAP.w} / ${WORLD_MAP.h}` } },
       nodes.map(([id, n]) => h('button.wnode', { class: id === here ? 'here' : '', style: { left: (n.x / WORLD_MAP.w * 100) + '%', top: (n.y / WORLD_MAP.h * 100) + '%' }, onclick: () => { if (id === here) return closeModal(); closeModal(); const entry = id === 'fenward' && here === 'foundry' ? 'east' : id === 'reedmere' && here === 'undercroft' ? 'east' : id === 'shore' && here === 'deep' ? 'south' : n.entry; g.enterArea(id, entry); g.autosave(); } },

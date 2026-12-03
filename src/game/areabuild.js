@@ -27,10 +27,11 @@ export const PROPS = {
   pillar: { w: 1, h: 1, tall: 1.6, wide: 0, opaque: 0 },
   house:  { tall: 1.3, opaque: 1 },
   tower:  { tall: 2.2, opaque: 1 },
-  stall:  { tall: 0.6, opaque: 0 },
+  stall:  { tall: 0.6, opaque: 0, roof: 1 },
   bell:   { w: 2, h: 2, tall: 1.6, wide: 0, opaque: 0 },
   wreck:  { tall: 0, opaque: 0, walk: 1 },
   crates: { w: 1, h: 1, tall: 0.4, opaque: 0 },
+  table:  { tall: 0, opaque: 0 },
 };
 
 export function buildArea(def) {
@@ -61,6 +62,10 @@ export function buildArea(def) {
     const pw = p.w || d.w || 1, ph = p.h || d.h || 1;
     props.push({ ...p, w: pw, h: ph });
     if (!d.walk) for (let j = p.y; j < p.y + ph; j++) for (let i = p.x; i < p.x + pw; i++) { if (i < 0 || j < 0 || i >= w || j >= h) continue; walk[j * w + i] = 0; if (d.opaque) opaque[j * w + i] = 1; }
+    // A roof is as solid as the wall under it. The painting shows a house's roof (and a stall's awning) rising over the
+    // ground behind it; that ground was open, so people walked "behind" the house and seemed to pass through it.
+    const roof = d.opaque ? Math.ceil(d.tall) : d.roof || 0;
+    for (let j = p.y - roof; j < p.y; j++) for (let i = p.x; i < p.x + pw; i++) if (i >= 0 && j >= 0 && i < w && j < h) walk[j * w + i] = 0;
     if (d.tall) {
       const wide = d.wide || 0;
       occluders.push({ soft: !d.opaque, leafy: p.type === 'tree', x: (p.x - wide) * CELL, y: (p.y - d.tall) * CELL, w: (pw + wide * 2) * CELL, h: (d.tall + (d.opaque ? 0 : ph - 0.1)) * CELL, baseY: (p.y + (d.opaque ? 0 : ph - 0.1)) * CELL });

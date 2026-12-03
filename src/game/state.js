@@ -8,7 +8,7 @@ export const SAVE_VERSION = 1;
 export const DEFAULT_SETTINGS = {
   difficulty: 'normal', speed: 1,
   autopause: { combat: true, down: true, telegraph: true, low: false, spotted: false },
-  heroAuto: false, textScale: 1,
+  heroAuto: false, textScale: 1, turnBased: false,
 };
 
 export function newGame({ name, classId, spend, background, look = 'hero_a', difficulty = 'normal', seed = Date.now() >>> 0 }) {

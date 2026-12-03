@@ -167,12 +167,14 @@ export function createPanels(root, g, ui) {
         ui.audio ? h('div.sound', null,
           ...[['sfx', 'Effects'], ['music', 'Music and ambience']].map(([k, label]) => h('label.vol', null, h('span', null, label), h('input', { type: 'range', min: 0, max: 100, value: Math.round(ui.audio.prefs[k] * 100), oninput: e => ui.audio.setPref(k, e.target.value / 100), onchange: () => ui.audio.play(k === 'sfx' ? 'coin' : 'quest') }))),
           h('button.chip', { class: ui.audio.prefs.mute ? 'on' : '', onclick: () => { ui.audio.setPref('mute', !ui.audio.prefs.mute); render(); } }, ui.audio.prefs.mute ? 'Muted' : 'Mute')) : null,
+        h('div.sec', null, 'Fights'),
+        chk(set, 'turnBased', 'Turn-based: the fight stops at each of your party\'s turns and waits for your order'),
         h('div.sec', null, 'Auto-pause when…'),
         chk(set.autopause, 'combat', 'a fight starts'), chk(set.autopause, 'telegraph', 'an enemy starts a big area attack'), chk(set.autopause, 'down', 'a companion goes down'), chk(set.autopause, 'low', 'your hero is badly hurt'),
         h('div.sec', null, 'Your hero'),
         chk(s.chars.hero.ai, 'auto', 'Hero uses abilities automatically'), chk(s.chars.hero.ai, 'dodge', 'Hero steps out of telegraphed attacks automatically'),
         h('div.sec', null, 'Controls'),
-        h('div.small.dim', null, 'Touch: tap to move or target, long-press to inspect, drag to pan, pinch to zoom. Keyboard: Space pause, 1–4 select, ` all, Q W E R T abilities, Tab highlight, F speed, I/C/J/M panels, arrows pan, +/− zoom. A controller can pause, cycle the party, pan and zoom.'),
+        h('div.small.dim', null, 'Touch: tap to move or target, long-press to inspect, drag to pan, pinch to zoom. Keyboard: Space pause, 1–4 select, ` all, Q W E R T abilities, Tab highlight, F speed, I/C/J/M panels, arrows pan, +/− zoom. Controller: left stick moves a cursor, A presses what is under it, X looks, B backs out, Y selects everyone, LB/RB change who is selected, right stick moves the view, triggers zoom, D-pad uses the first four abilities (and steps between buttons in menus), Start pauses.'),
         h('div.row', null, h('button.act.ghost', { onclick: () => ui.confirm('Return to the title screen? Unsaved progress is lost.', () => { close(); ui.toTitle(); }) }, 'Quit to title'), h('button.act.ghost', { onclick: () => ui.showInstall() }, 'How to install'), h('button.act.ghost', { onclick: () => { close(); ui.showGuide('combat'); } }, 'How to play'), h('button.act.ghost', { onclick: () => ui.showReport() }, 'Report a problem')),
         h('div.small.dim', null, `Bellfall ${ui.build.VERSION} · build ${ui.build.BUILD.slice(0, 7)}`)));
   }

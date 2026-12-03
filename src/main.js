@@ -8,6 +8,7 @@ import { equip } from './game/state.js';
 import { pendingChoices, canEquip } from './rules/rules.js';
 import { ITEMS } from './data/items.js';
 import { BUILD, VERSION } from './build.js';
+import { AREAS } from './data/areas/index.js';
 import { createAudio } from './engine/audio.js';
 
 const canvas = document.getElementById('view'), root = document.getElementById('ui'), loading = document.getElementById('loading');
@@ -91,6 +92,6 @@ async function boot() {
     document.addEventListener('visibilitychange', () => { if (reg && !document.hidden && Date.now() - checked > 5 * 60000) { checked = Date.now(); reg.update().catch(() => {}); } });
   }
   // Debug / automation hook (used by tools/playthrough.mjs). Harmless in normal play.
-  window.__bellfall = { game, ui, Assets, renderer, api: { equip, pendingChoices, canEquip, ITEMS } };
+  window.__bellfall = { game, ui, Assets, renderer, hasArea: id => !!AREAS[id], api: { equip, pendingChoices, canEquip, ITEMS } };
 }
 boot();

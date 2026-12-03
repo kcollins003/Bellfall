@@ -1,11 +1,12 @@
 // Quests. Stages are numbered; a quest only ever moves forward. Markers point at an entity id (ref) or a cell.
+import { HALL_OPEN } from './switches.js';
 export const QUESTS = {
   bell: {
     name: 'The Silent Bell', kind: 'main', xp: 0,
     intro: 'The Low Bell of Brinemoor has not rung in eleven days, and the Hush is creeping in off the fen.',
     stages: {
       1: { text: 'Examine the Low Bell in the tower plaza.', marker: { area: 'brinemoor', ref: 'low_bell' } },
-      2: { text: 'Tell Reeve Aldith what came out of the bell tower.', marker: { area: 'brinemoor', ref: 'reeve' } },
+      2: { text: 'Tell Reeve Aldith what came out of the bell tower.', marker: { area: HALL_OPEN ? 'reevehall' : 'brinemoor', ref: 'reeve' } },
       3: { text: 'Take the Reeve\'s writ to Sergeant Odo at the East Gate.', marker: { area: 'brinemoor', ref: 'odo', alt: 'east' } },
       4: { text: 'Cross the river in the Fenward. Gallows Bridge is the only crossing anyone admits to.', marker: { area: 'fenward', x: 54, y: 16 } },
       5: { text: 'Follow the causeway east to the Drowned Foundry.', marker: { area: 'fenward', x: 94, y: 16 } },

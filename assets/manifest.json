@@ -15,8 +15,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "Brinemoor, background 1 of 1. A salt-and-eel town at the edge of the Fenward, built around the tower of the Low Bell.",
-   "detail": 2
+   "desc": "Brinemoor, background 1 of 1. A salt-and-eel town at the edge of the Fenward, built around the tower of the Low Bell."
   },
   {
    "frames": 1,
@@ -31,8 +30,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Fenward, background 1 of 2. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound.",
-   "detail": 2
+   "desc": "The Fenward, background 1 of 2. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound."
   },
   {
    "frames": 1,
@@ -47,8 +45,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Fenward, background 2 of 2. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound.",
-   "detail": 2
+   "desc": "The Fenward, background 2 of 2. Reed-beds, black water and a single raised causeway. Since the bell stopped, nothing here makes a sound."
   },
   {
    "frames": 1,
@@ -63,8 +60,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Drowned Foundry, background 1 of 2. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago.",
-   "detail": 2
+   "desc": "The Drowned Foundry, background 1 of 2. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago."
   },
   {
    "frames": 1,
@@ -79,8 +75,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Drowned Foundry, background 2 of 2. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago.",
-   "detail": 2
+   "desc": "The Drowned Foundry, background 2 of 2. Where the Chimewrights cast the Low Bell. The fen took the lower works long ago."
   },
   {
    "frames": 1,
@@ -95,8 +90,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "Stiltwick on the Reedmere, background 1 of 1. A village on stilts over black water, where the dead are named aloud every night so that nothing has to come and take them.",
-   "detail": 2
+   "desc": "Stiltwick on the Reedmere, background 1 of 1. A village on stilts over black water, where the dead are named aloud every night so that nothing has to come and take them."
   },
   {
    "frames": 1,
@@ -111,8 +105,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Drowned Orchard, background 1 of 1. Apple terraces the Reedmere took back a century ago. The trees still fruit. Nobody eats it.",
-   "detail": 2
+   "desc": "The Drowned Orchard, background 1 of 1. Apple terraces the Reedmere took back a century ago. The trees still fruit. Nobody eats it."
   },
   {
    "frames": 1,
@@ -127,8 +120,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold.",
-   "detail": 2
+   "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold."
   },
   {
    "frames": 1,
@@ -143,8 +135,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Sunless Shore, background 1 of 1. A beach of grey sand under a stone sky, on a lake that has never had a wave.",
-   "detail": 2
+   "desc": "The Sunless Shore, background 1 of 1. A beach of grey sand under a stone sky, on a lake that has never had a wave."
   },
   {
    "frames": 1,
@@ -159,8 +150,7 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Quiet Deep, background 1 of 1. Below the Listeners. The place the Hush was only ever the edge of.",
-   "detail": 2
+   "desc": "The Quiet Deep, background 1 of 1. Below the Listeners. The place the Hush was only ever the edge of."
   },
   {
    "frames": 1,

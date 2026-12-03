@@ -3,6 +3,13 @@
 ## Done: the art revisions (ART_REVISIONS.md, 3 Dec)
 All thirteen: figures grounded, scaled and spread; no black unknown; quiet labels; oak, bronze and vellum interface with painted materials and a painted wordmark; twelve full-screen story plates; class plates and six hero faces; portraits at 512; dungeon rooms with walls and landmarks; backgrounds at double size. Left from the review on purpose: top-right icons and the Pause plaque are still the old glyphs.
 
+## Open
+- **Paint the Reeve's Hall and open it.** Everything else is built. The job is in the Mac art folder (`_driver/jobs.int1.json`, plan `layout.bg.reevehall.0.png`); ChatGPT said pictures come back at 02:04 on 4 Dec. Then: set `HALL_OPEN = true`, `node tools/gen-placeholders.mjs`, save the painting as `art/raw10/bg.reevehall.0.png`, `node tools/import-art.mjs --all art/raw10`, `node tools/walkcheck.mjs reevehall` and LOOK (the table must be under the closed cells; close whatever else the painter stood on the floor), double it with `tools/stitch.mjs`, `node tools/export-layouts.mjs`, `node tools/gen-sw-files.mjs`, tests, `npm run play` (the bot goes in by the door when the hall exists), commit, push.
+- **More interiors**, now that a door is one line of data: The Dry Rope inn in Brinemoor, the Speaker's hall in Stiltwick. Each is one area file, one plan, five pictures (one painting, four quarters).
+
+## Done (3 Dec, evening): what the first look at the new art asked for
+Solid roofs and a solid-objects pass over every outdoor area; fog that eases instead of stepping; drawn HUD marks and a Pause plaque; doors and interiors (engine); a controller cursor; turn-based fights as an option. DECISIONS 106 to 111.
+
 ## Done (v0.6, after the first real playthrough)
 All final art imported (332 paintings; 71 sprites with 18 poses, the shapeless things with nine). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
 
@@ -29,8 +36,6 @@ Chapter Two (Stiltwick, the Undercroft, a fourth companion, party swapping at th
 Character creation · 3 areas · 12 simulator-tuned encounters · 4 classes with talent choices at every level · 3 companions with quests, banter, approval · 7 quests with multiple solutions · 3 endings and an epilogue · RTwP combat with telegraphs, cast bars, auto-pause, speed · AI behaviors · fog of war · world-map fast travel · shared inventory with paper doll and compare · journal with tracking · saves with export/import · installable offline PWA · asset manifest, placeholder generator, layout references, import script, ART_PLAN · tests, simulator, tuner, automated full playthrough.
 
 ## Stubbed or thin
-- **Gamepad:** buttons map to pause / cycle party / highlight / abilities and the sticks pan and zoom, but there is no cursor, so a controller cannot yet move or target by itself.
-- **Turn-based mode:** the sim is round-based and ready, but there is no turn-based UI.
 - **Audio:** synthesized only; no recorded music or voices.
 - **Extras:** townsfolk and animals in Brinemoor and Stiltwick only; the wilds and dungeons have small creatures and weather, not people.
 - **Stealth:** authored Sneak routes only.

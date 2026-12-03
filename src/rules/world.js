@@ -357,7 +357,7 @@ function stepActor(w, a) {
     else { if (--a.cast.left <= 0) { const c = a.cast; a.cast = null; resolveCast(w, a, c); } return; }
   }
   if (stunned) return;
-  const aiOn = w.inCombat && (a.team === 'enemy' ? a.active : (a.ai.preset !== 'manual' && !a.manual));
+  const aiOn = w.inCombat && (a.team === 'enemy' ? a.active : (!w.turnMode && a.ai.preset !== 'manual' && !a.manual))   // in turn-based fights the player gives every order (w.turnMode is set by the game, never by the simulator);
   if (aiOn && (!a.intent || (w.tick + a.phase) % 4 === 0 || w.tick >= a.readyAt)) think(w, a);
   if (a.dodge) {
     if (w.tick > a.dodge.until || stepToward(w, a, a.dodge.x, a.dodge.y, speedOf(a))) a.dodge = null;

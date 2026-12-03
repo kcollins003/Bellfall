@@ -79,7 +79,7 @@ export function savePositions(rt, state) {
 
 export function updateFog(rt) {
   const { grid, visible, explored } = rt;
-  if (rt.def.kind === 'town') { if (!visible[0]) { visible.fill(1); explored.fill(1); rt.fogDirty = true; } return; }
+  if (rt.def.kind === 'town' || rt.def.kind === 'interior') { if (!visible[0]) { visible.fill(1); explored.fill(1); rt.fogDirty = true; } return; }
   visible.fill(0);
   for (const a of rt.world.actors) {
     if (a.team !== 'party') continue;
