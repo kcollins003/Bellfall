@@ -1383,7 +1383,7 @@
    "tall": 192
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9594
@@ -1397,7 +1397,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a gaunt feral marsh hound, mud-matted grey-brown fur, ears pinned back, mid-snarl",
-   "cols": 3,
+   "cols": 6,
    "tall": 224
   },
   {

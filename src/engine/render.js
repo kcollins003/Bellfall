@@ -57,6 +57,17 @@ export function createRenderer(canvas) {
       to.drawImage(im, (x0 - cx) * k, (y0 - cy) * k, (x1 - x0) * k, (y1 - y0) * k, x0, y0, x1 - x0, y1 - y0);
     }
   }
+  // Where the view runs past the end of the painting, the picture melts into the dark instead of stopping at a ruled line.
+  function edgeFade(rt, vx, vy, vw, vh) {
+    const D = 56, fog = rt.def.mood.fog, pw = rt.pxW, ph = rt.pxH;
+    const band = (x0, y0, x1, y1, gx0, gy0, gx1, gy1) => { const gr = ctx.createLinearGradient(gx0, gy0, gx1, gy1); gr.addColorStop(0, fog); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); };
+    ctx.save(); ctx.fillStyle = fog;
+    if (vx < 0) { ctx.fillRect(vx - 2, vy - 2, -vx + 3, vh + 4); band(0, vy, D, vy + vh, 0, 0, D, 0); }
+    if (vx + vw > pw) { ctx.fillRect(pw - 1, vy - 2, vx + vw - pw + 3, vh + 4); band(pw - D, vy, pw, vy + vh, pw, 0, pw - D, 0); }
+    if (vy < 0) { ctx.fillRect(vx - 2, vy - 2, vw + 4, -vy + 3); band(vx, 0, vx + vw, D, 0, 0, 0, D); }
+    if (vy + vh > ph) { ctx.fillRect(vx - 2, ph - 1, vw + 4, vy + vh - ph + 3); band(vx, ph - D, vx + vw, ph, 0, ph, 0, ph - D); }
+    ctx.restore();
+  }
   function sprite(id, x, y, o = {}) {
     const a = Assets.get(id), im = Assets.image(id);
     if (!a || !im || !im.naturalWidth) { ctx.fillStyle = '#f0f'; ctx.fillRect(x - 8, y - 24, 16, 24); return; }
@@ -233,13 +244,14 @@ export function createRenderer(canvas) {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(fogCanvas, 0, 0, rt.grid.w, rt.grid.h, 0, 0, rt.pxW, rt.pxH);
     if (rt.def.mood.tint) { ctx.fillStyle = rt.def.mood.tint; ctx.fillRect(vx, vy, vw, vh); }
+    edgeFade(rt, vx, vy, vw, vh);
     // speech bubbles sit above the fog
     if (g.bubble) {
       const a = world.byId[g.bubble.who];
-      if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 104, z);
+      if (a) bubble(g.bubble.text, lerp(a.px, a.x, alpha), lerp(a.py, a.y, alpha) - 104, z, cam);
     }
     if (g.fadeT && now - g.fadeT < 480) { const k = (now - g.fadeT) / 480; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1 - k * k; ctx.fillStyle = rt.def.mood.fog; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; return; }   // a new place fades up out of its own dark
-    for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 100 * (e.scale ? 0.8 : 1), z);
+    for (const e of rt.extras || []) if (e.say && now < e.say.until && isVisible(rt, e.x, e.y) && entityVisible(state, e)) bubble(e.say.text, e.x, e.y - 100 * (e.scale ? 0.8 : 1), z, cam);
   }
 
   function questPin(x, y, t) {
@@ -247,17 +259,19 @@ export function createRenderer(canvas) {
     ctx.save(); ctx.translate(x, y + b); ctx.rotate(Math.PI / 4);
     ctx.fillStyle = '#ffd24a'; ctx.strokeStyle = '#3a2a00'; ctx.lineWidth = 2; ctx.fillRect(-7, -7, 14, 14); ctx.strokeRect(-7, -7, 14, 14); ctx.restore();
   }
-  function bubble(text, x, y, z) {
+  function bubble(text, x, y, z, cam) {
     const s = Math.max(1, 1 / z) * 12;
     ctx.font = `${s}px system-ui, -apple-system, sans-serif`; ctx.textAlign = 'left';
     const maxW = 190 * (s / 12), words = text.split(' '), lines = []; let cur = '';
     for (const w of words) { const tw = cur ? cur + ' ' + w : w; if (ctx.measureText(tw).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tw; }
     lines.push(cur);
     const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 16, h = lines.length * (s + 3) + 12;
-    const bx = x - w / 2, by = y - h;
+    // keep the whole bubble on the screen and clear of the log and the buttons along the top
+    const top = cam.y + (100 - H / 2) / z, left = cam.x + (70 - W / 2) / z, right = cam.x + (W / 2 - 8) / z;
+    const bx = Math.max(left, Math.min(right - w, x - w / 2)), by = Math.max(top, y - h), tail = by === y - h;
     ctx.fillStyle = 'rgba(250,244,225,0.96)'; ctx.strokeStyle = '#2a2418'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, h, 8) : ctx.rect(bx, by, w, h); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - 6, by + h - 1); ctx.lineTo(x, by + h + 8); ctx.lineTo(x + 6, by + h - 1); ctx.fill();
+    if (tail) { ctx.beginPath(); ctx.moveTo(x - 6, by + h - 1); ctx.lineTo(x, by + h + 8); ctx.lineTo(x + 6, by + h - 1); ctx.fill(); }
     ctx.fillStyle = '#1d1a12';
     lines.forEach((l, i) => ctx.fillText(l, bx + 8, by + 8 + s + i * (s + 3) - 2));
   }

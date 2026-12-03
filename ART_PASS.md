@@ -28,12 +28,12 @@ Read this first if you pick the art pass up in a new session. Delete it when the
 
 - **Imported and live.** All 332 paintings are in the game; originals are staged from the Mac with `device_stage_files`
   into `/mnt/user-data/uploads/Bellfall-art/` and copied to `art/raw2/`…`art/raw5/` (ignored by git).
-- **Second sheets: done for every sprite that was meant to have one, bar the hound.** 70 sprites have 18 poses (30 party,
-  40 others: back views; fighters also flinch, threat, stagger, guard). Twelve shapeless or four-legged things (wisps, leech,
-  bogmother, echo, hushling, quietling, still, dog, hen, cat, heron) keep nine on purpose.
-- **The hound is the exception.** `poses2.en.hound` was painted twice; both times the fur came out tan instead of the first
-  sheet's mossy grey-green, and the second time it reared on its hind legs like a man. It stays at nine poses. If tried
-  again, paint ONE sheet of all 18 poses in a single image rather than a second sheet.
+- **Second sheets: done for every sprite that was meant to have one.** 71 sprites have 18 poses (30 party, 41 others: back
+  views; fighters also flinch, threat, stagger, guard). Twelve shapeless or four-legged things (wisps, leech, bogmother, echo,
+  hushling, quietling, still, dog, hen, cat, heron) keep nine on purpose.
+- **The hound took two paintings and a correction.** Its second sheet came back slightly warmer than the first; it is pulled onto
+  the first sheet's colours (mean and spread per channel) before import, and its flinch and threat cells are blanked so those
+  two fall back to first-sheet poses. The corrected sheet is `art/raw5/poses2.en.hound.png`.
 - To run the painter again: paste `tools/art-worker.js` into a chatgpt.com tab; the folder handle is in IndexedDB
   `bellfall-art` / `kv` / `dir`, and Chrome asks the person to allow it again in each new tab (only they can press Allow).
 
