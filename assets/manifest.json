@@ -1011,7 +1011,7 @@
    "desc": "Portrait of Old Ansel: a ruined old ferryman in an oilskin, staring at the water."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1025,7 +1025,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1044,7 +1044,7 @@
    "desc": "Portrait of Speaker Dallow: a weathered village speaker in a heron-feather mantle, leaning on a notched reed staff."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9428
@@ -1058,7 +1058,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1077,7 +1077,7 @@
    "desc": "Portrait of Mother Oon: a blind, very old namekeeper wrapped in knotted cords, smiling."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9406
@@ -1091,7 +1091,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Gull: a wiry raft-trader hung with bottles and fish-hooks.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1110,7 +1110,7 @@
    "desc": "Portrait of Gull: a wiry raft-trader hung with bottles and fish-hooks."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1124,7 +1124,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Marl: a hollow-eyed fisher woman in a patched shawl.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1143,21 +1143,21 @@
    "desc": "Portrait of Marl: a hollow-eyed fisher woman in a patched shawl."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9428
+    0.946
    ],
    "status": "final",
    "id": "npc.corrin",
    "type": "sprite",
    "file": "assets/sprites/npc_corrin.webp",
    "w": 424,
-   "h": 332,
+   "h": 352,
    "scale": 0.3,
    "priority": 2,
    "desc": "Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1176,21 +1176,21 @@
    "desc": "Portrait of Corrin Wace: a worn corporal of the gate watch in patched mail, a brass muster-whistle on a cord, eyes that keep losing their place."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9406
+    0.9428
    ],
    "status": "final",
    "id": "npc.brand",
    "type": "sprite",
    "file": "assets/sprites/npc_brand.webp",
    "w": 424,
-   "h": 320,
+   "h": 332,
    "scale": 0.3,
    "priority": 2,
    "desc": "Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1209,7 +1209,7 @@
    "desc": "Portrait of Assessor Brand: a thin toll-house assessor in a long blue-black coat with a ledger chained to his belt and a seal-staff."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9406
@@ -1223,7 +1223,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1242,7 +1242,7 @@
    "desc": "Portrait of The Nameless King: the shade of a king: tall, translucent grey, in dark unmarked plate with a thin gold crown, face smoothed almost featureless."
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1256,7 +1256,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "Gate-hand Brin: a nervous teenage gate guard in mail too big for him, leaning on a spear.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1437,43 +1437,43 @@
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9448
+    0.9466
    ],
    "status": "final",
    "id": "en.archer",
    "type": "sprite",
    "file": "assets/sprites/en_archer.webp",
    "w": 308,
-   "h": 344,
+   "h": 356,
    "scale": 0.3,
    "priority": 2,
    "desc": "a deserter bowman in a patched hood, longbow drawn",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9447
+    0.9464
    ],
    "status": "final",
    "id": "en.hesk",
    "type": "sprite",
    "file": "assets/sprites/en_hesk.webp",
    "w": 528,
-   "h": 380,
+   "h": 392,
    "scale": 0.3,
    "priority": 2,
    "desc": "Captain Hesk: a big scarred sergeant in good mail, a signet ring, a long chain-flail looped in one fist",
-   "cols": 3,
+   "cols": 6,
    "tall": 352
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9448
@@ -1487,11 +1487,11 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a Hushed thrall: a grey, hollow-eyed villager whose mouth hangs open in a silent shout, clothes sodden, skin the colour of ash",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9421
@@ -1505,7 +1505,7 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a Hushed husk: a half-formed grey human figure of bronze dust and mist, featureless face",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1545,61 +1545,61 @@
    "tall": 298
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9423
+    0.9444
    ],
    "status": "final",
    "id": "en.sexton",
    "type": "sprite",
    "file": "assets/sprites/en_sexton.webp",
    "w": 588,
-   "h": 416,
+   "h": 432,
    "scale": 0.3,
    "priority": 2,
    "desc": "a Brass Sexton: a verdigris-streaked brass automaton with a bell for a head, one arm ending in a great ringing hammer",
-   "cols": 3,
+   "cols": 6,
    "tall": 400
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9428
+    0.9441
    ],
    "status": "final",
    "id": "en.tam",
    "type": "sprite",
    "file": "assets/sprites/en_tam.webp",
    "w": 340,
-   "h": 332,
+   "h": 340,
    "scale": 0.3,
    "priority": 2,
    "desc": "Tam Marrin: a Hushed bell-hand in a rotted chorister's robe, a tarnished gate-badge still pinned to his chest",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9438
+    0.9446
    ],
    "status": "final",
    "id": "en.gatewarden",
    "type": "sprite",
    "file": "assets/sprites/en_gatewarden.webp",
    "w": 528,
-   "h": 552,
+   "h": 560,
    "scale": 0.3,
    "priority": 1,
    "desc": "the Gatewarden: a huge brass automaton twice a man's height, bell-headed, trailing heavy chains, plates stamped with chime-marks",
-   "cols": 3,
+   "cols": 6,
    "tall": 512
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9485
@@ -1613,11 +1613,11 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a Reed Stalker: a gaunt grey heron as tall as a horse, dagger beak, eyes like wet stones",
-   "cols": 3,
+   "cols": 6,
    "tall": 352
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9441
@@ -1631,11 +1631,11 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a brass-picker salvager in a coat hung with pried-off bronze plates, crowbar in hand",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9406
@@ -1649,11 +1649,11 @@
    "scale": 0.3,
    "priority": 2,
    "desc": "a brass-picker with a heavy crank crossbow and a satchel of bolts",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9429
@@ -1667,7 +1667,7 @@
    "scale": 0.3,
    "priority": 1,
    "desc": "Tolliver Quay: a sleek, smiling salvage-master in a knitted coat of brass wire, weighing a chain in one hand",
-   "cols": 3,
+   "cols": 6,
    "tall": 352
   },
   {
@@ -1689,43 +1689,43 @@
    "tall": 288
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9435
+    0.9441
    ],
    "status": "final",
    "id": "en.chorister",
    "type": "sprite",
    "file": "assets/sprites/en_chorister.webp",
    "w": 348,
-   "h": 336,
+   "h": 340,
    "scale": 0.3,
    "priority": 2,
    "desc": "a Drowned Chorister: a water-swollen singer in a rotted blue choir robe, eyes closed, mouth sewn with weed",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.943
+    0.9473
    ],
    "status": "final",
    "id": "en.frame",
    "type": "sprite",
    "file": "assets/sprites/en_frame.webp",
    "w": 680,
-   "h": 544,
+   "h": 588,
    "scale": 0.3,
    "priority": 1,
    "desc": "the Choirmaster's Frame: a tall brass conducting engine of rods and wires with two long baton arms and a metronome for a head",
-   "cols": 3,
+   "cols": 6,
    "tall": 512
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9446
@@ -1739,7 +1739,7 @@
    "scale": 0.3,
    "priority": 1,
    "desc": "the Warden of Names: a towering robed figure whose robe is made of thousands of tiny written names, a face like a worn coin",
-   "cols": 3,
+   "cols": 6,
    "tall": 512
   },
   {
@@ -1761,21 +1761,21 @@
    "tall": 256
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9441
+    0.9447
    ],
    "status": "final",
    "id": "en.unsung",
    "type": "sprite",
    "file": "assets/sprites/en_unsung.webp",
    "w": 508,
-   "h": 376,
+   "h": 380,
    "scale": 0.3,
    "priority": 2,
    "desc": "one of the Unsung: a faceless knight in unmarked dark plate, greatsword trailing",
-   "cols": 3,
+   "cols": 6,
    "tall": 352
   },
   {
@@ -1815,61 +1815,61 @@
    "tall": 499
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9403
+    0.9428
    ],
    "status": "final",
    "id": "en.keeper",
    "type": "sprite",
    "file": "assets/sprites/en_keeper.webp",
    "w": 604,
-   "h": 452,
+   "h": 472,
    "scale": 0.3,
    "priority": 1,
    "desc": "the Orchard Keeper: a hulking grafting-engine of brass and living applewood, rooted legs, shears for hands, blossom growing from its joints",
-   "cols": 3,
+   "cols": 6,
    "tall": 448
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9408
+    0.9418
    ],
    "status": "final",
    "id": "en.herald",
    "type": "sprite",
    "file": "assets/sprites/en_herald.webp",
    "w": 528,
-   "h": 456,
+   "h": 464,
    "scale": 0.3,
    "priority": 1,
    "desc": "the Herald of the Still: a tall thin figure of pale mist holding a long horn it never sounds, a dark halo behind it",
-   "cols": 3,
+   "cols": 6,
    "tall": 448
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
-    0.9408
+    0.9433
    ],
    "status": "final",
    "id": "en.cantor",
    "type": "sprite",
    "file": "assets/sprites/en_cantor.webp",
    "w": 524,
-   "h": 456,
+   "h": 476,
    "scale": 0.3,
    "priority": 1,
    "desc": "the Hollow Cantor: a tall gaunt figure in a drowned bronze-green cope, a smooth hollow where the mouth and throat should be, a cracked halo of bell-bronze floating behind the head",
-   "cols": 3,
+   "cols": 6,
    "tall": 448
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9406
@@ -1883,11 +1883,11 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A Brinemoor eel-fisher: a wiry, weather-beaten man in a salt-stained oilskin smock and a knitted cap, a wicker eel-basket on his back.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9421
@@ -1901,7 +1901,7 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A dock porter: a thick-armed young man in a sleeveless leather jerkin and rolled trousers, a grain sack over one shoulder.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
@@ -1923,7 +1923,7 @@
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1937,11 +1937,11 @@
    "scale": 0.22,
    "priority": 3,
    "desc": "A barefoot town child of about nine in a patched undyed smock, tousled sandy hair, holding a toy boat carved from bark.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1955,11 +1955,11 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A town watchman: a stolid middle-aged man in a quilted jack and a kettle helm, a brick-red armband, carrying a lantern on a short pole.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1973,11 +1973,11 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A stilt-village reed-cutter: a lean woman in a blue reed-cloth wrap with a knotted hem and a wide woven hat, a sickle at her belt and a sheaf of reeds on her back.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {
-   "frames": 9,
+   "frames": 18,
    "anchor": [
     0.5,
     0.9414
@@ -1991,7 +1991,7 @@
    "scale": 0.3,
    "priority": 3,
    "desc": "A stilt-village net-mender: an old man in a faded blue reed-cloth wrap, a fishing net draped over one arm and a bone needle in his hand.",
-   "cols": 3,
+   "cols": 6,
    "tall": 320
   },
   {

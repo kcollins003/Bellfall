@@ -24,17 +24,18 @@ Read this first if you pick the art pass up in a new session. Delete it when the
   from the browser tab into this workspace that does not go through him (checked: artifact pages cannot receive from
   another site's tab, and image data cannot come back through tool results).
 
-## State at 05:20 PT, 2 Dec
+## State at 03:00 PT, 3 Dec
 
-- **Imported and live.** The folder was linked at 04:26 (the app refused "Add folder" while a scheduled task was pending on
-  the chat). All 332 paintings are in the game; originals are staged from the Mac with `device_stage_files` into
-  `/mnt/user-data/uploads/Bellfall-art/` and copied to `art/raw2/` (ignored by git).
-- **Second sheets:** all 30 party sprites, plus 8 others imported (deserter, goodwife, reeve, wenna, hobb, pell, carrow,
-  ansel). `poses2.en.hound` is in the folder but NOT imported: its fur is paler than the first sheet. Repaint it.
-- **ChatGPT's image allowance ran out at 04:27** ("try again at 11:14 PM"). 32 second sheets are still to paint: dallow, oon
-  and the 30 left in `window.__bf.q` (the worker is paused; `window.__bf.resume()` after 23:14, or rebuild the list with
-  `node tools/art-jobs.mjs --poses2`). Then stage `poses.<id>.png` + `poses2.<id>.png` for those ids into a fresh folder and
-  import; nothing else needs doing.
+- **Imported and live.** All 332 paintings are in the game; originals are staged from the Mac with `device_stage_files`
+  into `/mnt/user-data/uploads/Bellfall-art/` and copied to `art/raw2/`…`art/raw5/` (ignored by git).
+- **Second sheets: done for every sprite that was meant to have one, bar the hound.** 70 sprites have 18 poses (30 party,
+  40 others: back views; fighters also flinch, threat, stagger, guard). Twelve shapeless or four-legged things (wisps, leech,
+  bogmother, echo, hushling, quietling, still, dog, hen, cat, heron) keep nine on purpose.
+- **The hound is the exception.** `poses2.en.hound` was painted twice; both times the fur came out tan instead of the first
+  sheet's mossy grey-green, and the second time it reared on its hind legs like a man. It stays at nine poses. If tried
+  again, paint ONE sheet of all 18 poses in a single image rather than a second sheet.
+- To run the painter again: paste `tools/art-worker.js` into a chatgpt.com tab; the folder handle is in IndexedDB
+  `bellfall-art` / `kv` / `dir`, and Chrome asks the person to allow it again in each new tab (only they can press Allow).
 
 ## What was asked for (user, verbatim intent)
 

@@ -31,7 +31,12 @@ export function createArea(state, areaId, entryKey, usePos) {
   state.party.forEach((id, i) => {
     let p;
     if (usePos && state.pos && state.pos[id]) p = { x: state.pos[id][0], y: state.pos[id][1] };
-    else { const c = nearestWalkable(grid, entry[0] + [0, -1, 1, 0][i], entry[1] + [0, 1, 1, 2][i]) || entry; p = cellCenter(c[0], c[1]); }
+    else { // beside the entry, never on a way out
+      const onExit = (x, y) => def.exits.some(e => x >= e.x && y >= e.y && x < e.x + e.w && y < e.y + e.h);
+      let c = nearestWalkable(grid, entry[0] + [0, -1, 1, 0][i], entry[1] + [0, 1, 1, 2][i]) || entry;
+      if (onExit(c[0], c[1])) c = [[-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1], [-2, 0], [2, 0]].map(d => [entry[0] + d[0], entry[1] + d[1]]).find(q => !onExit(q[0], q[1]) && (nearestWalkable(grid, q[0], q[1]) || [])[0] === q[0] && nearestWalkable(grid, q[0], q[1])[1] === q[1]) || entry;
+      p = cellCenter(c[0], c[1]);
+    }
     addPartyActor(world, state.chars[id], p.x, p.y);
   });
   syncArea(rt, state);

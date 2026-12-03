@@ -6,7 +6,7 @@ import { AREAS } from '../src/data/areas/index.js';
 import { AIR, PLACES, BARKS } from '../src/data/life.js';
 import { createLife, buildScene } from '../src/game/life.js';
 import { createArea } from '../src/game/area.js';
-import { newGame } from '../src/game/state.js';
+import { newGame, joinParty } from '../src/game/state.js';
 import { walkable, flood, cellOf } from '../src/rules/path.js';
 import { tickWorld, orderMove } from '../src/rules/world.js';
 import { POSE, poseKind } from '../src/data/poses.js';
@@ -81,4 +81,17 @@ test('the scene is the same every visit (seeded), and critters only sit on sensi
     for (const r of a.rats) assert.ok(walkable(rt.grid, cellOf(r.x - (r.hx - r.x)), cellOf(r.y - (r.hy - r.y))) || walkable(rt.grid, cellOf(r.x), cellOf(r.y)), `${area}: a rat inside a wall`);
   }
   assert.equal(POSE.walk + 3, 4); assert.equal(POSE.down, 8);
+});
+
+test('nobody is set down on a way out when the party arrives', () => {
+  for (const def of Object.values(AREAS)) for (const key of Object.keys(def.entries)) {
+    const state = newGame({ name: 'T', classId: 'vanguard', background: 'tollhand', seed: 7 }); state.flags.gate_open = true;
+    for (const id of ['odo', 'sable', 'ilse']) joinParty(state, id);
+    assert.equal(state.party.length, 4);
+    const rt = createArea(state, def.id, key, false);
+    for (const a of rt.world.actors.filter(a => a.team === 'party')) {
+      const cx = cellOf(a.x), cy = cellOf(a.y);
+      assert.ok(!def.exits.some(e => cx >= e.x && cy >= e.y && cx < e.x + e.w && cy < e.y + e.h), `${def.id}/${key}: ${a.id} stands on an exit at ${cx},${cy}`);
+    }
+  }
 });

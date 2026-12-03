@@ -86,7 +86,7 @@ export function createGame(ui) {
     g.sel = g.state.party.slice();
     g.refreshParty();
     const h = W().byId.hero; g.cam.x = h.x; g.cam.y = h.y; g.cam.follow = true; clampCam();
-    g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true; g.fadeT = now();
+    g.updateMarker(); g.exitCooldown = 20; g.wasInExit = true; g.inExit = null; g.fadeT = now();
     if (g.audio) { g.audio.setMood(g.rt.def.sound || 'town'); g.audio.setCombat(false); }
     g.addLog(`— ${g.rt.def.name} —`, 'head');
     if (first) g.toast(g.rt.def.name, 'area');
@@ -121,7 +121,7 @@ export function createGame(ui) {
     if (!g.rt || W().inCombat) return false;
     savePositions(g.rt, g.state);
     g.rt = createArea(g.state, g.state.areaId, g.state.entry, true); g.life.enter();
-    g.anims = {}; g.pending = null; g.targeting = null; g.sel = g.state.party.slice(); g.refreshParty(); g.updateMarker(); g.wasInExit = true; ui.hudDirty();
+    g.anims = {}; g.pending = null; g.targeting = null; g.sel = g.state.party.slice(); g.refreshParty(); g.updateMarker(); g.wasInExit = true; g.inExit = null; ui.hudDirty();
     return true;
   };
   g.autosave = (force = false) => { if (!g.rt || (W().inCombat && !force)) return; savePositions(g.rt, g.state); writeSave('auto', g.state); g.lastSave = g.state.ticks; };
@@ -366,13 +366,18 @@ export function createGame(ui) {
       }
     }
     if (g.exitCooldown > 0) { g.exitCooldown--; return; }
-    let hit = null;
+    // an exit is taken by walking onto it: someone already standing there (set down on arrival, or left behind) does not count
+    let hit = null, fresh = false; const inside = new Set();
     for (const a of partyActors()) {
-      if (a.downed || !g.sel.includes(a.id)) continue;
+      if (a.downed) continue;
       const cx = cellOf(a.x), cy = cellOf(a.y);
-      for (const ex of rt.def.exits) if (cx >= ex.x && cy >= ex.y && cx < ex.x + ex.w && cy < ex.y + ex.h) hit = ex;
+      for (const ex of rt.def.exits) if (cx >= ex.x && cy >= ex.y && cx < ex.x + ex.w && cy < ex.y + ex.h) {
+        inside.add(a.id);
+        if (g.sel.includes(a.id)) { hit = ex; if (!g.inExit || !g.inExit.has(a.id)) fresh = true; }
+      }
     }
-    if (hit && !g.wasInExit) {
+    const was = g.inExit; g.inExit = inside;
+    if (hit && fresh && was) {
       for (const p of partyActors()) { p.intent = null; p.path = null; p.manual = false; }
       if (hit.to === 'none') g.toast(hit.msg);
       else { if (hit.fx) g.runFx(hit.fx); ui.openWorldMap(); }

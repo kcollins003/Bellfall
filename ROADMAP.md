@@ -1,7 +1,7 @@
 # ROADMAP
 
 ## Done (v0.6, after the first real playthrough)
-All final art imported (332 paintings; the party with 18 poses). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
+All final art imported (332 paintings; 70 sprites with 18 poses, the hound and the shapeless things with nine). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
 
 ## Next
 - 32 back-view sheets still to paint (ChatGPT's allowance), the hound's to repaint.
