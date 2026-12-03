@@ -35,18 +35,16 @@ row, commit, push.** Do not ask Kevin design questions; decide and log in DECISI
 | 9 | Class and hero art | E4 | done (3 Dec) | 4 class plates, 4 more hero faces (six in all, two bodies: DECISIONS 102) |
 | 12 | Portraits at 512 px | E5 | done (3 Dec), no repaint | re-imported from the originals at 512 (DECISIONS 103) |
 | 6 | Give dungeons walls | E6 | done (3 Dec) | Foundry x2, Undercroft, Deep repainted with walls and landmarks; collision re-checked (DECISIONS 104) |
-| 4 | Backgrounds at double size | E7 | doing: Brinemoor done; quarters for the other nine pictures are being painted (3 Dec, 08:20 PT) | `tools/stitch.mjs` (DECISIONS 105) |
+| 4 | Backgrounds at double size | E7 | doing: 8 of 10 done | Brinemoor, Fenward x2, Reedmere, Orchard, Shore, Foundry x2 are at 3072x2048. Undercroft and Deep: quarters being painted (3 Dec, 08:36 PT). `tools/stitch.mjs`, then `tools/seam-knit.mjs` for a two-picture area (DECISIONS 105) |
 
 ### Next action for whoever opens this
 
-Only E7 is open. Brinemoor is at double size. For each of `bg.fenward.0`, `bg.fenward.1`, `bg.reedmere.0`, `bg.orchard.0`,
-`bg.shore.0`, `bg.foundry.0`, `bg.foundry.1`, `bg.undercroft.0`, `bg.deep.0`: the four source quarters `q.<id>.<n>.png` are in
-the Mac folder and the repaints arrive there as `q2.<id>.<n>.png`. Stage the four `q2` files, copy them to `art/raw8/`, make
-`art/raw8/<id>.png` from the shipped picture if it is not there (`sharp('assets/bg/<name>.webp').png()`; do this BEFORE joining,
-and only from a 1536-wide picture), then `node tools/stitch.mjs join <id> art/raw8/<id>.png art/raw8 --qc art/qc8`. It refuses
-a quarter that moved. Do both halves of the Fenward and of the Foundry in the same commit so a join never has one sharp side.
-Then `node tools/gen-sw-files.mjs`, tests, `npm run play`, commit, push. If a quarter is missing, queue it again:
-`node tools/stitch.mjs cut <id> ...` prints the jobs.
+Only E7 is open, and only for `bg.undercroft.0` and `bg.deep.0`. Their source quarters `q.<id>.<n>.png` are in the Mac
+folder and the repaints arrive there as `q2.<id>.<n>.png`. Stage the four `q2` files, copy them to `art/raw8/`, make
+`art/raw8/<id>.png` from the shipped picture if it is not there (`sharp('assets/bg/<name>.webp').png()`: only while that
+picture is still 1536 wide), then `node tools/stitch.mjs join <id> art/raw8/<id>.png art/raw8 --qc art/qc8`. It refuses a
+quarter that moved. Then `node tools/gen-sw-files.mjs`, tests, `npm run play`, commit, push. If a quarter is missing, queue it
+again: `node tools/stitch.mjs cut <id> ...` prints the jobs.
 
 State is one of `todo`, `doing`, `done (build id)`, `blocked: why`.
 
