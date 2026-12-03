@@ -19,6 +19,7 @@ export const Assets = {
   image(id) { return this.img[id]; },
   /** Resolve a party sprite for a look + gear variant, falling back to the nearest variant that exists. */
   pcSprite(look, weight, wtype) {
+    look = (this.byId['port.' + look] || {}).face || look;   // some hero faces share another look's body (the manifest's `face`)
     const tryIds = [`pc.${look}.${weight}.${wtype}`, `pc.${look}.medium.${wtype}`, `pc.${look}.light.${wtype}`, `pc.${look}.${weight}.blade`];
     for (const id of tryIds) if (this.byId[id]) return id;
     return Object.keys(this.byId).find(k => k.startsWith(`pc.${look}.`)) || 'pc.hero_a.light.blade';

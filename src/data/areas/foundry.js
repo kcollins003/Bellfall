@@ -32,7 +32,8 @@ export default {
     ['fill', 'void', 17, 1, 2, 2], ['fill', 'void', 29, 1, 2, 2], ['fill', 'void', 17, 9, 2, 2], ['fill', 'void', 29, 9, 2, 2],
   ],
   // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
-  clutter: [[17, 24, 13, 2], [17, 6, 1, 2], [29, 6, 2, 3], [28, 9, 1, 1], [38, 16, 3, 2], [34, 16, 3, 1], [16, 21, 3, 1], [8, 24, 3, 2], [37, 21, 3, 2], [33, 26, 2, 2]],
+  // the long pool; then the feet of the painted north walls: the vault's tally-wall, the gallery's furnace mouths either side of the way through, the casting floor either side of its doorway (the great mould is on the left), the two side rooms
+  clutter: [[17, 24, 13, 2], [19, 1, 10, 2], [8, 21, 14, 2], [26, 21, 14, 2], [10, 32, 13, 3], [26, 32, 12, 3], [2, 33, 7, 3], [39, 33, 7, 3]],
   open: [[30, 21, 5, 2], [12, 26, 5, 2]],
   props: [
     { type: 'pillar', x: 15, y: 35 }, { type: 'pillar', x: 32, y: 35 }, { type: 'pillar', x: 15, y: 41 }, { type: 'pillar', x: 32, y: 41 },
@@ -60,9 +61,9 @@ export default {
   ],
   containers: [
     { id: 'fd_hall', name: 'Bell-hand\'s footlocker', sprite: 'prop.chest', x: 32, y: 51, gold: 30, loot: ['buckler', 'tonic'] },
-    { id: 'fd_coffer', name: 'Reliquary coffer', sprite: 'prop.chest', x: 4, y: 35, gold: 80, loot: ['fork', 'ledger'], onOpen: 'quest:ledger:2 flag:has_ledger dialogue:ledger_read' },
-    { id: 'fd_quarters', name: 'Choir press', sprite: 'prop.chest', x: 44, y: 34, gold: 20, loot: ['vestment', 'bright_tonic'] },
-    { id: 'fd_gallery', name: 'Sunken strongbox', sprite: 'prop.chest', x: 9, y: 22, gold: 60, loot: ['stillwater', 'shard'], lock: { tinker: 4, soft: true } },
+    { id: 'fd_coffer', name: 'Reliquary coffer', sprite: 'prop.chest', x: 4, y: 36, gold: 80, loot: ['fork', 'ledger'], onOpen: 'quest:ledger:2 flag:has_ledger dialogue:ledger_read' },
+    { id: 'fd_quarters', name: 'Choir press', sprite: 'prop.chest', x: 44, y: 36, gold: 20, loot: ['vestment', 'bright_tonic'] },
+    { id: 'fd_gallery', name: 'Sunken strongbox', sprite: 'prop.chest', x: 9, y: 23, gold: 60, loot: ['stillwater', 'shard'], lock: { tinker: 4, soft: true } },
     { id: 'fd_landing', name: 'Offering bowl', sprite: 'prop.bowl', x: 21, y: 19, gold: 40, loot: ['bright_tonic', 'bright_tonic'] },
   ],
   triggers: [

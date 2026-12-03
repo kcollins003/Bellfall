@@ -17,7 +17,7 @@ Bellfall is a static-site RPG (no backend, no build step). Plain JavaScript ES m
 - `src/game/`: `state.js` (one JSON save object), `script.js` (condition/effect mini-language), `dialogue.js`, `area.js` (area runtime, fog), `areabuild.js` (collision from data), `game.js` (controller), `life.js` (ambient life: reads the sim, never writes to it, never saved), `soundmap.js` (event → sound).
 - `src/engine/`: `assets.js` (manifest loader, pose frames), `render.js`, `input.js` (touch/mouse/keyboard/gamepad → semantic events), `save.js`, `rng.js`, `audio.js` (all sound is synthesized here; no audio files), `compose.js` (the score, a bar at a time).
 - `src/ui/`: `hud.js`, `panels.js`, `screens.js` (dialogue, modals, title, creation), `dom.js`.
-- `tools/`: sim, tune, placeholder/layout/art-plan generators, `import-art.mjs` (+ `pose-cut.mjs`), `playthrough.mjs`, `serve.mjs`; the art pass: `art-style.mjs` (every prompt), `art-icons.mjs`, `art-jobs.mjs`, `art-worker.js` (runs in the ChatGPT tab).
+- `tools/`: sim, tune, placeholder/layout/art-plan generators, `import-art.mjs` (+ `pose-cut.mjs`), `playthrough.mjs`, `serve.mjs`, `uicheck.mjs` (screenshots of every interface screen at phone sizes: look at them after touching `styles.css`), `groundcheck.mjs` (the party standing in each kind of place), `stitch.mjs` (double-size backgrounds from four repainted quarters); the art pass: `art-style.mjs` (every prompt), `art-icons.mjs`, `art-jobs.mjs`, `art-worker.js` (runs in the ChatGPT tab).
 - `assets/manifest.json`: every visual. `art/layout/`: layout reference images for painting backgrounds.
 
 ## Rules of the road
@@ -28,10 +28,12 @@ Bellfall is a static-site RPG (no backend, no build step). Plain JavaScript ES m
 - Log design decisions in DECISIONS.md; keep DESIGN.md and ROADMAP.md current.
 - No D&D / Forgotten Realms names, monsters or text. The setting and the "Tollbook" rules are original.
 - Tests: `rules`, `sim`, `content` (every token, link and reachability), `fuzz` (random walks through every dialogue and script from random states), `lapse` (stalemates, walls), `audio` (every ability, area and terrain has a sound), `life` (extras' rounds are walkable; a long run of town life), `art` (pose sheets cut apart). A bug found by hand should become a test in one of them.
+- Interface materials (`ui.oak`, `ui.vellum`, `ui.frame`) reach `styles.css` as `--tex-*` variables set in `src/ui/ui.js` from the manifest; a hero face can share another look's body through `face` on its portrait's manifest entry; a background may be larger than its design size (the renderer scales it onto the chunk).
+- A repainted background means `node tools/walkcheck.mjs <area>` and a look: close what the painting covers (`clutter`), open what it uncovers, then `npm test` (reachability).
 - Art: `node tools/import-art.mjs --all art/raw --qc art/qc` takes `<asset-id>.png`, `poses.<sprite-id>.png` (nine poses on magenta; the party also have `poses2.<sprite-id>.png`, nine more, folded into the same sprite) and `sheet.<name>.png` (nine icons), writes WebP and updates the manifest; then `node tools/gen-sw-files.mjs`. Look at `art/qc/` before shipping. A sprite's poses are numbered in `src/data/poses.js`; never reorder them without repainting.
 - A new ability may name its own sound with `snd:`; a new area must set `sound:` to a mood in `src/data/music.js` (it also picks the area's air in `src/data/life.js`).
 - The player's only bug channel is Menu › System › Report a problem (build, device, place, recorded errors). Ask for that text when a report is vague.
 - Debug hook in the browser console: `__bellfall.game` (e.g. `__bellfall.game.runFx('xp:500 give:fork')`).
 
 ## Known gaps (see ROADMAP.md)
-Turn-based mode, a gamepad cursor, interiors and free-form stealth are not built yet. The final-art pass is imported (ART_PASS.md says how the painter runs). **The art revisions are in progress: read ART_REVISIONS.md, do the first row of its Status table that is not done.** The full playthrough (`npm run play`) now takes 10–15 minutes at `--speed 20`; run it in the background.
+Turn-based mode, a gamepad cursor, interiors and free-form stealth are not built yet. The final-art pass is imported (ART_PASS.md says how the painter runs). **The art revisions: read ART_REVISIONS.md's Status table; do the first row that is not done, if any is left.** The full playthrough (`npm run play`) now takes 10–15 minutes at `--speed 20`; run it in the background.

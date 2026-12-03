@@ -72,6 +72,34 @@ async function removeBackground(buf, mode, tol) {
   return sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 }
 
+// ---- interface textures: a painted square made to repeat ----
+// A painter's "tileable" texture never quite is: the light falls off toward the edges and the four sides do not meet.
+// Here the slow change of light is taken out (the picture minus a wide blur of itself), each seam is cross-faded against
+// the same picture shifted half-way round (contrast kept, so the faded band is not smoother than the rest), and the
+// average is pulled onto the interface's own colour so paint and CSS agree.
+const TEXTURE = { 'ui.oak': { to: [34, 26, 18], gain: 0.85 }, 'ui.vellum': { to: [231, 220, 190], gain: 0.8 } };
+async function tileable(buf, N, { to, gain }) {
+  const px = await sharp(buf).resize(N, N, { fit: 'cover' }).removeAlpha().raw().toBuffer();
+  const nine = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) nine.push({ input: px, raw: { width: N, height: N, channels: 3 }, left: x * N, top: y * N });
+  const tiled = await sharp({ create: { width: N * 3, height: N * 3, channels: 3, background: '#000' } }).composite(nine).removeAlpha().raw().toBuffer();
+  const wide = await sharp(tiled, { raw: { width: N * 3, height: N * 3, channels: 3 } }).blur(N / 10).raw().toBuffer();       // blurred as a tiling, so the blur itself wraps
+  const low = await sharp(wide, { raw: { width: N * 3, height: N * 3, channels: 3 } }).extract({ left: N, top: N, width: N, height: N }).raw().toBuffer();
+  const mean = [0, 0, 0]; for (let i = 0; i < px.length; i++) mean[i % 3] += px[i] / (N * N);
+  let f = new Float32Array(px.length); for (let i = 0; i < px.length; i++) f[i] = px[i] - low[i];        // detail only, around zero
+  const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  for (const axis of [0, 1]) {
+    const g = new Float32Array(f.length);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const p = axis ? y : x, w = smooth(Math.min(p, N - 1 - p) / (N * 0.22)), k = 1 / Math.sqrt(w * w + (1 - w) * (1 - w));
+      const sx = axis ? x : (x + (N >> 1)) % N, sy = axis ? (y + (N >> 1)) % N : y;
+      for (let c = 0; c < 3; c++) g[(y * N + x) * 3 + c] = (f[(y * N + x) * 3 + c] * w + f[(sy * N + sx) * 3 + c] * (1 - w)) * k;
+    }
+    f = g;
+  }
+  const out = Buffer.alloc(px.length); for (let i = 0; i < px.length; i++) out[i] = Math.max(0, Math.min(255, Math.round(to[i % 3] + f[i] * gain)));
+  return sharp(out, { raw: { width: N, height: N, channels: 3 } }).png().toBuffer();
+}
+
 async function importOne(raw, id, manifest) {
   const a = manifest.assets.find(x => x.id === id), D = DESIGN[id];
   if (!a || !D) throw new Error(`unknown asset id "${id}" (see assets/manifest.json)`);
@@ -80,15 +108,30 @@ async function importOne(raw, id, manifest) {
     const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     if (opt('bg', 'auto') === 'auto' && magentaCorners(data, info.width, info.height)) buf = await sharp(Buffer.from(matte(data, info.width, info.height).rgba.buffer), { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
     else buf = await removeBackground(buf, opt('bg', 'auto'), +opt('tolerance', 36));
+    if (a.type === 'uicut') {   // pockets of the key colour shut inside the shape (the crack in the wordmark's A) are not reached from the corners: clear whatever is still plainly magenta
+      const { data: d, info: fo } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      for (let i = 0; i < d.length; i += 4) { const k = Math.min(d[i], d[i + 2]) - d[i + 1]; if (k > 12) { const t = Math.min(1, (k - 12) / 40); d[i + 3] = Math.round(d[i + 3] * (1 - t)); d[i] = d[i + 2] = d[i + 1]; } }
+      buf = await sharp(d, { raw: { width: fo.width, height: fo.height, channels: 4 } }).png().toBuffer();
+    }
     if (!args.includes('--no-trim')) buf = await sharp(buf).trim({ threshold: 1 }).png().toBuffer();
     const pad = a.type === 'sprite' ? Math.round(D.h * (1 - (D.anchor ? D.anchor[1] : 1))) : 0;
     buf = await sharp(buf).resize(D.w, D.h - pad, { fit: 'contain', position: 'bottom', background: CLEAR }).extend({ bottom: pad, background: CLEAR }).png().toBuffer();
     Object.assign(a, { w: D.w, h: D.h, anchor: D.anchor, frames: 1 }); delete a.cols; delete a.tall;
     size = await finish(a, sharp(buf));
     if (QC) await checker(buf, D.w, D.h, path.join(QC, id + '.jpg'));
+  } else if (a.type === 'uitex') {
+    buf = await tileable(buf, D.w, TEXTURE[id] || { to: [128, 128, 128], gain: 1 });
+    Object.assign(a, { w: D.w, h: D.h });
+    size = await finish(a, sharp(buf), { quality: 92 });
+    if (QC) {   // three by three: any seam shows as a grid
+      const nine = []; for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) nine.push({ input: buf, left: x * D.w, top: y * D.h });
+      fs.mkdirSync(QC, { recursive: true });
+      await sharp({ create: { width: D.w * 3, height: D.h * 3, channels: 3, background: '#000' } }).composite(nine).jpeg({ quality: 90 }).toFile(path.join(QC, id + '.3x3.jpg'));
+    }
   } else {
     // a world map painted on a canvas of another shape is squeezed to fit, never cropped: the places must stay under their labels
     const img = sharp(buf).resize(D.w, D.h, { fit: id === 'ui.worldmap' ? 'fill' : 'cover', position: 'centre' });
+    Object.assign(a, { w: D.w, h: D.h });
     size = await finish(a, a.type === 'app' ? img : img.removeAlpha(), { quality: a.type === 'background' ? 86 : 90 });
     buf = await sharp(buf).resize(D.w, D.h, { fit: 'cover' }).png().toBuffer();
   }
@@ -190,8 +233,9 @@ async function importSheet(raw, sheetId, ids, manifest) {
       const inner = Math.round(a.w * 0.8);
       buf = await sharp(cell, { raw: { width: w, height: h, channels: 4 } }).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).extend({ top: (a.h - inner) >> 1, bottom: a.h - inner - ((a.h - inner) >> 1), left: (a.w - inner) >> 1, right: a.w - inner - ((a.w - inner) >> 1), background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
     } else {
+      const D = DESIGN[a.id]; if (D) Object.assign(a, { w: D.w, h: D.h });   // the size it is designed at now, whatever an earlier import made of it
       const inset = Math.round(Math.min(w, h) * 0.015) + 1;   // shave the pink fringe where paint meets the gutter
-      buf = await sharp(data, { raw: { width: W, height: H, channels: 4 } }).extract({ left: bx0 + inset, top: by0 + inset, width: w - inset * 2, height: h - inset * 2 }).resize(a.w, a.h, { fit: 'cover', position: 'centre' }).removeAlpha().png().toBuffer();
+      buf = await sharp(data, { raw: { width: W, height: H, channels: 4 } }).extract({ left: bx0 + inset, top: by0 + inset, width: w - inset * 2, height: h - inset * 2 }).resize(a.w, a.h, { fit: 'cover', position: 'centre', kernel: 'lanczos3' }).removeAlpha().png().toBuffer();
     }
     await finish(a, sharp(buf));
     console.log(`  ${ids[k]} <- cell ${k + 1} (${w}x${h})`);

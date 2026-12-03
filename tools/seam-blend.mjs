@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Two painted halves of one area never quite agree where they meet: one is a shade warmer, a path a shade paler.
 // This evens the tone across the join (each row or column is eased toward the other side's colour over a wide band)
-// and cross-fades the last few pixels. Run once after importing the two halves:  node tools/seam-blend.mjs
+// and cross-fades the last few pixels. Run once after importing the two halves:  node tools/seam-blend.mjs [fenward|foundry]
 import sharp from 'sharp';
 import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PAIRS = [['assets/bg/fenward.0.webp', 'assets/bg/fenward.1.webp', 'x'], ['assets/bg/foundry.0.webp', 'assets/bg/foundry.1.webp', 'y']];
-const BAND = 220, EDGE = 10, SMOOTH = 40;
+const BAND = 220, EDGE = 10, SMOOTH = 40, ONLY = process.argv.slice(2);   // name an area to blend only its pair: blending a pair twice flattens it
 for (const [fa, fb, axis] of PAIRS) {
+  if (ONLY.length && !ONLY.some(n => fa.includes('/' + n + '.'))) continue;
   const A = await sharp(path.join(ROOT, fa)).raw().toBuffer({ resolveWithObject: true }), B = await sharp(path.join(ROOT, fb)).raw().toBuffer({ resolveWithObject: true });
   const W = A.info.width, H = A.info.height, C = A.info.channels, a = A.data, b = B.data;
   const L = axis === 'x' ? H : W, at = (buf, line, depth, fromEnd) => { const x = axis === 'x' ? (fromEnd ? W - 1 - depth : depth) : line, y = axis === 'x' ? line : (fromEnd ? H - 1 - depth : depth); return (y * W + x) * C; };

@@ -26,32 +26,27 @@ row, commit, push.** Do not ask Kevin design questions; decide and log in DECISI
 | 2 | Correct the scale | A | done | `ACTOR_SCALE = 0.82` in render.js |
 | 3 | Spread the party | A | done | `formation()` slots widened to a loose diamond |
 | 5 | Replace the black | B | done | walls of seen ground are seen; remembered ground dimmed; unknown ground is a ghost of the painting under moving mist; sight 10 to 12. Room-by-room reveal NOT built (not needed once walls showed); add only if Kevin still sees voids. |
-| 11 | Quieter labels and markers | C | done | small-caps plates, bell marker, paper toasts, bronze/bone rings. Map panel still uses the old diamond for the quest: change it to the bell. |
+| 11 | Quieter labels and markers | C | done | small-caps plates, bell marker, paper toasts, bronze/bone rings. The bell now marks the quest on the small map and the map of the Reach too. |
 | 13 | Brinemoor's east edge | C | done: no change | the review was wrong: that strip is the painted town wall, so it is right that it blocks |
 | 7 | Re-skin the interface (code) | D | done | oak/bronze palette, Crimson Pro + Cormorant SC bundled (assets/fonts, OFL), tooled panel lines, paper toasts. Top-right icons and Pause art still the old glyphs. Health stayed sage green, not wax red (DECISIONS 95). |
-| 10 | Wordmark | E1 | **painted, NOT imported** | `ui.wordmark.png` is in the Mac folder |
-| 7b | Interface textures | E2 | **painted, NOT imported** | `ui.frame.png`, `ui.oak.png`, `ui.vellum.png` in the Mac folder; CSS to use them not written yet |
-| 8 | Full-size story plates | E3 | **painted, NOT imported** | 12 `plate.*.png` in the Mac folder; the code that shows them is already in (screens.js `plateOf`, `.mbox.plate`), it switches on by itself when the manifest says `final` |
-| 9 | Class and hero art | E4 | class plates **painted, NOT imported**; hero faces todo | 4 `ui.class.*.png` in the Mac folder; creation screen already uses them once final. Four more hero faces not started. |
-| 12 | Portraits at 512 px | E5 | todo | 26 images, attach the old one |
-| 6 | Give dungeons walls | E6 | todo | 4 chunks, layout refs must be redrawn first |
-| 4 | Backgrounds at double size | E7 | todo | 40 quarter paintings; do AFTER E6 |
+| 10 | Wordmark | E1 | done (3 Dec) | on the title screen. The crack in the A kept a thread of key colour: the importer now clears key-coloured pockets inside a cut-out. App icons left as the bell (a word does not read at 60 px). |
+| 7b | Interface textures | E2 | done (3 Dec) | oak on panels and windows, vellum on the dialogue sheet and toasts, the frame nine-sliced round windows and maps. Tiles are made seamless at import (DECISIONS 97). `ui.btn`, `ui.divider`, `ui.plaque` not painted on purpose. |
+| 8 | Full-size story plates | E3 | done (3 Dec) | 12 plates; slide text set in the text face (DECISIONS 99) |
+| 9 | Class and hero art | E4 | done (3 Dec) | 4 class plates, 4 more hero faces (six in all, two bodies: DECISIONS 102) |
+| 12 | Portraits at 512 px | E5 | done (3 Dec), no repaint | re-imported from the originals at 512 (DECISIONS 103) |
+| 6 | Give dungeons walls | E6 | done (3 Dec) | Foundry x2, Undercroft, Deep repainted with walls and landmarks; collision re-checked (DECISIONS 104) |
+| 4 | Backgrounds at double size | E7 | doing: Brinemoor done; quarters for the other nine pictures are being painted (3 Dec, 08:20 PT) | `tools/stitch.mjs` (DECISIONS 105) |
 
-### Next action for whoever opens this (written 07:40 PT, 3 Dec)
+### Next action for whoever opens this
 
-1. Import the 20 paintings made this morning. They are in `/Users/kevin/Downloads/Bellfall-art` on the Mac mini, named by
-   asset id: `ui.wordmark`, `ui.frame`, `ui.oak`, `ui.vellum`, `ui.class.{vanguard,shade,chanter,mender}`,
-   `plate.{ring,break,take,ch2,ch3,compact,rite,seat,end,bridge,small,defeat}` (all `.png`). `device_stage_files` them,
-   copy to `art/raw6/`, `node tools/import-art.mjs --all art/raw6 --qc art/qc6`, LOOK at each one (the wordmark must
-   read B-E-L-L-F-A-L-L exactly; the two tiles must tile, test 3x3; plates must have a quiet dark lower third; reject
-   and repaint any that fail: `node tools/art-jobs.mjs --rev <id>`).
-2. Write the CSS that uses `ui.oak` (panel ground), `ui.vellum` (toasts, and try it for the dialogue box with dark ink)
-   and `ui.frame` (`border-image` on `.mbox`, `.dbox`, `.panel`). Regenerate the app icons from the wordmark if it suits.
-3. `node tools/scratch/uicheck.mjs x` and `tools/scratch/groundcheck.mjs x` take the screenshots to judge by; then tests,
-   a full `npm run play` on a snapshot (plates change the slide screens: the bot clicks "Continue ›" by text, which is
-   unchanged), commit, push, confirm the live build.
-4. Then E4 hero faces, E5, E6, E7 in that order. The ChatGPT tab that still has folder permission is the one titled
-   with the last prompt; if it is gone, see "Running the painter".
+Only E7 is open. Brinemoor is at double size. For each of `bg.fenward.0`, `bg.fenward.1`, `bg.reedmere.0`, `bg.orchard.0`,
+`bg.shore.0`, `bg.foundry.0`, `bg.foundry.1`, `bg.undercroft.0`, `bg.deep.0`: the four source quarters `q.<id>.<n>.png` are in
+the Mac folder and the repaints arrive there as `q2.<id>.<n>.png`. Stage the four `q2` files, copy them to `art/raw8/`, make
+`art/raw8/<id>.png` from the shipped picture if it is not there (`sharp('assets/bg/<name>.webp').png()`; do this BEFORE joining,
+and only from a 1536-wide picture), then `node tools/stitch.mjs join <id> art/raw8/<id>.png art/raw8 --qc art/qc8`. It refuses
+a quarter that moved. Do both halves of the Fenward and of the Foundry in the same commit so a join never has one sharp side.
+Then `node tools/gen-sw-files.mjs`, tests, `npm run play`, commit, push. If a quarter is missing, queue it again:
+`node tools/stitch.mjs cut <id> ...` prints the jobs.
 
 State is one of `todo`, `doing`, `done (build id)`, `blocked: why`.
 
@@ -168,7 +163,20 @@ kind below and a flag to `tools/art-jobs.mjs`; never paste one-off prompts.
   2x upscale of the original). Budget: ~1.2 MB per chunk as WebP q82; total download grows ~10 MB. Do E6 first so the
   dungeons are only painted at double size once.
 
-### Running the painter
+### Running the painter (as it went on 3 Dec, second session)
+
+- A fresh chatgpt.com tab already had the folder permission (`queryPermission` said granted), so nobody had to press Allow.
+- The page's CSP blocks `eval` and blob scripts, so the worker cannot be loaded from a file: it is pasted with the
+  JavaScript tool. Jobs, though, need not be pasted: write them as JSON into the art folder's `_driver/` with
+  `device_commit_files` and call `window.__bf.load('jobs.x.json')` (add that one-line `B.load` when pasting the worker; it
+  reads `_driver/<name>` through the folder handle). Reference pictures go into the folder the same way and are named in
+  `attachSaved`.
+- Never let a job's id be an existing file's name unless you mean to replace it: the worker overwrites. Repaints were
+  saved as `v2.`/`v3.`/`v4.<id>` and quarters as `q2.<id>.<n>`, then renamed on the way into `art/raw*/`.
+- A JavaScript call that waits longer than about 40 s times out; poll in shorter waits.
+- Pictures took 30 to 100 s each and 50-odd were made in forty minutes without meeting a limit.
+
+### Running the painter (first notes)
 
 1. Kevin's Mac mini must be on with Chrome open and the Claude extension connected; the Claude desktop app must be open
    for the folder bridge (`/Users/kevin/Downloads/Bellfall-art`).

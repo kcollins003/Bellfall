@@ -145,13 +145,26 @@ function appIconSvg(s) {
 }
 
 // ---------- backgrounds ----------
+/** Built places underground, whose rooms are drawn with standing walls. The Sunless Shore is a cavern and has none. */
+const WALLED = new Set(['foundry', 'undercroft', 'deep']);
 export function backgroundSvg(area, chunkIndex, overlay = false) {
   const b = buildArea(area), c = area.chunks[chunkIndex];
   const W = 1536, H = 1024, cw = 48, chh = 32, ox = c.x, oy = c.y;
   const rng = makeRng(hashSeed(area.id));
   const jit = new Float32Array(b.w * b.h); for (let i = 0; i < jit.length; i++) jit[i] = rng.next();
-  let o = `<rect width="${W}" height="${H}" fill="${TERRAIN.void.color}"/>`;
+  let o = `<rect width="${W}" height="${H}" fill="${TERRAIN.void.color}"/>`, walls = '';
+  const indoor = WALLED.has(area.id);
   const tAt = (x, y) => (x < 0 || y < 0 || x >= b.w || y >= b.h) ? 'void' : TERRAIN_IDS[b.terrain[y * b.w + x]];
+  // the face of a room's north wall, drawn upward from the floor cell at its foot (which may belong to the chunk below this one)
+  const north = (x, y, px, py) => {
+    if (tAt(x, y - 1) === 'void') {
+      let rise = 0; while (rise < 3 && tAt(x, y - 1 - rise) === 'void' && tAt(x, y - 2 - rise) === 'void') rise++;
+      const hh = Math.max(22, Math.min(80, rise * CELL - 6));
+      walls += `<rect x="${px}" y="${py - hh}" width="${CELL + 0.5}" height="${hh}" fill="#3b3e4c"/><rect x="${px}" y="${py - hh}" width="${CELL + 0.5}" height="7" fill="#5c6072"/><rect x="${px}" y="${py - 9}" width="${CELL + 0.5}" height="9" fill="#262833"/>`;
+      for (let k = 1; k * 18 < hh - 10; k++) walls += `<path d="M${px} ${py - 9 - k * 18} h${CELL}" stroke="#2c2e3a" stroke-width="1.5"/>`;
+      if ((x + y) % 2 === 0 && hh > 40) walls += `<path d="M${px + 16} ${py - 9} v-18 M${px + 16} ${py - 45} v-18" stroke="#2c2e3a" stroke-width="1.5"/>`;
+    }
+  };
   for (let y = oy; y < oy + chh; y++) for (let x = ox; x < ox + cw; x++) {
     const t = tAt(x, y); if (t === 'void') continue;
     const j = jit[y * b.w + x], px = (x - ox) * CELL, py = (y - oy) * CELL;
@@ -162,9 +175,20 @@ export function backgroundSvg(area, chunkIndex, overlay = false) {
     if (t === 'wood') o += `<path d="M${px} ${py + 10} h${CELL} M${px} ${py + 21} h${CELL}" stroke="#6a4f30" stroke-width="2"/>`;
     if (t === 'floor' || t === 'stone' || t === 'brass') o += `<rect x="${px + 1}" y="${py + 1}" width="${CELL - 2}" height="${CELL - 2}" fill="none" stroke="${shade(TERRAIN[t].color, -0.25)}" stroke-width="1.5"/>`;
     if (t === 'wall') o += `<rect x="${px}" y="${py}" width="${CELL}" height="6" fill="${shade(TERRAIN.wall.color, 0.3)}"/>`;
-    if (t !== 'wall' && tAt(x, y - 1) === 'void') o += `<rect x="${px}" y="${py - 22}" width="${CELL + 0.5}" height="22" fill="#2a2c38"/><rect x="${px}" y="${py - 22}" width="${CELL + 0.5}" height="5" fill="#454859"/>`;
+    if (t !== 'wall' && tAt(x, y - 1) === 'void' && !indoor) o += `<rect x="${px}" y="${py - 22}" width="${CELL + 0.5}" height="22" fill="#2a2c38"/><rect x="${px}" y="${py - 22}" width="${CELL + 0.5}" height="5" fill="#454859"/>`;
+    if (indoor && t !== 'wall') {
+      // Underground, a room has walls (ART_REVISIONS.md, E6). They stand in cells that are already closed: the north wall
+      // shows its face, two and a half cells high unless another room is in the way; the other three sides show the
+      // top of their masonry. Nothing here changes where anyone can walk.
+      north(x, y, px, py);
+      if (tAt(x - 1, y) === 'void') walls += `<rect x="${px - 13}" y="${py - 0.5}" width="13" height="${CELL + 1}" fill="#4a4d5d"/><rect x="${px - 13}" y="${py - 0.5}" width="3" height="${CELL + 1}" fill="#2c2e3a"/>`;
+      if (tAt(x + 1, y) === 'void') walls += `<rect x="${px + CELL}" y="${py - 0.5}" width="13" height="${CELL + 1}" fill="#4a4d5d"/><rect x="${px + CELL + 10}" y="${py - 0.5}" width="3" height="${CELL + 1}" fill="#2c2e3a"/>`;
+      if (tAt(x, y + 1) === 'void') walls += `<rect x="${px - (tAt(x - 1, y) === 'void' ? 13 : 0)}" y="${py + CELL}" width="${CELL + 0.5 + (tAt(x - 1, y) === 'void' ? 13 : 0) + (tAt(x + 1, y) === 'void' ? 13 : 0)}" height="13" fill="#4a4d5d"/><rect x="${px - (tAt(x - 1, y) === 'void' ? 13 : 0)}" y="${py + CELL + 10}" width="${CELL + 0.5 + (tAt(x - 1, y) === 'void' ? 13 : 0) + (tAt(x + 1, y) === 'void' ? 13 : 0)}" height="3" fill="#2c2e3a"/>`;
+    }
     if (t !== 'water' && t !== 'shallows' && t !== 'wall' && tAt(x, y - 1) === 'water') o += `<rect x="${px}" y="${py}" width="${CELL}" height="4" fill="#00000030"/>`;
   }
+  if (indoor) for (let y = oy + chh; y < oy + chh + 3; y++) for (let x = ox; x < ox + cw; x++) { const t = tAt(x, y); if (t !== 'void' && t !== 'wall') north(x, y, (x - ox) * CELL, (y - oy) * CELL); }   // walls of the rooms just below this picture stand in it
+  o += walls;
   const st = `stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
   const props = [...b.props].sort((p, q) => (p.y + p.h) - (q.y + q.h));
   for (const p of props) {

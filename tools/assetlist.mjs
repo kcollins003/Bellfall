@@ -6,6 +6,14 @@ import { ITEMS } from '../src/data/items.js';
 import { ENEMIES } from '../src/data/enemies.js';
 import { WORLD_MAP } from '../src/data/quests.js';
 
+/** More faces for the hero (ART_REVISIONS.md, E4). A face only: each walks the world in the body it is `as`, so the cloak
+ *  and the hood stay the same and what differs is age, complexion and bearing. No new sprite sheets. */
+export const FACES = {
+  hero_c: { as: 'hero_a', desc: 'a broad-faced man near fifty in a mustard-gold road cloak, deep brown skin, close-cropped greying hair and a short grey beard, calm level eyes' },
+  hero_d: { as: 'hero_b', desc: 'a woman of about sixty in a sea-teal hooded mantle with the hood up, pale weather-lined skin, a strand of iron-grey hair at the temple, dry amused eyes' },
+  hero_e: { as: 'hero_a', desc: 'a slight young man barely twenty in a mustard-gold road cloak, light olive skin, freckles, untidy dark hair, wary and quick' },
+  hero_f: { as: 'hero_b', desc: 'a young woman in a sea-teal hooded mantle with the hood up, dark brown skin, black hair in tight braids showing under the hood, a steady direct gaze' },
+};
 export const LOOKS = {
   hero_a: { name: 'Hero (look A)', color: '#c9a227', skin: '#e0b48c', hair: '#3a2a1c', combos: ['light.blade', 'medium.blade', 'heavy.blade', 'light.dagger', 'medium.dagger', 'light.bow', 'medium.bow', 'light.staff', 'medium.staff'],
     desc: 'a weathered traveller in a mustard-gold road cloak, short dark hair, determined face' },
@@ -158,13 +166,14 @@ export function requiredAssets() {
       priority: combo === L.combos[0] || (look === 'odo' && weight === 'heavy') ? 1 : 3, look, weight, wtype,
       desc: `${L.name}: ${L.desc}. Wearing ${WEIGHT_DESC[weight]}, carrying ${WTYPE_DESC[wtype]}.` });
   }
-  for (const [look, L] of Object.entries(LOOKS)) add({ id: `port.${look}`, type: 'portrait', file: `assets/portraits/${look}.png`, w: 256, h: 256, priority: 1, look, desc: `Portrait of ${L.name}: ${L.desc}.` });
+  for (const [look, F] of Object.entries(FACES)) add({ id: `port.${look}`, type: 'portrait', file: `assets/portraits/${look}.png`, w: 512, h: 512, priority: 2, face: F.as, desc: `Portrait of a traveller: ${F.desc}.` });
+  for (const [look, L] of Object.entries(LOOKS)) add({ id: `port.${look}`, type: 'portrait', file: `assets/portraits/${look}.png`, w: 512, h: 512, priority: 1, look, desc: `Portrait of ${L.name}: ${L.desc}.` });
   for (const [id, N] of Object.entries(NPCS)) {
     add({ id: `npc.${id}`, type: 'sprite', file: `assets/sprites/npc_${id}.png`, w: 256, h: 320, anchor: [0.5, 0.94], scale: 0.3, priority: 2, npc: id, desc: `${N.name}: ${N.desc}.` });
-    add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, npc: id, desc: `Portrait of ${N.name}: ${N.desc}.` });
+    add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 512, h: 512, priority: 2, npc: id, desc: `Portrait of ${N.name}: ${N.desc}.` });
   }
-  for (const id of ['hesk', 'tam', 'cantor', 'quay', 'warden']) add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 256, h: 256, priority: 2, enemy: id, desc: `Portrait of ${ENEMIES[id].name}: ${ENEMY_ART[id].desc}.` });
-  add({ id: 'port.narrator', type: 'portrait', file: 'assets/portraits/narrator.png', w: 256, h: 256, priority: 3, desc: 'An emblem: a cracked bronze bell on dark slate.' });
+  for (const id of ['hesk', 'tam', 'cantor', 'quay', 'warden']) add({ id: `port.${id}`, type: 'portrait', file: `assets/portraits/${id}.png`, w: 512, h: 512, priority: 2, enemy: id, desc: `Portrait of ${ENEMIES[id].name}: ${ENEMY_ART[id].desc}.` });
+  add({ id: 'port.narrator', type: 'portrait', file: 'assets/portraits/narrator.png', w: 512, h: 512, priority: 3, desc: 'An emblem: a cracked bronze bell on dark slate.' });
   for (const [id, E] of Object.entries(ENEMY_ART)) add({ id: `en.${id}`, type: 'sprite', file: `assets/sprites/en_${id}.png`, w: E.size[0], h: E.size[1], anchor: [0.5, 0.94], scale: 0.3, priority: ENEMIES[id].boss ? 1 : 2, enemy: id, desc: E.desc });
   for (const [id, A] of Object.entries(AMBIENT)) add({ id: `amb.${id}`, type: 'sprite', file: `assets/sprites/amb_${id}.png`, w: A.size[0], h: A.size[1], anchor: [0.5, 0.94], scale: A.scale || 0.3, priority: 3, amb: id, desc: A.desc + '.' });
   // the glow ring is drawn, not painted: light cannot be keyed off a magenta background, and the game adds its own flicker

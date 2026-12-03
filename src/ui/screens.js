@@ -204,7 +204,7 @@ export function createScreens(root, g, ui) {
           h('button.small', { onclick: () => { d.spend = { ...cls.rec.attrs }; render(); } }, 'Use suggested spread')));
       else content = h('div.two', null,
         h('div.col', null, h('div.sec', null, 'Name'), h('input.name', { type: 'text', maxLength: 16, placeholder: 'Your hero\'s name', value: d.name, oninput: e => { d.name = e.target.value; }, autocomplete: 'off', autocapitalize: 'words' }),
-          h('div.sec', null, 'Look'), h('div.cards.look', null, ['hero_a', 'hero_b'].map(l => h('button.card', { class: d.look === l ? 'on' : '', onclick: () => { d.look = l; render(); } }, icon('port.' + l, 'cport'))))),
+          h('div.sec', null, 'Look'), h('div.cards.look', null, Object.keys(Assets.byId).filter(k => /^port\.hero_/.test(k) && painted(k)).sort().map(k => k.slice(5)).map(l => h('button.card', { class: d.look === l ? 'on' : '', onclick: () => { d.look = l; render(); } }, icon('port.' + l, 'cport'))))),
         h('div.col', null, h('div.sec', null, 'Difficulty'), h('div.cards.bg', null, Object.entries(DIFFICULTY).map(([id, x]) => h('button.card', { class: d.difficulty === id ? 'on' : '', onclick: () => { d.difficulty = id; render(); } }, h('b', null, x.name), h('div.small', null, x.desc)))),
           h('div.small.dim', null, 'You can change difficulty later, and retrain talents for free.')));
       title.append(h('div.create', null,

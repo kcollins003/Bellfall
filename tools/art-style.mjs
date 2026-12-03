@@ -68,6 +68,14 @@ export const T = {
   },
 };
 const LIGHT = { brinemoor: 'Grey daylight.', fenward: 'Colder, greener light than the town.', foundry: 'Lit by a faint bronze glow and blue water-light.' };
+/** Underground rooms have walls (ART_REVISIONS.md, E6). The plan draws them in cells nobody can enter; this says what they are, and names one thing to remember each room by, always on a wall or in a pool so the floor stays as walkable as the plan says. */
+export const WALLS = 'This place is underground and its rooms have walls. On the plan, the dark grey bands of coursed stone along the upper side of each room are its north walls: paint them as standing masonry wall faces two to three paces high, seen from the front and slightly above, exactly as wide and as tall as drawn, with arches, niches, sconces, stains and hanging chains. The narrow lighter strips along the other three sides of each room are the tops of its walls seen from above: paint them as thick wall-tops. Everything outside the walls is solid dark rock in deep shadow, never water or open ground. Keep every floor tile area exactly as large as on the plan.';
+const LANDMARK = {
+  'bg.foundry.0': 'Things to remember the rooms by, painted on the north walls or in the pools and never on the open floor: behind the great cracked bell at the top, a wall of cast bronze tally-plates with no readable writing; along the north wall of the wide lower gallery, a row of cold furnace mouths with soot above them; the long pool in that gallery has drowned casting ladles in it.',
+  'bg.foundry.1': "Things to remember the rooms by, painted on the north walls or in the pool and never on the open floor: the open doorway in the middle of the north wall of the big casting floor at the top stays an open passage of bare floor, exactly as wide as on the plan, with nothing standing in it; set into that north wall to the left of the doorway, the great bell-mould, a huge half-dome of fired clay bound in iron, with hoist chains above it; in the pool in the middle of that floor, a fallen bronze bell lying half under the water; on the north wall of the lower hall, racks of bell-founders' tongs and hammers.",
+  'bg.undercroft.0': 'Things to remember the rooms by, painted on the north walls or in the pools and never on the open floor: along the north wall of the bronze-floored hall at the top, a row of carved stone choir stalls under pointed arches; in the wide lower hall, candle niches along the north wall and pale lilies in the two pools.',
+  'bg.deep.0': 'Things to remember the rooms by, painted on the north walls or in the pools and never on the open floor: the north wall of the upper hall is a name-wall, cut from end to end with thousands of small tally marks and no readable writing; in the north wall of the bronze-floored hall at the bottom, the mouth of a last broad stair going down into the dark.',
+};
 const SEAM = { fenward: 'to the LEFT of this one (its right edge touches this image\'s left edge)', foundry: 'ABOVE this one (its bottom edge touches this image\'s top edge)' };
 /** One conversation per named character, so a portrait and every sprite of that person share a face. */
 /** Prompts for the art revisions (ART_REVISIONS.md, phase E). One function so the style block is never retyped. */
@@ -86,7 +94,7 @@ const clean = d => (d || '').trim().replace(/^Portrait of ([^:]+): \1: /i, 'Port
 export function request(a) {
   const d = clean(a.desc);
   let m = /^bg\.([a-z]+)\.(\d)$/.exec(a.id);
-  if (m) { const [, area, i] = m, r = { kind: 'bg', d: d.replace(/, background \d of \d\./, '.') + (LIGHT[area] ? ' ' + LIGHT[area] : ''), chat: null, attach: [`${PAGES}art/layout/${a.id}.clean.png`] }; if (i !== '0' && SEAM[area]) { r.seam = SEAM[area]; r.attachSaved = [`bg.${area}.0`]; } return r; }
+  if (m) { const [, area, i] = m, r = { kind: 'bg', d: d.replace(/, background \d of \d\./, '.') + (LIGHT[area] ? ' ' + LIGHT[area] : '') + (LANDMARK[a.id] ? ' ' + WALLS + ' ' + LANDMARK[a.id] : ''), chat: null, attach: [`${PAGES}art/layout/${a.id}.clean.png`] }; if (i !== '0' && SEAM[area]) { r.seam = SEAM[area]; r.attachSaved = [`bg.${area}.0`]; } return r; }
   if (a.id === 'ui.worldmap') return { kind: 'plan', d, chat: null, attach: [PAGES + a.file] };
   if (a.id === 'ui.title') return { kind: 'title', d, chat: null };
   if (a.id === 'port.narrator') return { kind: 'app', d: 'A painterly emblem for a storyteller\'s voice: a cracked bronze bell on dark slate.', chat: null };

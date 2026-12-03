@@ -4,5 +4,7 @@ shots/
 *.log
 tools/scratch/
 shots-*/
-art/qc/
+art/qc*/
 art/raw*/
+shots-ui/
+shots-ground/

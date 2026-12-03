@@ -19,7 +19,7 @@ export default {
     ['fill', 'void', 9, 23, 2, 2], ['fill', 'void', 38, 23, 2, 2], ['fill', 'void', 9, 29, 2, 2], ['fill', 'void', 38, 29, 2, 2],
   ],
   // what the finished painting shows that the plan did not (see buildArea): check with `node tools/walkcheck.mjs`
-  clutter: [[16, 7, 6, 4], [27, 6, 6, 2]],
+  clutter: [[16, 7, 6, 4], [27, 6, 6, 2], [15, 15, 7, 1], [27, 15, 7, 1], [11, 23, 11, 1], [27, 23, 11, 1]],   // the two pools; the feet of the middle and lower halls' north walls
   props: [
     { type: 'pillar', x: 14, y: 6 }, { type: 'pillar', x: 34, y: 6 }, { type: 'pillar', x: 14, y: 11 }, { type: 'pillar', x: 34, y: 11 },
     { type: 'pillar', x: 18, y: 16 }, { type: 'pillar', x: 30, y: 16 }, { type: 'pillar', x: 18, y: 19 }, { type: 'pillar', x: 30, y: 19 },

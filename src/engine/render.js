@@ -59,15 +59,33 @@ export function createRenderer(canvas) {
       to.drawImage(im, (x0 - cx) * k, (y0 - cy) * k, (x1 - x0) * k, (y1 - y0) * k, x0, y0, x1 - x0, y1 - y0);
     }
   }
-  // Where the view runs past the end of the painting, the picture melts into the dark instead of stopping at a ruled line.
+  // Where the view runs past the end of the painting (the camera keeps a margin so the corner of the world is not under
+  // the portraits), the picture does not stop at a ruled line and the margin is never a void: the last of the painting
+  // dims, and beyond it the ghost of the painting carries on, mirrored, sinking into the area's fog a little way out.
   function edgeFade(rt, vx, vy, vw, vh) {
-    const D = 56, fog = rt.def.mood.fog, pw = rt.pxW, ph = rt.pxH;
-    const band = (x0, y0, x1, y1, gx0, gy0, gx1, gy1) => { const gr = ctx.createLinearGradient(gx0, gy0, gx1, gy1); gr.addColorStop(0, fog); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); };
-    ctx.save(); ctx.fillStyle = fog;
-    if (vx < 0) { ctx.fillRect(vx - 2, vy - 2, -vx + 3, vh + 4); band(0, vy, D, vy + vh, 0, 0, D, 0); }
-    if (vx + vw > pw) { ctx.fillRect(pw - 1, vy - 2, vx + vw - pw + 3, vh + 4); band(pw - D, vy, pw, vy + vh, pw, 0, pw - D, 0); }
-    if (vy < 0) { ctx.fillRect(vx - 2, vy - 2, vw + 4, -vy + 3); band(vx, 0, vx + vw, D, 0, 0, 0, D); }
-    if (vy + vh > ph) { ctx.fillRect(vx - 2, ph - 1, vw + 4, vy + vh - ph + 3); band(vx, ph - D, vx + vw, ph, 0, ph, 0, ph - D); }
+    const pw = rt.pxW, ph = rt.pxH;
+    if (vx >= 0 && vy >= 0 && vx + vw <= pw && vy + vh <= ph) return;
+    const D = 72, R = 420, fog = rt.def.mood.fog;
+    const grad = (x0, y0, x1, y1, a0, a1) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, a0); gr.addColorStop(1, a1); return gr; };
+    ctx.save();
+    ctx.beginPath(); ctx.rect(vx - 2, vy - 2, vw + 4, vh + 4); ctx.rect(0, 0, pw, ph); ctx.clip('evenodd');     // only outside the map
+    ctx.fillStyle = fog; ctx.fillRect(vx - 2, vy - 2, vw + 4, vh + 4);
+    if (ghost && veilFor === rt) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      if ((!i && !j) || i * pw + pw < vx || i * pw > vx + vw || j * ph + ph < vy || j * ph > vy + vh) continue;
+      ctx.save(); ctx.translate(i * pw + (i ? pw : 0), j * ph + (j ? ph : 0)); ctx.scale(i ? -1 : 1, j ? -1 : 1); ctx.drawImage(ghost, 0, 0, pw, ph); ctx.restore();
+    }
+    ctx.globalAlpha = 0.92;
+    if (vx < 0) { ctx.fillStyle = grad(0, 0, -R, 0, 'rgba(0,0,0,0)', fog); ctx.fillRect(-R, vy - 2, R, vh + 4); ctx.fillStyle = fog; ctx.fillRect(vx - 2, vy - 2, -R - vx + 2, vh + 4); }
+    if (vx + vw > pw) { ctx.fillStyle = grad(pw, 0, pw + R, 0, 'rgba(0,0,0,0)', fog); ctx.fillRect(pw, vy - 2, R, vh + 4); ctx.fillStyle = fog; ctx.fillRect(pw + R, vy - 2, vx + vw - pw - R + 2, vh + 4); }
+    if (vy < 0) { ctx.fillStyle = grad(0, 0, 0, -R, 'rgba(0,0,0,0)', fog); ctx.fillRect(vx - 2, -R, vw + 4, R); ctx.fillStyle = fog; ctx.fillRect(vx - 2, vy - 2, vw + 4, -R - vy + 2); }
+    if (vy + vh > ph) { ctx.fillStyle = grad(0, ph, 0, ph + R, 'rgba(0,0,0,0)', fog); ctx.fillRect(vx - 2, ph, vw + 4, R); ctx.fillStyle = fog; ctx.fillRect(vx - 2, ph + R, vw + 4, vy + vh - ph - R + 2); }
+    ctx.restore();
+    // inside the map, the last strip of the painting dims toward the ghost's own darkness so the two meet without a line
+    ctx.save(); ctx.globalAlpha = 0.74;
+    if (vx < 0) { ctx.fillStyle = grad(0, 0, D, 0, fog, 'rgba(0,0,0,0)'); ctx.fillRect(0, Math.max(0, vy), D, Math.min(ph, vy + vh) - Math.max(0, vy)); }
+    if (vx + vw > pw) { ctx.fillStyle = grad(pw, 0, pw - D, 0, fog, 'rgba(0,0,0,0)'); ctx.fillRect(pw - D, Math.max(0, vy), D, Math.min(ph, vy + vh) - Math.max(0, vy)); }
+    if (vy < 0) { ctx.fillStyle = grad(0, 0, 0, D, fog, 'rgba(0,0,0,0)'); ctx.fillRect(Math.max(0, vx), 0, Math.min(pw, vx + vw) - Math.max(0, vx), D); }
+    if (vy + vh > ph) { ctx.fillStyle = grad(0, ph, 0, ph - D, fog, 'rgba(0,0,0,0)'); ctx.fillRect(Math.max(0, vx), ph - D, Math.min(pw, vx + vw) - Math.max(0, vx), D); }
     ctx.restore();
   }
   // ---- figures: everyone who stands and walks (party, people, enemies, the crowd) ----
@@ -349,16 +367,16 @@ export function createRenderer(canvas) {
   }
 
   /** The tracked quest's mark: a small bronze bell, swinging a little. */
-  function questPin(x, y, t) {
+  function questPin(x, y, t, c = ctx, size = 1) {
     const sw = Math.sin(t * 2.6) * 0.12;
-    ctx.save(); ctx.translate(x, y - 12); ctx.rotate(sw);
-    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 4;
-    ctx.beginPath(); ctx.moveTo(-9, 16); ctx.quadraticCurveTo(-8, 3, -4.5, 0.5); ctx.quadraticCurveTo(0, -3, 4.5, 0.5); ctx.quadraticCurveTo(8, 3, 9, 16); ctx.closePath();
-    const gr = ctx.createLinearGradient(-9, 0, 9, 0); gr.addColorStop(0, '#f3d27a'); gr.addColorStop(0.5, '#d2a84e'); gr.addColorStop(1, '#8a6a2a');
-    ctx.fillStyle = gr; ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = '#3a2a08'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = '#3a2a08'; ctx.fillRect(-10.5, 15, 21, 2.4); ctx.beginPath(); ctx.arc(0, 19.5, 2.4, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, -3.5, 2.2, 0, Math.PI * 2); ctx.strokeStyle = '#d2a84e'; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.restore();
+    c.save(); c.translate(x, y - 12); c.rotate(sw); c.scale(size, size);
+    c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 4;
+    c.beginPath(); c.moveTo(-9, 16); c.quadraticCurveTo(-8, 3, -4.5, 0.5); c.quadraticCurveTo(0, -3, 4.5, 0.5); c.quadraticCurveTo(8, 3, 9, 16); c.closePath();
+    const gr = c.createLinearGradient(-9, 0, 9, 0); gr.addColorStop(0, '#f3d27a'); gr.addColorStop(0.5, '#d2a84e'); gr.addColorStop(1, '#8a6a2a');
+    c.fillStyle = gr; c.fill(); c.shadowBlur = 0; c.strokeStyle = '#3a2a08'; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = '#3a2a08'; c.fillRect(-10.5, 15, 21, 2.4); c.beginPath(); c.arc(0, 19.5, 2.4, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(0, -3.5, 2.2, 0, Math.PI * 2); c.strokeStyle = '#d2a84e'; c.lineWidth = 1.6; c.stroke();
+    c.restore();
   }
   function bubble(text, x, y, z, cam) {
     const s = Math.max(1, 1 / z) * 12;
@@ -443,7 +461,7 @@ export function createRenderer(canvas) {
   function drawMini(cv, g) {
     const rt = g.rt, c = cv.getContext('2d'), k = Math.min(cv.width / rt.pxW, cv.height / rt.pxH);
     const ox = (cv.width - rt.pxW * k) / 2, oy = (cv.height - rt.pxH * k) / 2;
-    c.fillStyle = '#0b0c11'; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = '#17120d'; c.fillRect(0, 0, cv.width, cv.height);   // the bars beside a map that is not the panel's shape are board, not a void
     for (const ch of rt.def.chunks) { const im = Assets.image(ch.asset); if (im && im.naturalWidth) c.drawImage(im, ox + ch.x * CELL * k, oy + ch.y * CELL * k, 1536 * k, 1024 * k); }
     updateFog(rt); rt.fogDirty = false;
     updateFog(rt); drawFog(rt, performance.now(), c, ox, oy, rt.pxW * k, rt.pxH * k);
@@ -452,7 +470,7 @@ export function createRenderer(canvas) {
     for (const e of rt.npcs) if (entityVisible(g.state, e) && isExplored(rt, e.x, e.y)) dot(e.x, e.y, '#ffe9a0', 3);
     for (const e of rt.containers) if (!g.state.opened[e.id] && isExplored(rt, e.x, e.y)) dot(e.x, e.y, '#c9a04a', 2.5);
     for (const a of rt.world.actors) if (a.alive && !a.removed) { if (a.team === 'party') dot(a.x, a.y, '#7dff8a', 4.5); else if (isVisible(rt, a.x, a.y)) dot(a.x, a.y, '#ff5a3c', 3.5); }
-    if (g.marker) { const m = g.marker; c.save(); c.translate(ox + m.x * k, oy + m.y * k); c.rotate(Math.PI / 4); c.fillStyle = '#ffd24a'; c.strokeStyle = '#000'; c.fillRect(-5, -5, 10, 10); c.strokeRect(-5, -5, 10, 10); c.restore(); }
+    if (g.marker) questPin(ox + g.marker.x * k, oy + g.marker.y * k + 4, 0, c, 0.8);   // the same bell as in the world, hung still
   }
   return { resize, draw, drawMini, size };
 }
