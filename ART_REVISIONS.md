@@ -35,16 +35,14 @@ row, commit, push.** Do not ask Kevin design questions; decide and log in DECISI
 | 9 | Class and hero art | E4 | done (3 Dec) | 4 class plates, 4 more hero faces (six in all, two bodies: DECISIONS 102) |
 | 12 | Portraits at 512 px | E5 | done (3 Dec), no repaint | re-imported from the originals at 512 (DECISIONS 103) |
 | 6 | Give dungeons walls | E6 | done (3 Dec) | Foundry x2, Undercroft, Deep repainted with walls and landmarks; collision re-checked (DECISIONS 104) |
-| 4 | Backgrounds at double size | E7 | doing: 8 of 10 done | Brinemoor, Fenward x2, Reedmere, Orchard, Shore, Foundry x2 are at 3072x2048. Undercroft and Deep: quarters being painted (3 Dec, 08:36 PT). `tools/stitch.mjs`, then `tools/seam-knit.mjs` for a two-picture area (DECISIONS 105) |
+| 4 | Backgrounds at double size | E7 | done (3 Dec) | all ten pictures at 3072x2048, stitched from four repainted quarters each (`tools/stitch.mjs`, `tools/seam-knit.mjs`; DECISIONS 105). Not yet seen on a real iPhone: if an area stutters or reloads there, re-import its original at 1536. |
 
 ### Next action for whoever opens this
 
-Only E7 is open, and only for `bg.undercroft.0` and `bg.deep.0`. Their source quarters `q.<id>.<n>.png` are in the Mac
-folder and the repaints arrive there as `q2.<id>.<n>.png`. Stage the four `q2` files, copy them to `art/raw8/`, make
-`art/raw8/<id>.png` from the shipped picture if it is not there (`sharp('assets/bg/<name>.webp').png()`: only while that
-picture is still 1536 wide), then `node tools/stitch.mjs join <id> art/raw8/<id>.png art/raw8 --qc art/qc8`. It refuses a
-quarter that moved. Then `node tools/gen-sw-files.mjs`, tests, `npm run play`, commit, push. If a quarter is missing, queue it
-again: `node tools/stitch.mjs cut <id> ...` prints the jobs.
+Nothing is open: all thirteen revisions are done. What a later pass could still do, none of it asked for: the top-right
+icons and the Pause plaque are the old glyphs; the eighteen portraits that came from sheets are enlarged, not repainted
+(DECISIONS 103); hero sprites are shared between faces (DECISIONS 102). The originals of everything painted are in the Mac
+folder; the old dungeon paintings are still there as `bg.<area>.<n>.png` beside the new `v2`/`v3`/`v4` ones.
 
 State is one of `todo`, `doing`, `done (build id)`, `blocked: why`.
 

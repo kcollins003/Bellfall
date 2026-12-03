@@ -127,7 +127,8 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold."
+   "desc": "The Undercroft, background 1 of 1. The first choir-hall, built before the bell, where the dead were sung to instead of sold.",
+   "detail": 2
   },
   {
    "frames": 1,
@@ -158,7 +159,8 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Quiet Deep, background 1 of 1. Below the Listeners. The place the Hush was only ever the edge of."
+   "desc": "The Quiet Deep, background 1 of 1. Below the Listeners. The place the Hush was only ever the edge of.",
+   "detail": 2
   },
   {
    "frames": 1,
