@@ -31,9 +31,9 @@ export const PLACES = {
   dryrope: {
     busy: ['merrin'],
     extras: [
-      { id: 'x_inn_fisher', sprite: 'amb.fisher', at: [19, 17], roam: 0, bark: 'drinker' },
-      { id: 'x_inn_netter', sprite: 'amb.netter', at: [28, 18], roam: 0, bark: 'drinker' },
-      { id: 'x_inn_porter', sprite: 'amb.porter', at: [30, 15], roam: 1, bark: 'drinker' },
+      { id: 'x_inn_fisher', sprite: 'amb.fisher', at: [19, 18], roam: 0, bark: 'drinker' },
+      { id: 'x_inn_netter', sprite: 'amb.netter', at: [27, 17], roam: 0, bark: 'drinker' },
+      { id: 'x_inn_porter', sprite: 'amb.porter', at: [22, 13], roam: 1, bark: 'drinker' },
     ],
   },
   brinemoor: {
