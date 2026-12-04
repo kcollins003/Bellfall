@@ -134,7 +134,7 @@ async function use(id, choicePrefs = [], { expect = 'any' } = {}) {
   throw new Error('could not use ' + id);
 }
 /** Walk through a door (an exit that leads straight to another area). */
-async function door(cx, cy, to) { if (!(await page.evaluate(() => window.__bellfall.hasArea('reevehall')))) return; log('door ->', to); await untilQuiet(); for (let i = 0; i < 4 && (await S()).area !== to; i++) { await goTo(cx, cy, { radius: 10, max: 40000 }); await sleep(500); } const s = await S(); if (s.area !== to) throw new Error('door to ' + to + ' did not open; in ' + s.area); await setSpeed(); await untilQuiet(); }
+async function door(cx, cy, to) { if (!(await page.evaluate(a => window.__bellfall.hasArea(a), to)) || (await S()).area === to) return; log('door ->', to); await untilQuiet(); for (let i = 0; i < 4 && (await S()).area !== to; i++) { await goTo(cx, cy, { radius: 10, max: 40000 }); await sleep(500); } const s = await S(); if (s.area !== to) throw new Error('door to ' + to + ' did not open; in ' + s.area); await setSpeed(); await untilQuiet(); }
 async function travel(exitCell, node) { travelTo = node; log('travel ->', node); const r = await goTo(exitCell[0], exitCell[1], { radius: 20 }); await sleep(400); await untilQuiet(); await setSpeed(); const s = await S(); log('  now in', s.area); }
 async function autoEquip() {
   const n = await page.evaluate(() => {
@@ -198,6 +198,7 @@ try {
   await use('reeve', ['What has a bell', 'Tell me what you need done']);
   await door(23, 22, 'brinemoor');
   await report('got quest');
+  if (await page.evaluate(() => window.__bellfall.hasArea('dryrope'))) { await door(35, 10, 'dryrope'); await shot('inn'); await use('merrin', ['A bed', 'What are people saying', 'Nothing just now']); await door(23, 22, 'brinemoor'); }
   await use('wenna', ['Who took the Tongue', 'Thank you']);
   await use('low_bell'); await sleep(300); await shot('first-fight');
   await untilQuiet(); await report('after hushlings');

@@ -111,6 +111,24 @@ export default {
       no: { s: 'sable', t: `*She settles back into her shade, entirely unoffended.* Then enjoy the bridge. Give Hesk my love on your way into the river.` },
     },
   },
+  merrin: {
+    start: [['flag:met_merrin', 'again'], ['', 'a']],
+    nodes: {
+      a: { s: 'merrin', t: `*The woman behind the counter is drying a tankard that is already dry. She looks you over the way you would look over a boat you were thinking of trusting.* You'll be the one the Reeve sent for. Merrin Oake. This is the Dry Rope, and before you ask: when a boat comes home, her crew hangs the wet line over my door and I stand them the first cup. *She nods at the lintel.* That one's been bone dry eleven days. So. I've beds, I've broth, and I've ears, and at present I'm doing a far better trade in the last.`, fx: 'flag:met_merrin', to: 'again' },
+      again: { s: 'merrin', t: `*Merrin sets the tankard down and leans on the counter.* What'll it be?`, c: [
+        { t: `A bed and a hot meal for all of us. (5 coin)`, to: 'bed', if: 'gold:5' },
+        { t: `A bed and a hot meal for all of us. (5 coin; you are short)`, to: 'short', if: '!gold:5' },
+        { t: `What are people saying?`, to: 'rumor' },
+        { t: `Why does nobody in here go home?`, to: 'home' },
+        { t: `Nothing just now.` }] },
+      bed: { s: 'narrator', t: `Broth with more eel in it than you expected, bread still warm, and a bed under the eaves with the fire's last heat coming up through the boards. You sleep like something sunk. Nobody rings anything. When you come down, Merrin has left your boots by the hearth to dry.`, fx: 'gold:-5 heal', to: 'bed2' },
+      bed2: { s: 'merrin', t: `*She slides a heel of bread across the counter, unasked.* For the road. You all look like people again. Try to come back looking the same.` },
+      short: { s: 'merrin', t: `*She glances at your purse, and then, kindly, does not glance at it again.* Then it's broth on the house and the bench by the fire, and you'll owe me a story. I won't have it said that the Dry Rope turned out the one soul in Brinemoor who was walking toward the trouble.`, fx: 'heal' },
+      rumor: { if: 'flag:gate_open', else: 'rumor0', s: 'merrin', t: `*She lowers her voice, though there is nobody in the room who is not already listening.* The Sergeant unbarred the East Gate for you. That's the first time that bar has come off in a fortnight, and half the town watched from behind their shutters. They say Hesk's lot are on Gallows Bridge and that he was a decent man once. Both can be true. Mind the reeds north of the causeway: the cutters won't go there now, and the cutters will go anywhere.`, to: 'again' },
+      rumor0: { s: 'merrin', t: `*She lowers her voice, though there is nobody in the room who is not already listening.* That the bell rang empty the night Ansel's ferry went down, and that Old Wenna hasn't slept since. That the Reeve has a writ ready and nobody to carry it. And that something came up the tower stair that had no business having feet. *She shrugs.* I only pour. But I'd talk to Wenna, and I'd go careful near that bell.`, to: 'again' },
+      home: { s: 'merrin', t: `Listen. *She holds up a finger, and for a moment nobody speaks, and the quiet comes down on the room like a lid.* That. You notice it at home, with the door shut and the children asleep. Here there's always someone coughing, or lying about a fish. *She picks the tankard up again.* I've not charged for the benches since it started. It didn't seem the thing to be making money on.`, to: 'again' },
+    },
+  },
   hobb: {
     start: [['', 'a']],
     nodes: {

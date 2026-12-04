@@ -34,6 +34,7 @@ const WTYPE_DESC = { blade: 'a one-handed blade or hammer and a round shield', d
 export const NPCS = {
   reeve: { name: 'Reeve Aldith', color: '#6d3f36', skin: '#e3c0a0', hair: '#d8d8d8', desc: 'a stern silver-haired town reeve in a dark red wool coat with a chain of office' },
   wenna: { name: 'Old Wenna', color: '#7b7462', skin: '#d6ad8c', hair: '#f0f0f0', desc: 'a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands' },
+  merrin: { name: 'Merrin Oake', color: '#8a5a3a', skin: '#d2a37c', hair: '#6b4a34', desc: 'the keeper of the Dry Rope inn, a broad unhurried woman in her fifties with her sleeves rolled, a rust-brown apron with a short length of knotted rope at the belt, a cloth over one shoulder, greying brown hair pinned up, sharp kind eyes' },
   hobb: { name: 'Hobb', color: '#3f6d4a', skin: '#c79a70', hair: '#5a3a1c', desc: 'a cheerful round stallkeeper in a green apron hung with eel-hooks and bottles' },
   pell: { name: 'Dunmore Pell', color: '#c9c2a8', skin: '#e3c0a0', hair: '#3a2a1c', desc: 'a flour-dusted miller with a thin moustache and a too-ready smile' },
   carrow: { name: 'Widow Carrow', color: '#2d2d3a', skin: '#ddb594', hair: '#6a6a6a', desc: 'a sharp-eyed widow in black, basket on her arm' },

@@ -1,4 +1,4 @@
-import { HALL_OPEN } from '../switches.js';
+import { HALL_OPEN, INN_OPEN } from '../switches.js';
 // Brinemoor — the town hub. 48 x 32 cells = one 1536 x 1024 painted background.
 export default {
   id: 'brinemoor', name: 'Brinemoor', kind: 'town', w: 48, h: 32,
@@ -41,10 +41,11 @@ export default {
     { type: 'tree', x: 39, y: 25 }, { type: 'tree', x: 5, y: 12 },
     { type: 'crates', x: 26, y: 25 }, { type: 'crates', x: 20, y: 24 }, { type: 'rock', x: 44, y: 24 },
   ],
-  entries: { start: [3, 15], map: [44, 15], west: [3, 15], reeve_door: [8, 11] },
+  entries: { start: [3, 15], map: [44, 15], west: [3, 15], reeve_door: [8, 11], inn_door: [35, 11] },
   exits: [
     { id: 'east', x: 46, y: 13, w: 2, h: 5, to: 'worldmap', label: 'East Gate — the Fenward causeway' },
     ...(HALL_OPEN ? [{ id: 'reeve_door', x: 8, y: 10, w: 1, h: 1, to: 'reevehall', entry: 'door', label: "The Reeve's Hall" }] : []),
+    ...(INN_OPEN ? [{ id: 'inn_door', x: 35, y: 10, w: 2, h: 1, to: 'dryrope', entry: 'door', label: 'The Dry Rope' }] : []),
     { id: 'west', x: 0, y: 13, w: 1, h: 5, to: 'none', label: 'The Toll Road home', msg: 'The road home can wait. Brinemoor cannot.' },
   ],
   gates: [
@@ -55,7 +56,7 @@ export default {
     { id: 'wenna', name: 'Old Wenna', sprite: 'npc.wenna', x: 19, y: 8, dialogue: 'wenna' },
     { id: 'ilse', name: 'Ilse Venn', sprite: 'pc.ilse.medium.blade', x: 26, y: 8, dialogue: 'ilse', hideIf: 'party:ilse' },
     { id: 'odo', name: 'Sergeant Odo Marrin', sprite: 'pc.odo.heavy.blade', x: 43, y: 12, dialogue: 'odo', hideIf: 'party:odo' },
-    { id: 'sable', name: 'Sable Wren', sprite: 'pc.sable.medium.dagger', x: 37, y: 11, dialogue: 'sable', hideIf: 'party:sable' },
+    { id: 'sable', name: 'Sable Wren', sprite: 'pc.sable.medium.dagger', x: 40, y: 11, dialogue: 'sable', hideIf: 'party:sable' },
     { id: 'hobb', name: 'Hobb', sprite: 'npc.hobb', x: 32, y: 21, dialogue: 'hobb' },
     { id: 'pell', name: 'Dunmore Pell', sprite: 'npc.pell', x: 37, y: 21, dialogue: 'pell' },
     { id: 'carrow', name: 'Widow Carrow', sprite: 'npc.carrow', x: 15, y: 24, dialogue: 'carrow' },

@@ -146,7 +146,7 @@ function appIconSvg(s) {
 
 // ---------- backgrounds ----------
 /** Built places underground, whose rooms are drawn with standing walls. The Sunless Shore is a cavern and has none. */
-const WALLED = new Set(['foundry', 'undercroft', 'deep', 'reevehall']);
+const WALLED = new Set(['foundry', 'undercroft', 'deep', 'reevehall', 'dryrope']);
 export function backgroundSvg(area, chunkIndex, overlay = false) {
   const b = buildArea(area), c = area.chunks[chunkIndex];
   const W = 1536, H = 1024, cw = 48, chh = 32, ox = c.x, oy = c.y;
@@ -208,6 +208,8 @@ export function backgroundSvg(area, chunkIndex, overlay = false) {
       if (p.type === 'tower') o += `<rect x="${x + w / 2 - 26}" y="${ry - 70}" width="52" height="74" fill="#84868d" ${st}/><path d="M${x + w / 2 - 34} ${ry - 68} L${x + w / 2} ${ry - 108} L${x + w / 2 + 34} ${ry - 68} Z" fill="${roof}" ${st}/><path d="M${x + w / 2 - 14} ${ry - 20} Q${x + w / 2 - 14} ${ry - 54} ${x + w / 2} ${ry - 56} Q${x + w / 2 + 14} ${ry - 54} ${x + w / 2 + 14} ${ry - 20} Z" fill="#b8963e" ${st}/>`;
     } else if (p.type === 'stall') o += `<rect x="${x}" y="${y + 6}" width="${w}" height="${h - 6}" fill="#8e6c45" ${st}/><path d="M${x - 4} ${y + 10} L${x + 6} ${y - 18} H${x + w - 6} L${x + w + 4} ${y + 10} Z" fill="#b5533c" ${st}/>${[0.25, 0.5, 0.75].map(f => `<path d="M${x + w * f} ${y - 18} V${y + 10}" stroke="#e8dcb8" stroke-width="5"/>`).join('')}`;
     else if (p.type === 'bell') o += `<ellipse cx="${x + w / 2}" cy="${y + h - 4}" rx="${w * 0.6}" ry="12" fill="#000" opacity=".35"/><path d="M${x - 6} ${y + h - 6} Q${x - 10} ${y - 30} ${x + w / 2} ${y - 50} Q${x + w + 10} ${y - 30} ${x + w + 6} ${y + h - 6} Z" fill="#b8963e" ${st}/><path d="M${x + w / 2 + 4} ${y - 44} l-8 36 l12 20 l-8 44" stroke="${INK}" stroke-width="3" fill="none"/><rect x="${x - 10}" y="${y + h - 12}" width="${w + 20}" height="10" rx="4" fill="#8c7440" ${st}/>`;
+    else if (p.type === 'counter') o += `<rect x="${x + 2}" y="${y + 4}" width="${w - 4}" height="${h - 8}" rx="2" fill="#6a4a2a" ${st}/><path d="M${x + 8} ${y + 14} h${w - 16}" stroke="#8a6a40" stroke-width="4"/>` + [0.2, 0.5, 0.8].map(f => `<circle cx="${x + w * f}" cy="${y + h / 2 + 4}" r="6" fill="#c9b98a"/>`).join('');
+    else if (p.type === 'roundtable') o += `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${Math.min(w, h) / 2 - 5}" fill="#7a5632" ${st}/><circle cx="${x + 6}" cy="${y + h / 2}" r="7" fill="#5a3e22"/><circle cx="${x + w - 6}" cy="${y + h / 2}" r="7" fill="#5a3e22"/><circle cx="${x + w / 2}" cy="${y + h - 6}" r="7" fill="#5a3e22"/>`;
     else if (p.type === 'table') o += `<rect x="${x + 3}" y="${y + 4}" width="${w - 6}" height="${h - 6}" rx="3" fill="#7a5632" ${st}/><rect x="${x + 12}" y="${y + 9}" width="22" height="13" fill="#e0d6b8"/><rect x="${x + w - 40}" y="${y + 9}" width="22" height="13" fill="#e0d6b8"/>`;
     else if (p.type === 'wreck') o += `<path d="M${x - 14} ${y + h / 2} Q${x + w / 2} ${y - 20} ${x + w + 14} ${y + h / 2} Q${x + w / 2} ${y + h + 20} ${x - 14} ${y + h / 2} Z" fill="none" stroke="#5a4630" stroke-width="7"/><path d="M${x + w * 0.6} ${y + h * 0.3} L${x + w * 0.75} ${y - 46}" stroke="#5a4630" stroke-width="7" stroke-linecap="round"/>`;
   }

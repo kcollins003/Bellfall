@@ -32,6 +32,8 @@ export const PROPS = {
   wreck:  { tall: 0, opaque: 0, walk: 1 },
   crates: { w: 1, h: 1, tall: 0.4, opaque: 0 },
   table:  { tall: 0, opaque: 0 },
+  counter: { tall: 0, opaque: 0 },
+  roundtable: { tall: 0, opaque: 0 },
 };
 
 export function buildArea(def) {

@@ -28,8 +28,16 @@ export const AIR = {
  *           as: 'dog' | 'hen' | 'cat' | 'heron' gives an animal its manners; bark: a key of BARKS; hideIf/showIf as for NPCs.
  */
 export const PLACES = {
+  dryrope: {
+    busy: ['merrin'],
+    extras: [
+      { id: 'x_inn_fisher', sprite: 'amb.fisher', at: [19, 17], roam: 0, bark: 'drinker' },
+      { id: 'x_inn_netter', sprite: 'amb.netter', at: [28, 18], roam: 0, bark: 'drinker' },
+      { id: 'x_inn_porter', sprite: 'amb.porter', at: [30, 15], roam: 1, bark: 'drinker' },
+    ],
+  },
   brinemoor: {
-    roam: { ...(HALL_OPEN ? {} : { reeve: 1 }), wenna: 1, ilse: 2, sable: 2, carrow: 3, brin: 1 },
+    roam: { ...(HALL_OPEN ? {} : { reeve: 1 }), wenna: 1, ilse: 2, sable: 1, carrow: 3, brin: 1 },
     busy: ['hobb', 'pell'],
     smoke: [[254, 93], [1275, 69], [207, 542], [604, 546], [1404, 542]],
     lamps: [[214, 288, 20], [388, 288, 20], [1067, 289, 20], [1226, 289, 20], [794, 163, 16], [143, 704, 18], [278, 704, 18], [618, 704, 18], [1351, 704, 18], [1442, 704, 18]],
@@ -69,6 +77,7 @@ export const PLACES = {
 
 /** One-line remarks from people with no dialogue of their own. Kept vague on purpose: they must be true at any point in the story. */
 export const BARKS = {
+  drinker: ['Same again, Merrin.', 'I\'m not drunk. I\'m keeping my voice in.', 'It\'s quieter in here than out there. That\'s wrong, for an inn.', 'Go on, sit. Nobody\'s using the silence.', 'My wife says come home. I say it\'s warmer where there\'s talk.'],
   fisher: ['Nets came up empty. Second week running.', 'Water\'s too quiet. Hear that? No. That\'s my point.', 'Even the eels can tell something\'s listening.'],
   porter: ['Mind the sacks.', 'Salt goes out. Not much comes back.', 'If you\'re headed into the fen, don\'t dawdle.'],
   goodwife: ['Keep your voice up, love. It helps.', 'Reeds are rotting where they stand this year.', 'You\'ve a kind face. Don\'t let the marsh have it.'],

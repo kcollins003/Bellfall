@@ -30,7 +30,22 @@
    "w": 1536,
    "h": 1024,
    "priority": 1,
-   "desc": "The Reeve's Hall, background 1 of 1. One long room under a red roof: the toll ledgers, the town seal, and a table nobody has seen the Reeve leave in eleven days.",
+   "desc": "The Reeve's Hall, background 1 of 1. One long room under a red roof: the toll ledgers, the town seal, and a table nobody has seen the Reeve leave in eleven days."
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0,
+    0
+   ],
+   "status": "final",
+   "id": "bg.dryrope.0",
+   "type": "background",
+   "file": "assets/bg/dryrope.0.webp",
+   "w": 1536,
+   "h": 1024,
+   "priority": 1,
+   "desc": "The Dry Rope, background 1 of 1. Low beams, a good fire, and a rope over the door that has not been wet in a fortnight. Nobody in here is talking above a murmur, and nobody has gone home.",
    "detail": 2
   },
   {
@@ -957,6 +972,39 @@
    "h": 512,
    "priority": 2,
    "desc": "Portrait of Old Wenna: a tiny, bent bell-keeper in her eighties, grey shawl, rope-callused hands."
+  },
+  {
+   "frames": 9,
+   "anchor": [
+    0.5,
+    0.9406
+   ],
+   "status": "final",
+   "id": "npc.merrin",
+   "type": "sprite",
+   "file": "assets/sprites/npc_merrin.webp",
+   "w": 244,
+   "h": 320,
+   "scale": 0.3,
+   "priority": 2,
+   "desc": "Merrin Oake: the keeper of the Dry Rope inn, a broad unhurried woman in her fifties with her sleeves rolled, a rust-brown apron with a short length of knotted rope at the belt, a cloth over one shoulder, greying brown hair pinned up, sharp kind eyes.",
+   "cols": 3,
+   "tall": 320
+  },
+  {
+   "frames": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "status": "final",
+   "id": "port.merrin",
+   "type": "portrait",
+   "file": "assets/portraits/merrin.webp",
+   "w": 512,
+   "h": 512,
+   "priority": 2,
+   "desc": "Portrait of Merrin Oake: the keeper of the Dry Rope inn, a broad unhurried woman in her fifties with her sleeves rolled, a rust-brown apron with a short length of knotted rope at the belt, a cloth over one shoulder, greying brown hair pinned up, sharp kind eyes."
   },
   {
    "frames": 18,

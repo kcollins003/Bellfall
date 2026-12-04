@@ -4,10 +4,10 @@
 All thirteen: figures grounded, scaled and spread; no black unknown; quiet labels; oak, bronze and vellum interface with painted materials and a painted wordmark; twelve full-screen story plates; class plates and six hero faces; portraits at 512; dungeon rooms with walls and landmarks; backgrounds at double size. Left from the review on purpose: top-right icons and the Pause plaque are still the old glyphs.
 
 ## Open
-- **More interiors**, now that a door is one line of data: The Dry Rope inn in Brinemoor, the Speaker's hall in Stiltwick. Each is one area file, one plan, five pictures (one painting, four quarters).
+- **More interiors need a reason before a painting.** The Reeve's Hall and The Dry Rope are open. The Speaker's hall in Stiltwick was looked at and left (DECISIONS 114). How to add one: an area file like `src/data/areas/dryrope.js`, a door exit in the town, a switch in `src/data/switches.js` until its pictures exist, a prompt in `LANDMARK` (`tools/art-style.mjs`), paint with `tools/art-painter.js`, then fit the data to what was painted (the painter makes furniture about half as big again as the plan).
 
 ## Done (3 Dec, evening): what the first look at the new art asked for
-The Reeve's Hall, the first interior, painted and opened on 4 Dec. Solid roofs and a solid-objects pass over every outdoor area; fog that eases instead of stepping; drawn HUD marks and a Pause plaque; doors and interiors (engine); a controller cursor; turn-based fights as an option. DECISIONS 106 to 111.
+The Reeve's Hall and The Dry Rope inn (with its keeper, Merrin Oake), painted and opened on 4 Dec. Solid roofs and a solid-objects pass over every outdoor area; fog that eases instead of stepping; drawn HUD marks and a Pause plaque; doors and interiors (engine); a controller cursor; turn-based fights as an option. DECISIONS 106 to 111.
 
 ## Done (v0.6, after the first real playthrough)
 All final art imported (332 paintings; 71 sprites with 18 poses, the shapeless things with nine). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
