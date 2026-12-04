@@ -154,6 +154,13 @@ export function createGame(ui) {
   // ---------- camera ----------
   function clampCam() {
     const { W: sw, H: sh } = ui.viewSize(), z = g.cam.zoom, hw = sw / 2 / z, hh = sh / 2 / z, rt = g.rt;
+    const v = rt.def.view;   // a room names the part of its picture worth looking at (cells: x, y, w, h); the view stays on it, and centres on it when it all fits
+    if (v) {
+      const x0 = v[0] * CELL, y0 = v[1] * CELL, x1 = x0 + v[2] * CELL, y1 = y0 + v[3] * CELL;
+      g.cam.x = x1 - x0 <= hw * 2 ? (x0 + x1) / 2 : Math.max(x0 + hw, Math.min(x1 - hw, g.cam.x));
+      g.cam.y = y1 - y0 <= hh * 2 ? (y0 + y1) / 2 : Math.max(y0 + hh, Math.min(y1 - hh, g.cam.y));
+      return;
+    }
     g.cam.x = rt.pxW <= hw * 2 ? rt.pxW / 2 : Math.max(hw - 150 / z, Math.min(rt.pxW - hw + 150 / z, g.cam.x));
     g.cam.y = rt.pxH <= hh * 2 ? rt.pxH / 2 : Math.max(hh - 80 / z, Math.min(rt.pxH - hh + 80 / z, g.cam.y));
   }

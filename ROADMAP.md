@@ -4,11 +4,10 @@
 All thirteen: figures grounded, scaled and spread; no black unknown; quiet labels; oak, bronze and vellum interface with painted materials and a painted wordmark; twelve full-screen story plates; class plates and six hero faces; portraits at 512; dungeon rooms with walls and landmarks; backgrounds at double size. Left from the review on purpose: top-right icons and the Pause plaque are still the old glyphs.
 
 ## Open
-- **Paint the Reeve's Hall and open it.** Everything else is built. The job is in the Mac art folder (`_driver/jobs.int1.json`, plan `layout.bg.reevehall.0.png`); ChatGPT said pictures come back at 02:04 on 4 Dec. Then: set `HALL_OPEN = true`, `node tools/gen-placeholders.mjs`, save the painting as `art/raw10/bg.reevehall.0.png`, `node tools/import-art.mjs --all art/raw10`, `node tools/walkcheck.mjs reevehall` and LOOK (the table must be under the closed cells; close whatever else the painter stood on the floor), double it with `tools/stitch.mjs`, `node tools/export-layouts.mjs`, `node tools/gen-sw-files.mjs`, tests, `npm run play` (the bot goes in by the door when the hall exists), commit, push.
 - **More interiors**, now that a door is one line of data: The Dry Rope inn in Brinemoor, the Speaker's hall in Stiltwick. Each is one area file, one plan, five pictures (one painting, four quarters).
 
 ## Done (3 Dec, evening): what the first look at the new art asked for
-Solid roofs and a solid-objects pass over every outdoor area; fog that eases instead of stepping; drawn HUD marks and a Pause plaque; doors and interiors (engine); a controller cursor; turn-based fights as an option. DECISIONS 106 to 111.
+The Reeve's Hall, the first interior, painted and opened on 4 Dec. Solid roofs and a solid-objects pass over every outdoor area; fog that eases instead of stepping; drawn HUD marks and a Pause plaque; doors and interiors (engine); a controller cursor; turn-based fights as an option. DECISIONS 106 to 111.
 
 ## Done (v0.6, after the first real playthrough)
 All final art imported (332 paintings; 71 sprites with 18 poses, the shapeless things with nine). Painted obstacles block the way (`clutter` per area, `tools/walkcheck.mjs`). First-time guides for moving and fighting, a moves list on the ability bar. Every conversation rewritten as a scene with stage directions.
